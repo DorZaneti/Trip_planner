@@ -1,0 +1,207 @@
+{
+  "agent": "itinerary",
+  "model_tier": "strong",
+  "escalated": true,
+  "escalation_reason": "fast model failed: StructuredOutputValidationError: Failed to parse structured output for tool 'ItineraryProposal': Native structured output expected valid JSON for ItineraryProposal, but parsing failed: Expecting value: line 1 column 1 (char 0)..",
+  "seconds": 119.2,
+  "output": {
+    "days": [
+      {
+        "date": "2027-03-11",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "09:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-04",
+            "start": "17:00",
+            "end": "19:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-12",
+        "items": [
+          {
+            "activity_id": "A-ETH-02",
+            "start": "08:30",
+            "end": "13:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-13",
+        "items": [
+          {
+            "activity_id": "A-ETH-01",
+            "start": "09:30",
+            "end": "12:30",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-07",
+            "start": "20:30",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai",
+              "yael"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-14",
+        "items": [
+          {
+            "activity_id": "A-ETH-08",
+            "start": "10:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-10",
+            "start": "21:00",
+            "end": "23:30",
+            "traveler_ids": [
+              "itai"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "items": [
+          {
+            "activity_id": "A-ETH-03",
+            "start": "09:30",
+            "end": "11:30",
+            "traveler_ids": [
+              "noa",
+              "itai",
+              "ran",
+              "yael"
+            ]
+          },
+          {
+            "activity_id": "A-ETH-08",
+            "start": "10:00",
+            "end": "12:00",
+            "traveler_ids": [
+              "dana"
+            ]
+          }
+        ]
+      }
+    ],
+    "tradeoffs": [
+      {
+        "traveler_id": "dana",
+        "issue": "המצפה התת-ימי (40 מדרגות) לא מתאים לדנה, כי המגבלה שלה היא 10 מדרגות",
+        "decision": "ב-15.3 דנה הולכת לספא ובריכת מים מינרליים (0 מדרגות) באותו זמן, והשאר במצפה",
+        "reason": "המצפה מסומן cannot_join לדנה. הספא עולה 160 ₪ והוא פתוח 10:00-18:00"
+      },
+      {
+        "traveler_id": "ran",
+        "issue": "תקרת התקציב של רן היא 840 ₪",
+        "decision": "רן לא מצטרף לערבי הברים ולא להמשך הערבים. הוא בפעילויות היום של הקבוצה בלבד",
+        "reason": "סך הפעילויות של רן הוא 825 ₪: שנורקלינג 45, שייט 120, ג'יפים 220, שנורקלינג 45, ספא 160, מסעדת הפרדס 140 והמצפה 95. נשארו לו 15 ₪"
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "איתי צמחוני",
+        "decision": "הארוחה היחידה בלו\"ז היא מסעדת \"הפרדס\" הצמחונית, ב-14.3. לא שובצה מסעדת בשרים או דגים",
+        "reason": "מסעדת הפרדס מסומנת vegetarian_ok=true. מסעדות הדגים והבשרים מסומנות cannot_join לאיתי"
+      },
+      {
+        "traveler_id": "itai",
+        "issue": "חיי לילה",
+        "decision": "איתי יוצא ארבעה ערבים: בר אלמוג ב-11.3 וב-13.3, וברי הטיילת ב-12.3 וב-14.3. יעל מצטרפת ב-12.3 וב-13.3",
+        "reason": "הערב הוא הזמן היחיד של פעילויות חיי הלילה, בשעות 20:30-23:30. כל בר מופיע פעמיים לכל היותר"
+      },
+      {
+        "traveler_id": "noa",
+        "issue": "נועה רוצה שקט וטבע, והברים אינם שקטים",
+        "decision": "נועה לא משובצת לברים. יש לה שנורקלינג ושייט שקיעה ב-11.3, ג'יפים ב-12.3, שנורקלינג ב-13.3 וספא ב-14.3",
+        "reason": "שנורקלינג, שייט וספא מסומנים quiet. שנורקלינג וג'יפים הם קטגוריית nature"
+      },
+      {
+        "traveler_id": null,
+        "issue": "שבת 13.3: פתוחים רק שנורקלינג ושני ברים",
+        "decision": "ביום ש' כולם בשנורקלינג בבוקר, ובערב איתי ויעל בבר אלמוג",
+        "reason": "A-ETH-01 ו-A-ETH-07 ו-A-ETH-10 הם הפעילויות היחידות שחזרו לתאריך הזה. השנורקלינג בפעם השנייה בטיול, כך שלא עוברים את המגבלה של שתי פעמים"
+      },
+      {
+        "traveler_id": null,
+        "issue": "תקציב הקבוצה",
+        "decision": "נשארו כ-310 ₪ מהתקציב",
+        "reason": "סך הפעילויות הוא 4790 ₪ מתוך 5100 ₪"
+      }
+    ],
+    "summary": "שנורקלינג, שייט שקיעה וג'יפים לכולם, שבת בשנורקלינג, ספא וארוחה צמחונית ב-14.3, ארבעה ערבי ברים לאיתי, ורן נשאר בתקרה של 840 ₪."
+  },
+  "code_check": []
+}

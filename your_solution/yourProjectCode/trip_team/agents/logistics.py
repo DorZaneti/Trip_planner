@@ -1,0 +1,71 @@
+"""Logistics agent: destination, transport, hotel and rooms."""
+from __future__ import annotations
+
+import json
+
+from langchain_core.tools import tool
+
+from .. import tools as T
+from ..llm import AgentRun, run_agent
+from ..plan import plan_from_parts
+from ..schemas import LogisticsProposal
+
+OWNED = ("transport:", "lodging:", "steps:", "passport:", "destination:", "everyone_travels:", "abroad_only:",
+         "budget:")  # without activities, any budget breach is already logistics' fault
+
+
+def make_tools(scn: dict) -> list:
+    @tool
+    def list_transport(destination: str) -> str:
+        """Outbound and return transport that actually runs on the trip's first and last day,
+        with price per person, when travelers are free after arrival, and by when activities must end."""
+        return json.dumps(T.list_transport(scn, destination), ensure_ascii=False)
+
+    @tool
+    def list_hotels(destination: str) -> str:
+        """Hotels in the destination: steps, quiet, price per room per night, which travelers are
+        blocked by steps, and the total cost of every room layout for the whole stay."""
+        return json.dumps(T.list_hotels(scn, destination), ensure_ascii=False)
+
+    @tool
+    def check_passports(destination: str) -> str:
+        """Which travelers' passports are valid for the destination under rules.json."""
+        return json.dumps(T.check_passports(scn, destination), ensure_ascii=False)
+
+    @tool
+    def required_documents(destination: str) -> str:
+        """Entry documents the destination requires and their fee for the whole group."""
+        ids = [t["id"] for t in scn["travelers"]]
+        return json.dumps(T.required_documents(destination, ids), ensure_ascii=False)
+
+    return [list_transport, list_hotels, check_passports, required_documents]
+
+
+def build_message(scn: dict, screening: dict, instruction: str = "") -> str:
+    travelers = [{k: t[k] for k in ("id", "name", "max_steps", "dietary", "personal_budget_ils", "wishes")}
+                 for t in scn["travelers"]]
+    parts = {
+        "scenario_id": scn["scenario_id"],
+        "trip": scn["trip"],
+        "group_budget_ils": scn["group_budget_ils"],
+        "abroad_only": scn.get("abroad_only"),
+        "travelers": travelers,
+        "destination_screening": [{k: d[k] for k in ("destination", "possible", "breaks", "passport_blocked")}
+                                  | {"floor_total": (d["floor"] or {}).get("floor_total")}
+                                  for d in screening["destinations"]],
+    }
+    msg = "נתוני המשימה:\n" + json.dumps(parts, ensure_ascii=False, indent=1)
+    if instruction:
+        msg += "\n\nהוראה מסוכן הנסיעות:\n" + instruction
+    return msg
+
+
+def code_check(scn: dict, out: LogisticsProposal) -> list[str]:
+    ev = T.evaluate_plan(scn, plan_from_parts(scn, out, None))
+    return [p for p in ev["problems"] if p.startswith(OWNED)]
+
+
+def run(scn: dict, screening: dict, instruction: str = "", tier: str = "fast") -> AgentRun:
+    return run_agent("logistics", make_tools(scn), LogisticsProposal,
+                     build_message(scn, screening, instruction), tier=tier,
+                     check=lambda out: code_check(scn, out))
