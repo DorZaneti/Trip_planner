@@ -17,6 +17,7 @@ from trip_team.tools import evaluate_plan
 from trip_team.world import DATA_DIR, REPO_ROOT, load_scenario
 
 load_dotenv(Path(__file__).with_name(".env"))
+sys.stdout.reconfigure(encoding="utf-8")
 
 STAGE1 = REPO_ROOT / "your_solution" / "stage1-single-agent"
 RUNS = STAGE1 / "runs"
@@ -26,7 +27,7 @@ FORMAT_DIR = REPO_ROOT / "instructions_and_data" / "output-format"
 def prompt_text() -> str:
     """The system prompt lives in prompt.md between the two ``` fences, so the doc and the run never drift."""
     md = (STAGE1 / "prompt.md").read_text(encoding="utf-8")
-    return re.search(r"```text\n(.*?)\n```", md, re.S).group(1)
+    return re.search(r"```text\r?\n(.*?)\r?\n```", md, re.S).group(1)
 
 
 def build_user_message(scn: dict) -> str:
