@@ -1,0 +1,5 @@
+model: claude-haiku-5-5
+status: infeasible
+FAIL alternative 1: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך [abroad_only, budget, everyone_travels, passport]
+FAIL alternative 2: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך [abroad_only, budget, everyone_travels, passport]
+NOTE (manual): T-ETH-B2, T-ETH-R1, T-ETH-R2 and all ATH/LON returns run on mon. The infeasible verdict is based on a false fact.

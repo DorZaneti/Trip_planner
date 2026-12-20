@@ -1,0 +1,5 @@
+model: claude-haiku-5-5
+status: feasible
+destination: ETH
+claimed total: 15565
+computed total: 15565

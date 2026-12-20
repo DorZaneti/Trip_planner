@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from langchain_anthropic import ChatAnthropic
 
 from trip_team.tools import evaluate_plan
-from trip_team.world import DATA_DIR, REPO_ROOT, load_scenario
+from trip_team.world import DATA_DIR, REPO_ROOT, load_scenario, validator, world
 
 load_dotenv(Path(__file__).with_name(".env"))
 sys.stdout.reconfigure(encoding="utf-8")
@@ -48,8 +48,11 @@ def extract_json(text: str) -> dict:
 
 def run(sid: str, model: str) -> None:
     scn = load_scenario(sid)
-    llm = ChatAnthropic(model=model, max_tokens=8000, temperature=0)
-    reply = llm.invoke([("system", prompt_text()), ("human", build_user_message(scn))]).content
+    llm = ChatAnthropic(model=model, max_tokens=16000)
+    msg = llm.invoke([("system", prompt_text()), ("human", build_user_message(scn))])
+    reply = msg.text
+    meta = msg.response_metadata
+    print(sid, "stop_reason:", meta.get("stop_reason"), "usage:", msg.usage_metadata)
     RUNS.mkdir(parents=True, exist_ok=True)
     (RUNS / f"{sid}_raw.md").write_text(reply, encoding="utf-8")
     try:
@@ -60,11 +63,14 @@ def run(sid: str, model: str) -> None:
         return
     (RUNS / f"{sid}_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [f"model: {model}", f"status: {plan.get('status')}", f"destination: {plan.get('destination')}",
-             f"claimed total: {plan.get('budget', {}).get('total')}"]
+             f"claimed total: {(plan.get('budget') or {}).get('total')}"]
     if plan.get("status") == "feasible":
         ev = evaluate_plan(scn, plan)
         lines.append(f"computed total: {(ev['computed'] or {}).get('total')}")
         lines += ["FAIL " + p for p in ev["problems"]] + ["WISH " + w for w in ev["wishes"]]
+    else:  # infeasible (or a bad status): the official structural checks
+        fails, _ = validator().check_trip_plan(world(), scn, plan)
+        lines += ["FAIL " + f for f in fails]
     (RUNS / f"{sid}_check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
