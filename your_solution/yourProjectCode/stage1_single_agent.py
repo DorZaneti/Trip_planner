@@ -1,0 +1,75 @@
+"""Stage 1: one agent, one prompt, no tools. We want to see where it breaks.
+
+Run: python stage1_single_agent.py s2 s3
+Writes the raw reply, the parsed plan and the official checker's verdict to
+your_solution/stage1-single-agent/runs/.
+"""
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+from dotenv import load_dotenv
+from langchain_anthropic import ChatAnthropic
+
+from trip_team.tools import evaluate_plan
+from trip_team.world import DATA_DIR, REPO_ROOT, load_scenario
+
+load_dotenv(Path(__file__).with_name(".env"))
+
+STAGE1 = REPO_ROOT / "your_solution" / "stage1-single-agent"
+RUNS = STAGE1 / "runs"
+FORMAT_DIR = REPO_ROOT / "instructions_and_data" / "output-format"
+
+
+def prompt_text() -> str:
+    """The system prompt lives in prompt.md between the two ``` fences, so the doc and the run never drift."""
+    md = (STAGE1 / "prompt.md").read_text(encoding="utf-8")
+    return re.search(r"```text\n(.*?)\n```", md, re.S).group(1)
+
+
+def build_user_message(scn: dict) -> str:
+    files = {name: (DATA_DIR / name).read_text(encoding="utf-8")
+             for name in ("rules.json", "transport.json", "hotels.json", "activities.json")}
+    example = (FORMAT_DIR / "example_trip_plan.json").read_text(encoding="utf-8")
+    parts = [f"### {n}\n{c}" for n, c in files.items()]
+    parts.append(f"### example_trip_plan.json (פורמט בלבד, תרחיש אחר)\n{example}")
+    parts.append(f"### התרחיש\n{json.dumps(scn, ensure_ascii=False, indent=2)}")
+    return "\n\n".join(parts)
+
+
+def extract_json(text: str) -> dict:
+    m = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.S)
+    raw = m.group(1) if m else text[text.find("{"): text.rfind("}") + 1]
+    return json.loads(raw)
+
+
+def run(sid: str, model: str) -> None:
+    scn = load_scenario(sid)
+    llm = ChatAnthropic(model=model, max_tokens=8000, temperature=0)
+    reply = llm.invoke([("system", prompt_text()), ("human", build_user_message(scn))]).content
+    RUNS.mkdir(parents=True, exist_ok=True)
+    (RUNS / f"{sid}_raw.md").write_text(reply, encoding="utf-8")
+    try:
+        plan = extract_json(reply)
+    except Exception as ex:  # a broken JSON is itself a failure worth logging
+        (RUNS / f"{sid}_check.txt").write_text(f"JSON parse error: {ex}\n", encoding="utf-8")
+        print(sid, "JSON parse error:", ex)
+        return
+    (RUNS / f"{sid}_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    lines = [f"model: {model}", f"status: {plan.get('status')}", f"destination: {plan.get('destination')}",
+             f"claimed total: {plan.get('budget', {}).get('total')}"]
+    if plan.get("status") == "feasible":
+        ev = evaluate_plan(scn, plan)
+        lines.append(f"computed total: {(ev['computed'] or {}).get('total')}")
+        lines += ["FAIL " + p for p in ev["problems"]] + ["WISH " + w for w in ev["wishes"]]
+    (RUNS / f"{sid}_check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    model = os.getenv("MODEL_FAST", "claude-haiku-5-5")
+    for sid in sys.argv[1:] or ["s2", "s3"]:
+        print(f"=== {sid} ===")
+        run(sid, model)
