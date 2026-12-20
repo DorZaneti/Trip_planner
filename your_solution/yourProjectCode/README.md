@@ -1,4 +1,6 @@
-# Trip team: how to run
+# צוות סוכנים לתכנון טיול
+
+## איך מריצים
 
 Python 3.13, LangGraph + LangChain, Claude (Haiku first, Sonnet when the code escalates).
 
