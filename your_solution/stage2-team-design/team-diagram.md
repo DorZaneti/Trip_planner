@@ -16,8 +16,8 @@ flowchart TD
     TA -- "3. בדוק" --> COM["סוכן הכללים (וטו)<br/>דרכונים, ETA, מדרגות, שעות, שבת, תזונה"]
     BUD -. "veto + סיבה" .-> TA
     COM -. "veto + סיבה" .-> TA
-    BUD -- "approve" --> TA
-    COM -- "approve" --> TA
+    BUD -- "approve (+ הערות לידיעה)" --> TA
+    COM -- "approve (+ הערות לידיעה)" --> TA
 
     TA -- "כולם אישרו" --> OUT[/"trip_plan + trace<br/>אחרי validate.py"/]
     TA -- "אין יעד אפשרי או 3 סבבים" --> HUMAN[/"פנייה לנועה<br/>infeasible + 2 חלופות + שאלה"/]
