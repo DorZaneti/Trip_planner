@@ -51,7 +51,10 @@ def build_message(scn: dict, screening: dict, instruction: str = "") -> str:
         "abroad_only": scn.get("abroad_only"),
         "travelers": travelers,
         "destination_screening": [{k: d[k] for k in ("destination", "possible", "breaks", "passport_blocked")}
-                                  | {"floor_total": (d["floor"] or {}).get("floor_total")}
+                                  | {"floor_total": (d["floor"] or {}).get("floor_total"),
+                                     "local_transport_pp_per_day":
+                                         T.world().rules["destinations"][d["destination"]]["local_transport_pp_per_day"],
+                                     "days_of_local_transport": T.nights(scn) + 1}
                                   for d in screening["destinations"]],
     }
     msg = "נתוני המשימה:\n" + json.dumps(parts, ensure_ascii=False, indent=1)
