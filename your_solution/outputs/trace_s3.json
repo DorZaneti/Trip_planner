@@ -1,0 +1,55 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "פותח משימה. יעדים אפשריים: ETH, LON. שולח ללוגיסטיקה",
+    "to": "logistics"
+  },
+  {
+    "step": 2,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "ETH, טיסה הלוך וחזור, מלון ים סוף השקט על החוף",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 3,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "שנורקלינג וארוחות צמחוניות לכולם, ספא ושייט לנועה, ערבי ברים לאיתי, ג'יפים ליום 23 לחלק מהקבוצה, מצפה ליום 24 בלי דנה, וסיום שנורקלינג וספא ביום האחרון עד 16:00",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "19,410 מתוך 30,000, רן ב-3,875 מתוך 6,000, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 5,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "כל הכללים מתקיימים, מאשר.",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התקציב והכללים אישרו. התוכנית מוכנה"
+  }
+]

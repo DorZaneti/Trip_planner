@@ -1,0 +1,339 @@
+{
+  "scenario_id": "s3",
+  "status": "feasible",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-F1",
+      "date": "2027-03-21",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-25",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-21",
+      "check_out": "2027-03-25",
+      "rooms": [
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "noa"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "dana",
+            "itai"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-21",
+      "items": [
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-22",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "08:30",
+          "end": "11:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "14:00",
+          "end": "16:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "yael",
+            "ran"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-23",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:30",
+          "end": "15:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai",
+            "yael",
+            "ran"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-24",
+      "items": [
+        {
+          "activity_id": "A-ETH-03",
+          "start": "09:00",
+          "end": "11:00",
+          "traveler_ids": [
+            "noa",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "dana"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:30",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-25",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "08:30",
+          "end": "11:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "12:00",
+          "end": "13:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "14:00",
+          "end": "16:00",
+          "traveler_ids": [
+            "noa",
+            "yael",
+            "ran"
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [],
+  "tradeoffs": [
+    {
+      "traveler_id": "noa",
+      "issue": "LON אפשרי אבל יקר יותר: טיסה 1350 ₪ לכיוון לעומת 280 ₪ ב-ETH, והמלון הזול ביותר ב-LON עולה 5680 ₪ לשהייה",
+      "decision": "בחרתי ב-ETH",
+      "reason": "ETH זול בהרבה והמלון 'ים סוף' הוא השקט ביותר עם 0 מדרגות, מה שתואם את הבקשה לשקט ולטבע"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "איתי ביקש חיי לילה, ומלון 'ים סוף' הוא ריזורט שקט",
+      "decision": "המלון נבחר בגלל נועה ודנה, ואיתי מקבל את זה כפשרה",
+      "reason": "שני מלונות ETH אחרים הם 'הר' (חסום לדנה, 24 מדרגות) ו'הטיילת' (4 מדרגות, לא שקט, ועלות גבוהה יותר); דנה מוגבלת ל-10 מדרגות"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "לרן תקרה אישית של 6000 ₪, ולכן אסור לו חדר יחיד",
+      "decision": "רן בחדר זוגי עם יעל, וטיסה זהה לכולם",
+      "reason": "טיסה הלוך 280 ₪ וחזור 280 ₪, וחלקו בחדר הזוגי 900 ₪ ללילה מתחלק בין השניים; זה נשאר מתחת לתקרה"
+    },
+    {
+      "traveler_id": null,
+      "issue": "חלוקת החדרים והתחבורה המקומית",
+      "decision": "חלוקת חדרים: נועה לבד, דנה ואיתי, רן ויעל. הטיסות: הלוך F1 נוחת 08:25, חזור R2 והפעילויות נגמרות עד 16:00. תחבורה מקומית לא חושבה",
+      "reason": "הזוגות הם הצעה שנועה יכולה לשנות. מחיר המלון לכל השהייה 9600 ₪, מסמכים 0 ₪, ותחבורה מקומית לא מופיעה בכלים ולכן לא נכללה בחישוב"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "המצפה התת-ימי לא מותר לדנה (40 צעדים מעל התקרה של 10)",
+      "decision": "דנה לא משתתפת במצפה ביום 24; במקומו ספא 10:00-12:00",
+      "reason": "המצפה מסומן cannot_join עבורה, והספא ללא צעדים ופתוח באותה שעה"
+    },
+    {
+      "traveler_id": "noa",
+      "issue": "נועה לא מצטרפת לטיול הג'יפים ביום 23",
+      "decision": "נועה מצטרפת רק לארוחה בהפרדס 13:30-15:00 באותו יום",
+      "reason": "הטיול אינו שקט ולנועה יש רצון לשקט; היא מקבלת שקט וטבע בשנורקלינג וביום 22 בספא"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "מסעדות הנמל והאש לא מתאימות לאיתי (לא צמחוני)",
+      "decision": "כל הארוחות של איתי במסעדה הצמחונית הפרדס בלבד",
+      "reason": "vegetarian_ok=true רק בהפרדס"
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "רצון חיי לילה של איתי",
+      "decision": "ערבי ברים: בר אלמוג ביום 22 וביום 24, ברים בטיילת ביום 21 וביום 23",
+      "reason": "רצון חיי הלילה קוים במלואו"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "תקציב רן הוא 3640 ש\"ח לפעילויות",
+      "decision": "סך הפעילויות של רן 1515 ש\"ח, ותקציב הקבוצה 7010 מתוך 17600",
+      "reason": "כל השיבוצים בתוך התקרה, ולא נדרש לחתוך משתתפים"
+    },
+    {
+      "traveler_id": null,
+      "issue": "נשארו 10,590 ₪ מתוך תקציב הקבוצה של 30,000 ₪",
+      "decision": "לא לשנות כרגע, לידיעת נועה",
+      "reason": "אין חריגה, והתוכנית מסתכמת ב-19,410 ₪. אם רוצים מלון שקט יותר או פעילויות נוספות, יש מרווח תקציבי לזה"
+    },
+    {
+      "traveler_id": null,
+      "issue": "תחבורה מקומית לא נכללה בחישוב (0 ₪)",
+      "decision": "לבדוק את העלות לפני אישור סופי",
+      "reason": "התקציב של 19,410 ₪ עשוי להיות חסר בגלל תחבורה מקומית שלא חושבה, אף שהמרווח הגבוה מכסה זאת כנראה"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "רן ב-3,875 ₪ מתוך תקרה אישית של 6,000 ₪",
+      "decision": "אין צורך בפעולה",
+      "reason": "יש מרווח של 2,125 ₪, כך שתוספת קטנה לא תחייב החלטה"
+    }
+  ],
+  "budget": {
+    "total": 19410,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 9600,
+      "activities": 7010,
+      "documents": 0,
+      "local_transport": 0
+    }
+  }
+}

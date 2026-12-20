@@ -1,0 +1,139 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "escalate",
+    "round": 1,
+    "summary": "הסינון בקוד: אין יעד שעומד בכל האילוצים (ETH: abroad_only; ATH: passport; LON: budget). לא מתפשר בשקט: בונה חלופות לנועה"
+  },
+  {
+    "step": 2,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] שולח לצוות לבנות תוכנית מלאה",
+    "to": "logistics"
+  },
+  {
+    "step": 3,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] פותח משימה. יעדים אפשריים: ATH. שולח ללוגיסטיקה",
+    "to": "logistics"
+  },
+  {
+    "step": 4,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] אתונה, טיסה הלוך בבוקר וחזור בערב, מלון מטרופוליס עם מעלית, שני חדרים זוגיים.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 5,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] ליקבטוס, אקרופוליס וסאוניון לטבע ותרבות, שני ערבי ברים לאיתי, חמאם ומוזיאון שקטים לנועה, והתאמות לדנה בכל יום.",
+    "model": "strong",
+    "escalated": true
+  },
+  {
+    "step": 6,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] 16,795 מתוך 17,000, רן ב-4,190 מתוך 4,500, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 7,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] כל הכללים מתקיימים, מאשר. הערה אחת לנועה: המלון לא שקט, וזה מתועד.",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 8,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] התקציב והכללים אישרו. התוכנית מוכנה"
+  },
+  {
+    "step": 9,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] שולח לצוות לבנות תוכנית מלאה",
+    "to": "logistics"
+  },
+  {
+    "step": 10,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] פותח משימה. יעדים אפשריים: ETH. שולח ללוגיסטיקה",
+    "to": "logistics"
+  },
+  {
+    "step": 11,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] אילת לא רלוונטית. ETH, טיסה הלוך וחזור, מלון ים סוף השקט על החוף.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 12,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] שנורקלינג ושייט שקיעה לכולם, ג'יפים ביום שני, ספא ביום רביעי, ארוחה צמחונית ביום האחרון, וערבי ברים לאיתי; תקציב הקבוצה כ-3,825 ש\"ח ולרן כ-685 ש\"ח מתוך 2,140.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 13,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] 16,225 מתוך 17,000, אף מטייל לא מעל תקרה, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 14,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] כל הכללים מתקיימים, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 15,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] התקציב והכללים אישרו. התוכנית מוכנה"
+  },
+  {
+    "step": 16,
+    "agent": "travel_agent",
+    "action": "escalate",
+    "round": 1,
+    "summary": "פונה לנועה: נועה, אין יעד שעומד בכל האילוצים, ולכן צריך להחליט על מה מוותרים: (1) אתונה בלי יעל, כלומר לא כולם נוסעים: נוסעים ארבעה (נועה, דנה, איתי ורן) ב-16,795 ₪ בסך הכול, כ-4,190 ₪ לאדם (דנה 4,225 ₪). דנה חסומה בשני מלונות בגלל מדרגות, אין מלון שקט, ויום 5 כמעט אבוד בגלל שעת הטיסה; או (2) אילת, בלי חו\"ל: נוסעים כל החמישה ב-16,225 ₪ בסך הכול, נועה 3,645 ₪, איתי 3,445 ₪ ודנה, רן ויעל 3,045 ₪ כל אחד. מלון \"ים סוף\" שקט ולא חסום לאף אחד, אבל איתי ביקש חיי לילה והוא לא נותן אותם, ותחבורה מקומית לא חושבה. איזה ויתור מתאים לך יותר?",
+    "model": "strong"
+  }
+]

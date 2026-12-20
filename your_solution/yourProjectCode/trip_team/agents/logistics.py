@@ -65,7 +65,8 @@ def code_check(scn: dict, out: LogisticsProposal) -> list[str]:
     return [p for p in ev["problems"] if p.startswith(OWNED)]
 
 
-def run(scn: dict, screening: dict, instruction: str = "", tier: str = "fast") -> AgentRun:
+def run(scn: dict, screening: dict, instruction: str = "", tier: str = "fast",
+        self_check: bool = False) -> AgentRun:
     return run_agent("logistics", make_tools(scn), LogisticsProposal,
                      build_message(scn, screening, instruction), tier=tier,
-                     check=lambda out: code_check(scn, out))
+                     check=None if not self_check else lambda out: code_check(scn, out))

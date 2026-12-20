@@ -74,6 +74,7 @@ def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     run = run_agent("budget", _readonly_tools(scn, plan["destination"]), Review, msg, tier=tier)
     hard = facts["budget_problems"]
     out = run.output
+    run.model_agreed = out.verdict == ("veto" if hard else "approve")
     out.verdict = "veto" if hard else "approve"
     out.problems = hard
     out.fix_owner = _owner(hard, facts["over_even_without_activities"]) if hard else None
@@ -112,6 +113,7 @@ def run_compliance(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     run = run_agent("compliance", _readonly_tools(scn, plan["destination"]), Review, msg, tier=tier)
     hard = facts["hard_problems"]
     out = run.output
+    run.model_agreed = out.verdict == ("veto" if hard else "approve")
     out.verdict = "veto" if hard else "approve"
     out.problems = hard
     out.fix_owner = _owner(hard)

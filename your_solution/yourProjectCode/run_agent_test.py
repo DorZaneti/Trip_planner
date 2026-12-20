@@ -20,11 +20,11 @@ def main(agent: str) -> None:
     if agent == "logistics":
         from trip_team.agents import logistics
         from trip_team.tools import screen_destinations
-        run = logistics.run(scn, screen_destinations(scn), inp.get("instruction", ""))
+        run = logistics.run(scn, screen_destinations(scn), inp.get("instruction", ""), self_check=True)
         extra = {"code_check": logistics.code_check(scn, run.output)}
     elif agent == "itinerary":
         from trip_team.agents import itinerary
-        run = itinerary.run(scn, inp["logistics"], inp.get("instruction", ""))
+        run = itinerary.run(scn, inp["logistics"], inp.get("instruction", ""), self_check=True)
         extra = {"code_check": itinerary.code_check(scn, inp["logistics"], run.output)}
     elif agent in ("budget", "compliance"):
         mod = __import__(f"trip_team.agents.{agent}", fromlist=["run"])

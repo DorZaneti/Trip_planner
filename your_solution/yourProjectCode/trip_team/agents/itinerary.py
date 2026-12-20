@@ -75,8 +75,9 @@ def code_check(scn: dict, logistics, out: ItineraryProposal) -> list[str]:
     return [p for p in ev["problems"] if p.startswith(OWNED)]
 
 
-def run(scn: dict, logistics, instruction: str = "", tier: str = "fast") -> AgentRun:
+def run(scn: dict, logistics, instruction: str = "", tier: str = "fast",
+        self_check: bool = False) -> AgentRun:
     dest = _as_dict(logistics)["destination"]
     return run_agent("itinerary", make_tools(scn, dest), ItineraryProposal,
                      build_message(scn, logistics, instruction), tier=tier,
-                     check=lambda out: code_check(scn, logistics, out))
+                     check=None if not self_check else lambda out: code_check(scn, logistics, out))

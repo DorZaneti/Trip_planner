@@ -22,13 +22,15 @@ from .world import REPO_ROOT
 load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 STAGE3 = REPO_ROOT / "your_solution" / "stage3-agents"
+STAGE4 = REPO_ROOT / "your_solution" / "stage4-travel-agent"
 TIERS = {"fast": os.getenv("MODEL_FAST", "claude-haiku-5-5"),
          "strong": os.getenv("MODEL_STRONG", "claude-sonnet-5-5")}
 
 
 def load_prompt(agent_name: str) -> str:
     """The prompt lives in stage3-agents/<agent>/agent.md, in the ```text block, so doc and code never drift."""
-    md = (STAGE3 / agent_name / "agent.md").read_text(encoding="utf-8")
+    path = STAGE4 / "travel-agent.md" if agent_name == "travel_agent" else STAGE3 / agent_name / "agent.md"
+    md = path.read_text(encoding="utf-8")
     m = re.search(r"```text\r?\n(.*?)\r?\n```", md, re.S)
     if not m:
         raise ValueError(f"no ```text prompt block in {agent_name}/agent.md")

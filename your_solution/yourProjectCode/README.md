@@ -1,6 +1,15 @@
-כאן שמים את כל תיקיית הפרויקט שכתבתם: הקוד, הסוכנים וההגדרות. בלי `.env` אמיתי, `node_modules` ו-`venv`.
-חובה: קובץ `README.md` בתיקייה הזאת עם פסקה "איך מריצים" (3 עד 5 שורות), וקובץ `.env.example` עם שמות המפתחות הנדרשים בלי הערכים, למשל:
+# Trip team: how to run
+
+Python 3.13, LangGraph + LangChain, Claude (Haiku first, Sonnet when the code escalates).
 
 ```
-OPENAI_API_KEY=
+py -m venv venv && venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env        # paste your ANTHROPIC_API_KEY into .env
+python run_trip.py all        # writes ../outputs/trip_plan_sN.json + trace_sN.json
+python ../../instructions_and_data/selfValidationTool/validate.py ../outputs
 ```
+
+- `python run_agent_test.py <logistics|itinerary|budget|compliance>`: run one agent alone on its `stage3-agents/<agent>/test_input.json`.
+- `pytest`: tests for the deterministic tools.
+- Code map: `trip_team/graph.py` (the LangGraph orchestrator), `trip_team/travel_agent.py` (feasible / infeasible flow), `trip_team/agents/` (the four workers), `trip_team/tools.py` (deterministic checks that reuse the official validator). Prompts live in each agent's `agent.md`.
