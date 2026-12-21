@@ -100,7 +100,7 @@ def _review_node(name, mod):
     def node(state: TripState) -> dict:
         run = mod.run(state["scn"], _plan(state))
         out = run.output
-        summary = out.summary if getattr(run, "model_agreed", True) else (
+        summary = out.summary if (getattr(run, "model_agreed", True) and out.summary) else (
             ("פוסל: " + out.problems[0]) if out.problems else "כל האילוצים מתקיימים, מאשר")
         return {"reviews": {name: out.model_dump()},
                 "trace": [_ev(state, name, out.verdict, summary, model=run.tier, fix_owner=out.fix_owner,
