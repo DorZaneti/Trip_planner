@@ -5,14 +5,15 @@
     "action": "propose",
     "round": 1,
     "summary": "פותח משימה. יעדים אפשריים: ETH. שולח ללוגיסטיקה",
-    "to": "logistics"
+    "to": "logistics",
+    "model": "code"
   },
   {
     "step": 2,
     "agent": "logistics",
     "action": "propose",
     "round": 1,
-    "summary": "ETH, טיסה הלוך וחזור, מלון ים סוף השקט על החוף",
+    "summary": "אילת: T-ETH-F1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
     "model": "fast",
     "escalated": false
   },
@@ -21,7 +22,7 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "שנורקלינג, שייט שקיעה וג'יפים לכולם, ערבי ברים לאיתי ולקבוצה ביום 13, ספא ביום 14, ובוקר החזרה בג'יפים או בספא לרן.",
+    "summary": "שנורקלינג ושייט לכולם בימים שונים, ג'יפים בהרי אילת בשישי ובשני לכולם, ערבי ברים לאיתי בלבד בכל יום חיי לילה, שבת בים.",
     "model": "fast",
     "escalated": false
   },
@@ -30,7 +31,7 @@
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "17,070 מתוך 17,500, רן ב-3,150 מתוך 3,200, מאשר",
+    "summary": "16,650 מתוך 17,500, רן ב-3,130 מתוך 3,200, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -50,6 +51,15 @@
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
-    "summary": "התקציב והכללים אישרו. התוכנית מוכנה"
+    "summary": "התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התוכנית מוכנה: אילת ב-16,650 ₪",
+    "model": "code"
   }
 ]

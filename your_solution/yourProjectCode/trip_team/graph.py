@@ -67,7 +67,18 @@ def dispatch(state: TripState) -> dict:
         msg += " תקרות אישיות: " + ", ".join(caps) + "."
     return {"round": 1, "veto_counts": {}, "instruction": {"logistics": msg},
             "trace": [_ev({**state, "round": 1}, "travel_agent", "propose",
-                          f"פותח משימה. יעדים אפשריים: {', '.join(possible)}. שולח ללוגיסטיקה", to="logistics")]}
+                          f"פותח משימה. יעדים אפשריים: {', '.join(possible)}. שולח ללוגיסטיקה", to="logistics",
+                          model="code")]}
+
+
+def _logistics_summary(out: dict) -> str:
+    """Built in code from the proposal itself, so the trace never says one destination and plans another."""
+    w = T.world()
+    names = {"ETH": "אילת", "ATH": "אתונה", "LON": "לונדון"}
+    tickets = sorted({t["transport_id"] for t in out["transport"]})
+    hotels = ", ".join(w.hotels[lo["hotel_id"]]["name"] for lo in out["lodging"] if lo["hotel_id"] in w.hotels)
+    rooms = sum(len(lo["rooms"]) for lo in out["lodging"])
+    return f"{names.get(out['destination'], out['destination'])}: {', '.join(tickets)}, {hotels}, {rooms} חדרים"
 
 
 def logistics_node(state: TripState) -> dict:
@@ -80,7 +91,8 @@ def logistics_node(state: TripState) -> dict:
             "instruction": {**state["instruction"],
                             "itinerary": state["instruction"].get("itinerary") or
                             f"סבב {state['round']}. היעד, התחבורה והמלון נקבעו. בנה מסלול לכל יום ולכל מטייל."},
-            "trace": [_ev(state, "logistics", action, out["summary"], model=run.tier, escalated=run.escalated)]}
+            "trace": [_ev(state, "logistics", action, _logistics_summary(out), model=run.tier,
+                          escalated=run.escalated)]}
 
 
 def itinerary_node(state: TripState) -> dict:
@@ -114,14 +126,14 @@ def decide(state: TripState) -> dict:
     vetoes = {k: r for k, r in reviews.items() if r["verdict"] == "veto"}
     if not vetoes:
         return {"status": "approved", "owner": "",
-                "trace": [_ev(state, "travel_agent", "approve", "התקציב והכללים אישרו. התוכנית מוכנה")]}
+                "trace": [_ev(state, "travel_agent", "approve", "התקציב והכללים אישרו. התוכנית מוכנה", model="code")]}
     owner = "logistics" if any(r["fix_owner"] == "logistics" for r in vetoes.values()) else "itinerary"
     counts = dict(state.get("veto_counts", {}))
     counts[owner] = counts.get(owner, 0) + 1
     if state["round"] >= MAX_ROUNDS:
         return {"status": "stuck", "veto_counts": counts,
                 "trace": [_ev(state, "travel_agent", "escalate",
-                              f"אחרי {MAX_ROUNDS} סבבים עדיין יש פסילה ({', '.join(vetoes)}). עוצר ופונה לנועה")]}
+                              f"אחרי {MAX_ROUNDS} סבבים עדיין יש פסילה ({', '.join(vetoes)}). עוצר ופונה לנועה", model="code")]}
     nxt = state["round"] + 1
     problems = [p for r in vetoes.values() for p in r["problems"]]
     suggestions = [s for r in vetoes.values() for s in r["suggestions"]]
@@ -136,7 +148,7 @@ def decide(state: TripState) -> dict:
         instr["itinerary"] = text + "\nהלוגיסטיקה עודכנה, ולכן בנה את המסלול מחדש לפי השעות והמלון החדשים."
     return {"round": nxt, "owner": owner, "veto_counts": counts, "instruction": instr,
             "trace": [_ev({**state, "round": nxt}, "travel_agent", "revise",
-                          f"מחזיר ל-{owner} לתיקון: {problems[0][:120]}", to=owner)]}
+                          f"מחזיר ל-{owner} לתיקון: {problems[0][:120]}", to=owner, model="code")]}
 
 
 def route(state: TripState) -> str:

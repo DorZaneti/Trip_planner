@@ -4,7 +4,8 @@
     "agent": "travel_agent",
     "action": "escalate",
     "round": 1,
-    "summary": "הסינון בקוד: אין יעד שעומד בכל האילוצים (ETH: abroad_only; ATH: passport; LON: budget). לא מתפשר בשקט: בונה חלופות לנועה"
+    "summary": "הסינון בקוד: אין יעד שעומד בכל האילוצים (ETH: abroad_only; ATH: passport; LON: budget). לא מתפשר בשקט: בונה חלופות לנועה",
+    "model": "code"
   },
   {
     "step": 2,
@@ -12,7 +13,8 @@
     "action": "propose",
     "round": 1,
     "summary": "[חלופה 1: ATH, משחררת everyone_travels] שולח לצוות לבנות תוכנית מלאה",
-    "to": "logistics"
+    "to": "logistics",
+    "model": "code"
   },
   {
     "step": 3,
@@ -20,14 +22,15 @@
     "action": "propose",
     "round": 1,
     "summary": "[חלופה 1: ATH, משחררת everyone_travels] פותח משימה. יעדים אפשריים: ATH. שולח ללוגיסטיקה",
-    "to": "logistics"
+    "to": "logistics",
+    "model": "code"
   },
   {
     "step": 4,
     "agent": "logistics",
     "action": "propose",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] אתונה, טיסה הלוך ב-7.3 וחזור ב-11.3, מלון מטרופוליס עם מעלית, שני חדרים זוגיים.",
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] אתונה: T-ATH-F1, T-ATH-R2, מלון \"מטרופוליס\" עם מעלית, 2 חדרים",
     "model": "fast",
     "escalated": false
   },
@@ -36,7 +39,7 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] אקרופוליס וסאוניון לנועה, איתי ורן, חלופות נגישות לדנה, רכבל בליקבטוס פעמיים לכולם, שני ערבי ברים לאיתי וארוחת גג משותפת.",
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] ליקבטוס, מוזיאון וחמאם לכולם, ארוחות בטברנה ובגג, שני ערבי ברים לאיתי עם דנה ורן, ושקט ללא ברים לנועה.",
     "model": "strong",
     "escalated": true
   },
@@ -45,7 +48,7 @@
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] 15,305 מתוך 17,000, דנה ב-3,885 הגבוה ביותר, אין חריגה מתקרות אישיות, מאשר",
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] 15,340 מתוך 17,000, רן ב-3,885 מתוך 4,500, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -55,7 +58,7 @@
     "agent": "compliance",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] כל הכללים מתקיימים, מאשר. נועה: המלון H-ATH-2 לא שקט, הבחירה מתועדת.",
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] כל הכללים מתקיימים, מאשר.",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -65,7 +68,8 @@
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] התקציב והכללים אישרו. התוכנית מוכנה"
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
   },
   {
     "step": 9,
@@ -73,7 +77,8 @@
     "action": "propose",
     "round": 1,
     "summary": "[חלופה 2: ETH, משחררת abroad_only] שולח לצוות לבנות תוכנית מלאה",
-    "to": "logistics"
+    "to": "logistics",
+    "model": "code"
   },
   {
     "step": 10,
@@ -81,14 +86,15 @@
     "action": "propose",
     "round": 1,
     "summary": "[חלופה 2: ETH, משחררת abroad_only] פותח משימה. יעדים אפשריים: ETH. שולח ללוגיסטיקה",
-    "to": "logistics"
+    "to": "logistics",
+    "model": "code"
   },
   {
     "step": 11,
     "agent": "logistics",
     "action": "propose",
     "round": 1,
-    "summary": "[חלופה 2: ETH, משחררת abroad_only] ETH, טיסה הלוך וחזור, מלון ים סוף השקט על החוף",
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] אילת: T-ETH-B1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
     "model": "fast",
     "escalated": false
   },
@@ -97,7 +103,7 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "[חלופה 2: ETH, משחררת abroad_only] שנורקלינג לכולם, ג'יפים לאיתי ורן ויעל, מצפה לנועה איתי רן ויעל, ספא לנועה ודנה ולכולם ביום האחרון, ערבי ברים לאיתי.",
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] שנורקלינג ושייט שקיעה לכולם, ג'יפים ביום שני, ספא ביום שלישי וחמישי, ארוחה צמחונית ביום רביעי, וערב בר לאיתי ביום ראשון.",
     "model": "fast",
     "escalated": false
   },
@@ -106,7 +112,7 @@
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 2: ETH, משחררת abroad_only] 15,485 מתוך 17,000, כל המטיילים מתחת לתקרה האישית (הגבוה: נועה 3,465), מאשר",
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] 16,740 מתוך 17,000 לקבוצה, אין חריגה אישית ואין פריטים ב-heads_up, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -116,7 +122,7 @@
     "agent": "compliance",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 2: ETH, משחררת abroad_only] כל הכללים מתקיימים, מאשר",
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] כל הכללים מתקיימים, מאשר.",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -126,14 +132,15 @@
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 2: ETH, משחררת abroad_only] התקציב והכללים אישרו. התוכנית מוכנה"
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
   },
   {
     "step": 16,
     "agent": "travel_agent",
     "action": "escalate",
     "round": 1,
-    "summary": "פונה לנועה: נועה, אין תוכנית שעומדת בכל האילוצים, ויש שתי חלופות: האם לבחור באתונה בלי יעל, שבה מוותרים על כך שכולם מגיעים, העלות הכוללת 15,305 ₪ (נועה 3,740 ₪, דנה 3,885 ₪, איתי 3,840 ₪, רן 3,840 ₪) ויעל לא נוסעת, או באילת, שבה מוותרים על הדרישה של ההנהלה לחו\"ל, העלות הכוללת 15,485 ₪ (נועה 3,465 ₪, דנה 2,890 ₪, איתי 3,280 ₪, רן 2,925 ₪, יעל 2,925 ₪) וכל החמישה נוסעים, אבל זה נגד תנאי ההנהלה?",
+    "summary": "פונה לנועה: נועה, איזה אילוץ את מוכנה לשחרר: אתונה בלי יעל, שלא תיסע, בעלות כוללת של 15,340 ₪ (3,685 ₪ לנועה ו-3,885 ₪ לדנה, לאיתי ולרן), או אילת עם כל החמישה, בלי לעמוד בדרישת ההנהלה לחו\"ל, בעלות כוללת של 16,740 ₪ (3,810 ₪ לנועה, 3,300 ₪ לאיתי ו-3,210 ₪ לדנה, לרן וליעל)?",
     "model": "strong"
   }
 ]

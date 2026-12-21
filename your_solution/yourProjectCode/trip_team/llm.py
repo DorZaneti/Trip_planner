@@ -27,14 +27,14 @@ TIERS = {"fast": os.getenv("MODEL_FAST", "claude-haiku-5-5"),
          "strong": os.getenv("MODEL_STRONG", "claude-sonnet-5-5")}
 
 
-def load_prompt(agent_name: str) -> str:
+def load_prompt(agent_name: str, block: int = 0) -> str:
     """The prompt lives in stage3-agents/<agent>/agent.md, in the ```text block, so doc and code never drift."""
     path = STAGE4 / "travel-agent.md" if agent_name == "travel_agent" else STAGE3 / agent_name / "agent.md"
     md = path.read_text(encoding="utf-8")
-    m = re.search(r"```text\r?\n(.*?)\r?\n```", md, re.S)
-    if not m:
-        raise ValueError(f"no ```text prompt block in {agent_name}/agent.md")
-    return m.group(1)
+    blocks = re.findall(r"```text\r?\n(.*?)\r?\n```", md, re.S)
+    if len(blocks) <= block:
+        raise ValueError(f"no ```text prompt block #{block} for {agent_name}")
+    return blocks[block]
 
 
 class AgentRun:
@@ -56,9 +56,10 @@ def _call(tier: str, prompt: str, tools: list, schema: type[BaseModel], message:
 
 
 def run_agent(agent_name: str, tools: list, schema: type[BaseModel], message: str,
-              tier: str = "fast", check: Callable[[BaseModel], list[str]] | None = None) -> AgentRun:
+              tier: str = "fast", check: Callable[[BaseModel], list[str]] | None = None,
+              prompt_block: int = 0) -> AgentRun:
     """Runs one agent. `check` is a code-side sanity check (e.g. unknown ids); failing it escalates once."""
-    prompt = load_prompt(agent_name)
+    prompt = load_prompt(agent_name, prompt_block)
     try:
         out = _call(tier, prompt, tools, schema, message)
         problems = check(out) if check else []

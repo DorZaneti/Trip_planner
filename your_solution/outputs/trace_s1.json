@@ -5,14 +5,15 @@
     "action": "propose",
     "round": 1,
     "summary": "פותח משימה. יעדים אפשריים: ETH, LON. שולח ללוגיסטיקה",
-    "to": "logistics"
+    "to": "logistics",
+    "model": "code"
   },
   {
     "step": 2,
     "agent": "logistics",
     "action": "propose",
     "round": 1,
-    "summary": "ETH, טיסה הלוך וחזור ומלון ים סוף השקט על החוף, בעלות כוללת של 12400 ₪.",
+    "summary": "אילת: T-ETH-F1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
     "model": "fast",
     "escalated": false
   },
@@ -21,16 +22,16 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "שנורקלינג, ג'יפים, ספא ושייט שקיעה לכולם, ארוחות ב\"הפרדס\" ובמסעדת הדגים, וארבעה ערבי ברים לאיתי, עם חלופת ספא לדנה במצפה התת-ימי.",
-    "model": "strong",
-    "escalated": true
+    "summary": "שנורקלינג, ג'יפים, שייט שקיעה וספא לכולם בשיתוף, ארוחות צמחוניות בהפרדס, וערבי לילה לאיתי בלבד.",
+    "model": "fast",
+    "escalated": false
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "21,960 מתוך 38,000, אין חריגה אישית, מאשר",
+    "summary": "21,750 מתוך 38,000, אף מטייל לא מעל התקרה האישית, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -50,6 +51,79 @@
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
-    "summary": "התקציב והכללים אישרו. התוכנית מוכנה"
+    "summary": "התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[אפשרות נוספת: לונדון] גם לונדון בתקציב. מבקש מהצוות תוכנית מלאה כדי שנועה תשווה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 8,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[אפשרות נוספת: לונדון] פותח משימה. יעדים אפשריים: LON. שולח ללוגיסטיקה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 9,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "[אפשרות נוספת: לונדון] לונדון: T-LON-F2, T-LON-R2, לודג' תקציבי בצ'לסי, 3 חדרים",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 10,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "[אפשרות נוספת: לונדון] מוזיאון, גנים, שייט ונשנוש צמחוני לכולם, בר סוהו לאיתי ביום השני, ושבת... ביום חמישי מוזיאון בבוקר לכולם",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 11,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "[אפשרות נוספת: לונדון] 26,010 מתוך 38,000, נותרו 11,990, אין חריגות אישיות, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 12,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "[אפשרות נוספת: לונדון] כל הכללים מתקיימים, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 13,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "[אפשרות נוספת: לונדון] התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 14,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התוכנית: אילת ב-21,750 ₪. אפשרות נוספת בלי חריגה: לונדון: 26,010 ₪. נועה יכולה לבחור",
+    "model": "code"
   }
 ]

@@ -14,7 +14,11 @@ flowchart TD
     I --> C[כללים]
     B --> X{סוכן הנסיעות: decide}
     C --> X
-    X -->|שניהם approve| P[trip_plan feasible<br/>+ tradeoffs לנועה]
+    X -->|שניהם approve| O{עוד יעד<br/>בלי חריגה?}
+    O -->|כן| OO[אותו צוות בונה תוכנית<br/>ליעד השני: other_options]
+    O -->|לא| ED
+    OO --> ED[סוכן הנסיעות: פשרת יעד בקוד<br/>+ עריכת tradeoffs]
+    ED --> P[trip_plan feasible]
     X -->|veto, סבב < 3<br/>fix_owner = logistics| L
     X -->|veto, סבב < 3<br/>fix_owner = itinerary| I
     X -->|veto בסבב 3| E
@@ -34,4 +38,5 @@ flowchart TD
 |---|---|
 | סינון, decide, הרכבת התוכנית | קוד, בלי מודל |
 | לוגיסטיקה, מסלול, תקציב, כללים | Haiku. עוברים ל-Sonnet אם הפלט שבור או אם אותו סוכן נפסל פעמיים |
+| עריכת tradeoffs | Haiku. Sonnet אם מופיע מספר שלא היה בקלט |
 | הסבר infeasible לנועה | Sonnet |

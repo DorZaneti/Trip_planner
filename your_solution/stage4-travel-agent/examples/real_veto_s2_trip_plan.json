@@ -1,0 +1,230 @@
+{
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "transport": [
+    {
+      "transport_id": "T-ETH-F1",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-15",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-15",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "dana",
+            "itai"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "noa"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "09:00",
+          "end": "14:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "10:00",
+          "end": "13:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": [
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai",
+            "ran",
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "documents": [],
+  "tradeoffs": [
+    {
+      "traveler_id": null,
+      "issue": "בחירת היעד",
+      "decision": "אילת, 16,240 ₪ מתוך 17,500 ₪",
+      "reason": "אתונה נפסלה: הדרכון של יעל תקף עד 2027-05-20, ונדרש תוקף עד 2027-06-15. לונדון נפסלה: המינימום בלי פעילויות הוא 21,305 ₪, מול תקציב של 17,500 ₪."
+    },
+    {
+      "traveler_id": "itai",
+      "issue": "איתי ביקש חיי לילה, והמלון השקט על החוף לא מספק את זה",
+      "decision": "איתי ישתתף בפעילויות לילה מחוץ למלון",
+      "reason": "נועה ביקשה שקט וטבע, ומלון ים סוף הוא השקט ביותר מבין האפשרויות ללא מדרגות"
+    },
+    {
+      "traveler_id": "ran",
+      "issue": "לרן תקרה אישית של 3200 ₪, והוא ב-3070 ₪ (96%) עם נשארו 130 ₪ בלבד",
+      "decision": "רן נשאר באותה טיסה ובחדר זוגי, ושובץ לשייט השקיעה ב-14.3 כי לא היה משובץ לשום פעילות באותו יום. כל תוספת לרן תחייב החלטה מפורשת",
+      "reason": "תוספת קטנה כמו פעילות נוספת או יציאה לארוחה עלולה לחרוג מהתקרה"
+    },
+    {
+      "traveler_id": null,
+      "issue": "חלוקת החדרים עדיין לא נקבעה",
+      "decision": "הצעה: דנה ואיתי בחדר זוגי, רן ויעל בחדר זוגי, נועה ביחיד. נועה יכולה לשנות את הזוגות",
+      "reason": "יחיד אחד במלון עם שלושה לילות זוגיים עולה יותר, וחדר יחיד לא מתאים לרן בגלל התקרה"
+    },
+    {
+      "traveler_id": null,
+      "issue": "הספא בשבת 13.3 סגורה, ושנורקלינג הופיע גם בבוקר 14.3",
+      "decision": "הספא הוחלפה בשנורקלינג בשמורת חוף האלמוגים ב-13.3 בין 10:00 ל-13:00 לכל החמישה, והספא נשארת ב-15.3. שנורקלינג הוסר מבוקר 14.3, שנשאר פנוי",
+      "reason": "השנורקלינג פתוח בשבת 08:30-17:00 ואין בו בעיית מדרגות, והורדה מ-14.3 נועדה לגיוון ולא לחזור על אותה פעילות באותו יום"
+    },
+    {
+      "traveler_id": "dana",
+      "issue": "דנה לא יכולה להשתתף במצפה התת-ימי בגלל המדרגות: 40 צעדים מעל התקרה של 10",
+      "decision": "דנה לא שובצה למצפה התת-ימי בשום יום",
+      "reason": "כך נקבע לפי ההגבלה שדנה ציינה"
+    }
+  ],
+  "budget": {
+    "total": 16240,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 9600,
+      "activities": 3840,
+      "documents": 0,
+      "local_transport": 0
+    }
+  }
+}
