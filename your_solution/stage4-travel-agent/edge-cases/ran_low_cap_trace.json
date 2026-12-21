@@ -1,0 +1,55 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "פותח משימה. יעדים אפשריים: ETH. שולח ללוגיסטיקה",
+    "to": "logistics"
+  },
+  {
+    "step": 2,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "אתונה לא, ETH: טיסה הלוך וחזור לארבעה, אוטובוס לרן, מלון הטיילת, סה\"כ 10080 ₪.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 3,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "שנורקלינג, ג'יפים, שייט שקיעה וספא לקבוצה, שלושה ערבי חיי לילה לאיתי, ורן עם פעילויות זולות בתוך תקרת 360 ש\"ח.",
+    "model": "strong",
+    "escalated": true
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "15,945 מתוך 17,500, רן ב-1,940 מתוך 2,000, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 5,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "כל הכללים מתקיימים, מאשר.",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התקציב והכללים אישרו. התוכנית מוכנה"
+  }
+]

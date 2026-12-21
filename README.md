@@ -1,79 +1,26 @@
-# The Trip Quest: מתחילים כאן
+# Trip Planner: צוות סוכנים שמתכנן טיול קבוצתי
 
-ברוכים הבאים. הריפו הזה מכיל הכול מה שצריך כדי לבנות ולהגיש את האתגר. כדי לא ללכת לאיבוד, הנה הדרך בקצרה.
+**מה בנינו:** צוות של 5 סוכנים שמתכנן טיול של 5 ימים ל-5 מטיילים. סוכן נסיעות (מנהל) מחלק עבודה לארבעה סוכנים: לוגיסטיקה, מסלול, תקציב וכללים. שני הבודקים רשאים לפסול על הפרה של אילוץ קשיח, ואז ההצעה חוזרת לתיקון, עד 3 סבבים. כשאי אפשר לעמוד בכל האילוצים, הצוות בונה לפחות 2 חלופות מלאות ושואל את נועה מה לוותר.
 
-## איפה מתחילים? (5 צעדים)
+**כלי ומודל:** Python 3.13 עם LangGraph (הגרף של סוכן הנסיעות) ו-LangChain (`create_agent` לכל סוכן, עם פלט מובנה ב-Pydantic). המודל הוא Claude במבנה מדורג: כל סוכן מתחיל על Haiku, והקוד מעביר ל-Sonnet רק כשהפלט שבור, כשאותו סוכן נפסל פעמיים, או כשצריך לנסח לנועה החלטת infeasible. כל בדיקה שאפשר לעשות בקוד נעשית בקוד, בעזרת הבודק הרשמי.
 
-1. **קוראים את התרחיש.** פותחים את `instructions_and_data/scenarios/s1.json` (ההסבר בתוך `instructions_and_data/scenarios/README.md`) ומבינים מי המטיילים, מה התקציב ומה התאריכים.
-2. **מציצים בעולם הנסיעות.** פותחים את `instructions_and_data/data/` (הסבר בתוך `instructions_and_data/data/README.md`). זה כל מה שמותר לסוכנים שלכם להשתמש בו.
-3. **רואים איך נראה פלט תקין.** פותחים את `instructions_and_data/output-format/example_trip_plan.json`. זו תוכנית מלאה לתרחיש דוגמה (לא אחד מארבעת התרחישים), כדי שתבינו איזה קובץ צריך להחזיר.
-4. **בונים לפי ארבעת השלבים** (מפורט למטה), ושומרים את העבודה בתיקיות `your_solution/stage1` עד `stage4`.
-5. **מריצים את הצוות על ארבעת התרחישים, ובודקים.** התוצרים נכנסים ל-`your_solution/outputs/`, ומריצים `python3 instructions_and_data/selfValidationTool/validate.py` לפני ההגשה.
-
-> לא צריך להבין כל קובץ כדי להתחיל. מספיק לקרוא את `instructions_and_data/scenarios/s1.json`, את `instructions_and_data/output-format/README.md` ולהתחיל לשחק עם סוכן אחד.
-
-## מה יש בכל תיקייה
-
-כל מה שאנחנו נותנים נמצא ב-`instructions_and_data/`. כל מה שאתם כותבים נמצא ב-`your_solution/`.
-
-| תיקייה | מה זה | מי כותב בה |
-|---|---|---|
-| `instructions_and_data/scenarios/` | ארבעת התרחישים: מי המטיילים, התקציב והתאריכים. זה הקלט של הצוות שלכם | אנחנו (רק קוראים) |
-| `instructions_and_data/data/` | עולם הנסיעות: טיסות, מלונות, פעילויות וחוקים. המקור היחיד לעובדות | אנחנו (רק קוראים) |
-| `instructions_and_data/output-format/` | איך נראה הקובץ שהצוות שלכם מחזיר, ודוגמה אחת מלאה | אנחנו (רק קוראים) |
-| `instructions_and_data/selfValidationTool/validate.py` | בודק עצמי: בודק את התוצרים שלכם לפני ההגשה | אנחנו (מריצים) |
-| `your_solution/stage1-single-agent/` | שלב 1: הסוכן היחיד ויומן הכשלים | אתם |
-| `your_solution/stage2-team-design/` | שלב 2: תכנון הצוות | אתם |
-| `your_solution/stage3-agents/` | שלב 3: הגדרה ובדיקה לכל סוכן | אתם |
-| `your_solution/stage4-travel-agent/` | שלב 4: סוכן הנסיעות | אתם |
-| `your_solution/outputs/` | התוצרים של ההרצות: תוכנית ויומן ריצה לכל תרחיש | אתם (או הצוות שלכם) |
-| `your_solution/yourProjectCode/` | כל תיקיית הפרויקט שכתבתם, בלי מפתחות | אתם |
-
-## ארבעת השלבים: מה מכניסים לאן
-
-| שלב | מה עושים | מה מגישים בתיקייה |
-|---|---|---|
-| 1. סוכן אחד | סוכן יחיד מקבל תרחיש ומחזיר תוכנית. מריצים על שניים מהתרחישים המוצגים בהמשך, "סוף שבוע עמוס" (`s2`) ו"האותיות הקטנות" (`s3`), ורואים איפה הוא נשבר | `prompt.md`, `failure-log.md` (לפחות 3 כשלים עם ציטוט מהפלט) |
-| 2. תכנון צוות | מחליטים כמה סוכנים ומה התפקיד של כל אחד | דיאגרמה ו-`roles.md` |
-| 3. בניית סוכנים | בונים כל סוכן ובודקים אותו לבד | תיקייה לכל סוכן: `agent.md`, `test_input.json`, `test_output.json` |
-| 4. סוכן הנסיעות | הסוכן הראשי שמנהל את הצוות, והרצה על ארבעת התרחישים | `travel-agent.md`, תרשים זרימה, `rules.md`. והתוצרים ב-`your_solution/outputs/` |
-
-בכל תיקייה של שלב יש `README.md` קצר עם הרשימה המדויקת.
-
-## מה מגישים בסוף
-
-את התיקיות `your_solution/stage1` עד `stage4`, `your_solution/outputs/` ו-`your_solution/yourProjectCode/`, ובנוסף README ראשי משלכם (מחליפים בו את הקובץ הזה) עם כמה שורות: מה בניתם, באיזה כלי ואיך מריצים. את הקישור לריפו שולחים בטופס ההגשה.
-
-## הבודק העצמי
-
-```bash
-python3 instructions_and_data/selfValidationTool/validate.py
+**איך מריצים:**
 ```
-
-אחרי שיש קבצים ב-`your_solution/outputs/`, הוא אומר מה עבר ומה נכשל, בעברית ועם הסבר. הוא בודק עובדות (תקציב, דרכונים, מדרגות, שעות פתיחה, מזהים שלא קיימים ועוד), ולא איכות של פרומפטים או נימוקים. הוא גם לא אומר אם תרחיש ניתן לפתרון. את זה הצוות שלכם צריך להבין.
-
-## git בקצרה
-
-```bash
-git clone https://github.com/liraz-place-il/QuestAcademy-Agents.git
-cd QuestAcademy-Agents
-# עובדים, ואז:
-git add .
-git commit -m "מה עשיתי"
-git push
+cd your_solution/yourProjectCode
+pip install -r requirements.txt        # ומעתיקים את .env.example ל-.env עם ANTHROPIC_API_KEY
+python run_trip.py all                 # כותב את your_solution/outputs/
+python ../../instructions_and_data/selfValidationTool/validate.py ../outputs
 ```
+פרטים נוספים, כולל הרצה של סוכן בודד: [`your_solution/yourProjectCode/README.md`](your_solution/yourProjectCode/README.md).
 
-הריפו שלכם חייב להיות ציבורי (Public), ולכן אסור להעלות מפתחות API או פרטים אישיים. קובץ `.env` נשאר מקומי. מעלים רק `.env.example` עם שמות המפתחות, בלי הערכים.
-אפשר לעשות commit גם אחרי תאריך הסגירה. נבדוק את הגרסה האחרונה, ואם היא אחרי הסגירה זה יצוין בפידבק.
-
-## תוכן ה-README שלכם
-
-כשמחליפים את הקובץ הזה, שימו: מה בניתם, באיזה כלי ומודל, ואיך מריצים (3 עד 5 שורות).
+## איפה מה
+| שלב | תיקייה |
+|---|---|
+| 1. סוכן יחיד ויומן כשלים | [`your_solution/stage1-single-agent/`](your_solution/stage1-single-agent/) |
+| 2. תכנון הצוות | [`your_solution/stage2-team-design/`](your_solution/stage2-team-design/) |
+| 3. כל סוכן ובדיקה שלו | [`your_solution/stage3-agents/`](your_solution/stage3-agents/) |
+| 4. סוכן הנסיעות, זרימה וכללים | [`your_solution/stage4-travel-agent/`](your_solution/stage4-travel-agent/) |
+| תוצרים לארבעת התרחישים | [`your_solution/outputs/`](your_solution/outputs/) |
 
 ---
-
-## זכויות יוצרים
-
-כל החומרים בריפו זה הם קניינה של **Place IL**. אסור להעתיק או לעשות בהם שימוש מחוץ לאתגר ללא אישור מראש ובכתב מ-Place IL.
-
-© Place IL
+חומרי האתגר (`instructions_and_data/`) הם של Place IL. © Place IL

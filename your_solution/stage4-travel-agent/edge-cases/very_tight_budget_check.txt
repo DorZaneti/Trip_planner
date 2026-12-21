@@ -1,0 +1,6 @@
+edge case very_tight_budget: s2 with group_budget_ils=11000
+status: feasible, 6 trace steps, 110s
+actions: ['travel_agent:propose', 'logistics:propose', 'itinerary:propose', 'budget:approve', 'compliance:approve', 'travel_agent:approve']
+warn wish: נועה ביקשה שקט, ו-H-ETH-2 לא שקט. אם זה מכוון, כתבו את זה ב-tradeoffs
+warn trace: אין אף veto ביומן. בתרחישים עם התנגשויות מצפים לראות פסילה ותיקון
+PASS
