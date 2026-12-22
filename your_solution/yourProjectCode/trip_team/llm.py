@@ -23,8 +23,8 @@ load_dotenv(Path(__file__).resolve().parents[1] / ".env")
 
 STAGE3 = REPO_ROOT / "your_solution" / "stage3-agents"
 STAGE4 = REPO_ROOT / "your_solution" / "stage4-travel-agent"
-TIERS = {"fast": os.getenv("MODEL_FAST", "claude-haiku-5-5"),
-         "strong": os.getenv("MODEL_STRONG", "claude-sonnet-5-5")}
+TIERS = {"fast": os.getenv("MODEL_FAST") or "claude-haiku-5-5",
+         "strong": os.getenv("MODEL_STRONG") or "claude-sonnet-5-5"}
 
 
 def load_prompt(agent_name: str, block: int = 0) -> str:
