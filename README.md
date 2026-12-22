@@ -13,6 +13,9 @@ python ../../instructions_and_data/selfValidationTool/validate.py ../outputs
 ```
 פרטים נוספים, כולל הרצה של סוכן בודד: [`your_solution/yourProjectCode/README.md`](your_solution/yourProjectCode/README.md).
 
+## תוצאות ה-eval
+הצוות עבר את הבודק הרשמי ב-12 מתוך 12 הרצות, והסוכן היחיד משלב 1 ב-3 מתוך 12. רוב הכשלים של הסוכן היחיד הם פלט JSON חתוך, וב-s4 חלופות בלי `relaxes`. המחיר הוא פי 3 עד 10 טוקנים. הטבלה המלאה: [`your_solution/eval/README.md`](your_solution/eval/README.md).
+
 ## איפה מה
 | שלב | תיקייה |
 |---|---|
@@ -21,6 +24,7 @@ python ../../instructions_and_data/selfValidationTool/validate.py ../outputs
 | 3. כל סוכן ובדיקה שלו | [`your_solution/stage3-agents/`](your_solution/stage3-agents/) |
 | 4. סוכן הנסיעות, זרימה וכללים | [`your_solution/stage4-travel-agent/`](your_solution/stage4-travel-agent/) |
 | תוצרים לארבעת התרחישים | [`your_solution/outputs/`](your_solution/outputs/) |
+| Eval: הצוות מול הסוכן היחיד, 3 הרצות לתרחיש | [`your_solution/eval/`](your_solution/eval/) |
 
 ---
 חומרי האתגר (`instructions_and_data/`) הם של Place IL. © Place IL

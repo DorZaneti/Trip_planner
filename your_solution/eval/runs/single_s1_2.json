@@ -1,0 +1,24 @@
+{
+  "system": "single",
+  "scenario": "s1",
+  "run": 2,
+  "ok": true,
+  "status": "feasible",
+  "fails": [],
+  "passed": true,
+  "correct_status": true,
+  "total": 21290,
+  "vetoes": null,
+  "revisions": null,
+  "tokens": {
+    "input": 14991,
+    "output": 15665,
+    "by_model": {
+      "claude-haiku-5-5": {
+        "input": 14991,
+        "output": 15665
+      }
+    }
+  },
+  "seconds": 63.4
+}

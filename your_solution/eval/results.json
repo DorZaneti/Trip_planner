@@ -1,0 +1,130 @@
+[
+  {
+    "system": "single",
+    "scenario": "s1",
+    "runs": 3,
+    "passed": 2,
+    "correct_status": 2,
+    "vetoes": null,
+    "cost_range": "20,460-21,290",
+    "avg_tokens": 30550,
+    "avg_seconds": 65,
+    "fail_examples": [
+      "JSONDecodeError: Expecting ',' delimiter: line 70 column 6 (char 1196)",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "single",
+    "scenario": "s2",
+    "runs": 3,
+    "passed": 0,
+    "correct_status": 0,
+    "vetoes": null,
+    "cost_range": "-",
+    "avg_tokens": 30981,
+    "avg_seconds": 69,
+    "fail_examples": [
+      "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "JSONDecodeError: Expecting ',' delimiter: line 163 column 6 (char 5030)",
+      "JSONDecodeError: Expecting ',' delimiter: line 175 column 6 (char 5523)"
+    ]
+  },
+  {
+    "system": "single",
+    "scenario": "s3",
+    "runs": 3,
+    "passed": 1,
+    "correct_status": 1,
+    "vetoes": null,
+    "cost_range": "19,060-19,060",
+    "avg_tokens": 30681,
+    "avg_seconds": 66,
+    "fail_examples": [
+      "JSONDecodeError: Expecting ',' delimiter: line 27 column 10 (char 650)",
+      "",
+      "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    ]
+  },
+  {
+    "system": "single",
+    "scenario": "s4",
+    "runs": 3,
+    "passed": 0,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "-",
+    "avg_tokens": 21952,
+    "avg_seconds": 32,
+    "fail_examples": [
+      "alternative 1: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
+      "alternative 2: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
+      "alternative 3: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']"
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s1",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 0,
+    "cost_range": "21,640-21,960",
+    "avg_tokens": 185953,
+    "avg_seconds": 216,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s2",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 0,
+    "cost_range": "16,630-16,950",
+    "avg_tokens": 92874,
+    "avg_seconds": 116,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s3",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 0,
+    "cost_range": "20,450-21,750",
+    "avg_tokens": 167491,
+    "avg_seconds": 167,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s4",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 1,
+    "cost_range": "-",
+    "avg_tokens": 213191,
+    "avg_seconds": 275,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  }
+]

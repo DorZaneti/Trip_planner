@@ -1,0 +1,28 @@
+{
+  "system": "single",
+  "scenario": "s4",
+  "run": 1,
+  "ok": true,
+  "status": "infeasible",
+  "fails": [
+    "alternative 1: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
+    "alternative 2: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
+    "alternative 3: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']"
+  ],
+  "passed": false,
+  "correct_status": true,
+  "total": null,
+  "vetoes": null,
+  "revisions": null,
+  "tokens": {
+    "input": 14962,
+    "output": 7372,
+    "by_model": {
+      "claude-haiku-5-5": {
+        "input": 14962,
+        "output": 7372
+      }
+    }
+  },
+  "seconds": 32.8
+}
