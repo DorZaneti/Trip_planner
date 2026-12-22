@@ -14,7 +14,7 @@ python ../../instructions_and_data/selfValidationTool/validate.py ../outputs
 פרטים נוספים, כולל הרצה של סוכן בודד: [`your_solution/yourProjectCode/README.md`](your_solution/yourProjectCode/README.md).
 
 ## תוצאות ה-eval
-הצוות עבר את הבודק הרשמי ב-12 מתוך 12 הרצות, והסוכן היחיד משלב 1 ב-3 מתוך 12. רוב הכשלים של הסוכן היחיד הם פלט JSON חתוך, וב-s4 חלופות בלי `relaxes`. המחיר הוא פי 3 עד 10 טוקנים. הטבלה המלאה: [`your_solution/eval/README.md`](your_solution/eval/README.md).
+הצוות עבר את הבודק הרשמי ב-12 מתוך 12 הרצות, סוכן יחיד עם מודל מדורג ב-7 מתוך 12, והסוכן היחיד משלב 1 ב-3 מתוך 12. העלות להרצה של הצוות ושל הסוכן המדורג כמעט זהה (0.096$ מול 0.093$), ולכן לכל תוכנית תקינה הצוות זול יותר (0.096$ מול 0.159$). הטבלה המלאה והמסקנה: [`your_solution/eval/README.md`](your_solution/eval/README.md).
 
 ## איפה מה
 | שלב | תיקייה |

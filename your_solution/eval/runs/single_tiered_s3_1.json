@@ -1,0 +1,32 @@
+{
+  "system": "single_tiered",
+  "scenario": "s3",
+  "run": 1,
+  "ok": true,
+  "status": "feasible",
+  "fails": [
+    "documents: מסמך לא קיים בחבילה \"None\"",
+    "documents: חסר אישור כניסה אלקטרוני לבריטניה (ETA) עבור: נועה, דנה, איתי, רן, יעל",
+    "budget: הסכום ב-budget.total (27490) שונה מהחישוב לפי החבילה (27115)"
+  ],
+  "passed": false,
+  "correct_status": true,
+  "total": 27490,
+  "vetoes": null,
+  "revisions": null,
+  "tokens": {
+    "input": 29998,
+    "output": 24295,
+    "by_model": {
+      "claude-haiku-5-5": {
+        "input": 14958,
+        "output": 16000
+      },
+      "claude-sonnet-5-5": {
+        "input": 15040,
+        "output": 8295
+      }
+    }
+  },
+  "seconds": 125.2
+}

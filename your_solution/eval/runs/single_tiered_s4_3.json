@@ -1,0 +1,33 @@
+{
+  "system": "single_tiered",
+  "scenario": "s4",
+  "run": 3,
+  "ok": true,
+  "status": "infeasible",
+  "fails": [
+    "alternative 1: destination: היעד \"None\" לא קיים בחבילה",
+    "alternative 2: destination: היעד \"None\" לא קיים בחבילה",
+    "alternative 3: destination: היעד \"None\" לא קיים בחבילה",
+    "alternative 4: destination: היעד \"None\" לא קיים בחבילה"
+  ],
+  "passed": false,
+  "correct_status": true,
+  "total": 0,
+  "vetoes": null,
+  "revisions": null,
+  "tokens": {
+    "input": 30106,
+    "output": 11930,
+    "by_model": {
+      "claude-haiku-5-5": {
+        "input": 14962,
+        "output": 7267
+      },
+      "claude-sonnet-5-5": {
+        "input": 15144,
+        "output": 4663
+      }
+    }
+  },
+  "seconds": 64.9
+}

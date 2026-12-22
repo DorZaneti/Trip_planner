@@ -9,6 +9,8 @@
     "cost_range": "20,460-21,290",
     "avg_tokens": 30550,
     "avg_seconds": 65,
+    "usd_per_run": 0.0093,
+    "usd_per_pass": 0.0139,
     "fail_examples": [
       "JSONDecodeError: Expecting ',' delimiter: line 70 column 6 (char 1196)",
       "",
@@ -25,6 +27,8 @@
     "cost_range": "-",
     "avg_tokens": 30981,
     "avg_seconds": 69,
+    "usd_per_run": 0.0095,
+    "usd_per_pass": null,
     "fail_examples": [
       "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
       "JSONDecodeError: Expecting ',' delimiter: line 163 column 6 (char 5030)",
@@ -41,6 +45,8 @@
     "cost_range": "19,060-19,060",
     "avg_tokens": 30681,
     "avg_seconds": 66,
+    "usd_per_run": 0.0094,
+    "usd_per_pass": 0.0281,
     "fail_examples": [
       "JSONDecodeError: Expecting ',' delimiter: line 27 column 10 (char 650)",
       "",
@@ -57,10 +63,84 @@
     "cost_range": "-",
     "avg_tokens": 21952,
     "avg_seconds": 32,
+    "usd_per_run": 0.005,
+    "usd_per_pass": null,
     "fail_examples": [
       "alternative 1: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
       "alternative 2: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
       "alternative 3: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']"
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s1",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "19,030-20,540",
+    "avg_tokens": 51630,
+    "avg_seconds": 106,
+    "usd_per_run": 0.1002,
+    "usd_per_pass": 0.1002,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s2",
+    "runs": 3,
+    "passed": 2,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "15,685-17,305",
+    "avg_tokens": 45674,
+    "avg_seconds": 100,
+    "usd_per_run": 0.0805,
+    "usd_per_pass": 0.1207,
+    "fail_examples": [
+      "",
+      "budget: הסכום ב-budget.total (17010) שונה מהחישוב לפי החבילה (17005)",
+      ""
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s3",
+    "runs": 3,
+    "passed": 2,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "18,865-19,650",
+    "avg_tokens": 52326,
+    "avg_seconds": 109,
+    "usd_per_run": 0.1029,
+    "usd_per_pass": 0.1543,
+    "fail_examples": [
+      "documents: מסמך לא קיים בחבילה \"None\"",
+      "documents: חסר אישור כניסה אלקטרוני לבריטניה (ETA) עבור: נועה, דנה, איתי, רן, יעל",
+      "budget: הסכום ב-budget.total (27490) שונה מהחישוב לפי החבילה (27115)"
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s4",
+    "runs": 3,
+    "passed": 0,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "-",
+    "avg_tokens": 43293,
+    "avg_seconds": 73,
+    "usd_per_run": 0.0884,
+    "usd_per_pass": null,
+    "fail_examples": [
+      "alternative 1: destination: היעד \"None\" לא קיים בחבילה",
+      "alternative 2: destination: היעד \"None\" לא קיים בחבילה",
+      "alternative 3: destination: היעד \"None\" לא קיים בחבילה"
     ]
   },
   {
@@ -73,6 +153,8 @@
     "cost_range": "21,640-21,960",
     "avg_tokens": 185953,
     "avg_seconds": 216,
+    "usd_per_run": 0.0814,
+    "usd_per_pass": 0.0814,
     "fail_examples": [
       "",
       "",
@@ -89,6 +171,8 @@
     "cost_range": "16,630-16,950",
     "avg_tokens": 92874,
     "avg_seconds": 116,
+    "usd_per_run": 0.0681,
+    "usd_per_pass": 0.0681,
     "fail_examples": [
       "",
       "",
@@ -105,6 +189,8 @@
     "cost_range": "20,450-21,750",
     "avg_tokens": 167491,
     "avg_seconds": 167,
+    "usd_per_run": 0.0321,
+    "usd_per_pass": 0.0321,
     "fail_examples": [
       "",
       "",
@@ -121,6 +207,8 @@
     "cost_range": "-",
     "avg_tokens": 213191,
     "avg_seconds": 275,
+    "usd_per_run": 0.2028,
+    "usd_per_pass": 0.2028,
     "fail_examples": [
       "",
       "",

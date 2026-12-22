@@ -16,6 +16,9 @@ sys.stdout.reconfigure(encoding="utf-8")
 EVAL = REPO_ROOT / "your_solution" / "eval"
 RUNS = EVAL / "runs"
 N = 3
+# USD per million tokens (input, output), platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-22.
+# Haiku 5.5 at the price for prompts up to 100,000 tokens; no prompt caching is used.
+PRICES = {"haiku": (0.10, 0.50), "sonnet": (2.0, 10.0)}
 EXPECTED = {"s1": "feasible", "s2": "feasible", "s3": "feasible", "s4": "infeasible"}
 
 
@@ -26,6 +29,14 @@ def _tokens(cb) -> dict:
         out["output"] += u.get("output_tokens", 0)
         out["by_model"][model] = {"input": u.get("input_tokens", 0), "output": u.get("output_tokens", 0)}
     return out
+
+
+def usd(rec: dict) -> float:
+    total = 0.0
+    for model, u in rec["tokens"]["by_model"].items():
+        pin, pout = PRICES["haiku" if "haiku" in model else "sonnet"]
+        total += u["input"] / 1e6 * pin + u["output"] / 1e6 * pout
+    return total
 
 
 def run_team(scn):
@@ -43,6 +54,28 @@ def run_single(scn):
     return extract_json(msg.text), None
 
 
+def run_single_tiered(scn):
+    """The stage 1 agent with the team's tiering: Haiku first; if the JSON is broken or the official
+    checker fails the plan, one retry on Sonnet with the error list. Same prompt, no tools."""
+    import os
+    from langchain_anthropic import ChatAnthropic
+    from stage1_single_agent import build_user_message, extract_json, prompt_text
+    V = validator()
+    msgs = [("system", prompt_text()), ("human", build_user_message(scn))]
+    fast = ChatAnthropic(model=os.getenv("MODEL_FAST") or "claude-haiku-5-5", max_tokens=16000)
+    try:
+        plan = extract_json(fast.invoke(msgs).text)
+        problems = V.check_trip_plan(world(), scn, plan)[0]
+        if not problems:
+            return plan, None
+        why = "הבודק הרשמי פסל את התוכנית:\n- " + "\n- ".join(problems[:15])
+    except Exception as ex:
+        why = f"הפלט לא היה JSON תקין ({type(ex).__name__}). החזר JSON תקין ושלם, קצר ככל האפשר."
+    strong = ChatAnthropic(model=os.getenv("MODEL_STRONG") or "claude-sonnet-5-5", max_tokens=16000)
+    msgs.append(("human", "ניסיון קודם נכשל. " + why + "\nהחזר תוכנית מתוקנת מלאה."))
+    return extract_json(strong.invoke(msgs).text), None
+
+
 def one(system: str, sid: str, n: int) -> dict:
     scn = load_scenario(sid)
     V = validator()
@@ -50,7 +83,7 @@ def one(system: str, sid: str, n: int) -> dict:
     t0 = time.time()
     with get_usage_metadata_callback() as cb:
         try:
-            plan, trace = (run_team if system == "team" else run_single)(scn)
+            plan, trace = {"team": run_team, "single": run_single, "single_tiered": run_single_tiered}[system](scn)
             fails, _ = V.check_trip_plan(world(), scn, plan)
             if trace is not None:
                 fails += V.check_trace(trace, scn, plan.get("status"))[0]
@@ -82,7 +115,7 @@ def main(system: str) -> None:
 def summary() -> None:
     recs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS.glob("*.json"))]
     rows = []
-    for system in ("single", "team"):
+    for system in ("single", "single_tiered", "team"):
         for sid in all_scenario_ids():
             rs = [r for r in recs if r["system"] == system and r["scenario"] == sid]
             if not rs:
@@ -96,15 +129,31 @@ def summary() -> None:
                 "cost_range": f"{min(totals):,}-{max(totals):,}" if totals else "-",
                 "avg_tokens": round(sum(r["tokens"]["input"] + r["tokens"]["output"] for r in rs) / len(rs)),
                 "avg_seconds": round(sum(r["seconds"] for r in rs) / len(rs)),
+                "usd_per_run": round(sum(usd(r) for r in rs) / len(rs), 4),
+                "usd_per_pass": round(sum(usd(r) for r in rs) / sum(r["passed"] for r in rs), 4)
+                if any(r["passed"] for r in rs) else None,
                 "fail_examples": [f for r in rs for f in (r.get("fails") or [r.get("error", "")])][:3],
             })
     (EVAL / "results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
-    lines = ["| מערכת | תרחיש | עברו את הבודק | סטטוס נכון | פסילות | עלות הטיול (₪, בריצות שעברו) | טוקנים בממוצע | שניות בממוצע |",
-             "|---|---|---|---|---|---|---|---|"]
+    lines = ["| מערכת | תרחיש | עברו את הבודק | סטטוס נכון | פסילות | עלות הטיול (₪, בריצות שעברו) | טוקנים בממוצע | שניות בממוצע | $ להרצה |",
+             "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        name = "סוכן יחיד" if r["system"] == "single" else "צוות"
+        name = {"single": "סוכן יחיד", "single_tiered": "סוכן יחיד מדורג", "team": "צוות"}[r["system"]]
         lines.append(f"| {name} | {r['scenario']} | {r['passed']}/{r['runs']} | {r['correct_status']}/{r['runs']} | "
-                     f"{'-' if r['vetoes'] is None else r['vetoes']} | {r['cost_range']} | {r['avg_tokens']:,} | {r['avg_seconds']} |")
+                     f"{'-' if r['vetoes'] is None else r['vetoes']} | {r['cost_range']} | {r['avg_tokens']:,} | {r['avg_seconds']} | "
+                     f"{r['usd_per_run']:.3f} |")
+    recs_by = {}
+    for r in recs:
+        recs_by.setdefault(r["system"], []).append(r)
+    lines += ["", "| מערכת | עברו | $ לכל 12 ההרצות | $ להרצה | $ להרצה שעברה |", "|---|---|---|---|---|"]
+    for system in ("single", "single_tiered", "team"):
+        rs = recs_by.get(system, [])
+        if not rs:
+            continue
+        name = {"single": "סוכן יחיד", "single_tiered": "סוכן יחיד מדורג", "team": "צוות"}[system]
+        tot, ok = sum(usd(r) for r in rs), sum(r["passed"] for r in rs)
+        lines.append(f"| {name} | {ok}/{len(rs)} | {tot:.2f} | {tot / len(rs):.3f} | {tot / ok:.3f} |" if ok else
+                     f"| {name} | 0/{len(rs)} | {tot:.2f} | {tot / len(rs):.3f} | - |")
     (EVAL / "table.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
     for r in rows:
