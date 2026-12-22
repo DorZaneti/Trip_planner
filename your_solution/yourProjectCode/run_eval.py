@@ -7,7 +7,6 @@ Nothing here writes to ../outputs/ or ../stage1-single-agent/runs/.
 import json
 import sys
 import time
-import traceback
 
 from langchain_core.callbacks import get_usage_metadata_callback
 
@@ -61,8 +60,7 @@ def one(system: str, sid: str, n: int) -> dict:
                        vetoes=sum(e["action"] == "veto" for e in trace) if trace else None,
                        revisions=sum(e["action"] == "revise" for e in trace) if trace else None)
         except Exception as ex:   # a run that crashes or returns broken JSON counts as a fail
-            rec.update(ok=False, passed=False, correct_status=False, error=f"{type(ex).__name__}: {ex}",
-                       tb=traceback.format_exc()[-1500:])
+            rec.update(ok=False, passed=False, correct_status=False, error=f"{type(ex).__name__}: {ex}")
         rec["tokens"] = _tokens(cb)
     rec["seconds"] = round(time.time() - t0, 1)
     return rec
