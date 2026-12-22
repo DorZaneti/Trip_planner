@@ -1,5 +1,60 @@
 {
-  "scenario_id": "s2",
+  "scenario": {
+    "scenario_id": "s2",
+    "trip": {
+      "start_date": "2027-03-11",
+      "end_date": "2027-03-15",
+      "origin": "TLV"
+    },
+    "group_budget_ils": 17500,
+    "travelers": [
+      {
+        "id": "noa",
+        "name": "נועה",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": null,
+        "wishes": [
+          "שקט",
+          "טבע"
+        ]
+      },
+      {
+        "id": "dana",
+        "name": "דנה",
+        "max_steps": 10,
+        "dietary": null,
+        "personal_budget_ils": null,
+        "wishes": []
+      },
+      {
+        "id": "itai",
+        "name": "איתי",
+        "max_steps": null,
+        "dietary": "vegetarian",
+        "personal_budget_ils": null,
+        "wishes": [
+          "חיי לילה"
+        ]
+      },
+      {
+        "id": "ran",
+        "name": "רן",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": 3200,
+        "wishes": []
+      },
+      {
+        "id": "yael",
+        "name": "יעל",
+        "max_steps": null,
+        "dietary": null,
+        "personal_budget_ils": null,
+        "wishes": []
+      }
+    ]
+  },
   "instruction": "סבב 1. היעד, הטיסות והמלון נקבעו (הפלט של סוכן הלוגיסטיקה). בנה מסלול לכל יום. שים לב לשבת ב-13.3, לתקרה של רן, ולכך שאיתי צמחוני ורוצה חיי לילה.",
   "logistics": {
     "destination": "ETH",
@@ -55,8 +110,6 @@
           }
         ]
       }
-    ],
-    "notes": [],
-    "summary": "אתונה לא; ETH, טיסה הלוך וטיסה חזור, מלון ים סוף השקט על החוף."
+    ]
   }
 }

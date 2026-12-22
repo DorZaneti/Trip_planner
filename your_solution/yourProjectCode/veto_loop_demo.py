@@ -36,7 +36,7 @@ def run_demo() -> dict:
     ])
 
     def fake_logistics(scn, screening, instruction="", tier="fast", **_):
-        return AgentRun(LogisticsProposal(**lg), tier, False)
+        return AgentRun(LogisticsProposal(**lg, summary=graph.logistics.summary_of(lg)), tier, False)
 
     def fake_itinerary(scn, logistics, instruction="", tier="fast", **_):
         return AgentRun(next(answers), tier, False)

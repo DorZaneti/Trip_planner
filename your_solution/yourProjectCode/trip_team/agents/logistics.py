@@ -68,8 +68,20 @@ def code_check(scn: dict, out: LogisticsProposal) -> list[str]:
     return [p for p in ev["problems"] if p.startswith(OWNED)]
 
 
+def summary_of(out: dict) -> str:
+    """Built in code from the proposal itself, so the summary never names one destination and plans another."""
+    w = T.world()
+    names = {"ETH": "אילת", "ATH": "אתונה", "LON": "לונדון"}
+    tickets = sorted({t["transport_id"] for t in out["transport"]})
+    hotels = ", ".join(w.hotels[lo["hotel_id"]]["name"] for lo in out["lodging"] if lo["hotel_id"] in w.hotels)
+    rooms = sum(len(lo["rooms"]) for lo in out["lodging"])
+    return f"{names.get(out['destination'], out['destination'])}: {', '.join(tickets)}, {hotels}, {rooms} חדרים"
+
+
 def run(scn: dict, screening: dict, instruction: str = "", tier: str = "fast",
         self_check: bool = False) -> AgentRun:
-    return run_agent("logistics", make_tools(scn), LogisticsProposal,
-                     build_message(scn, screening, instruction), tier=tier,
-                     check=None if not self_check else lambda out: code_check(scn, out))
+    run = run_agent("logistics", make_tools(scn), LogisticsProposal,
+                    build_message(scn, screening, instruction), tier=tier,
+                    check=None if not self_check else lambda out: code_check(scn, out))
+    run.output.summary = summary_of(run.output.model_dump())
+    return run

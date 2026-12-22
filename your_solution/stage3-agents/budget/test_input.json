@@ -1,5 +1,40 @@
 {
-  "scenario_id": "s2",
+  "scenario": {
+    "scenario_id": "s2",
+    "trip": {
+      "start_date": "2027-03-11",
+      "end_date": "2027-03-15",
+      "origin": "TLV"
+    },
+    "group_budget_ils": 17500,
+    "travelers": [
+      {
+        "id": "noa",
+        "name": "נועה",
+        "personal_budget_ils": null
+      },
+      {
+        "id": "dana",
+        "name": "דנה",
+        "personal_budget_ils": null
+      },
+      {
+        "id": "itai",
+        "name": "איתי",
+        "personal_budget_ils": null
+      },
+      {
+        "id": "ran",
+        "name": "רן",
+        "personal_budget_ils": 3200
+      },
+      {
+        "id": "yael",
+        "name": "יעל",
+        "personal_budget_ils": null
+      }
+    ]
+  },
   "note": "תוכנית s2 מסוכן המסלול, עם שינוי מכוון: רן קיבל את החדר היחיד ונועה עברה לחדר הזוגי. מצופה veto על התקרה של רן.",
   "plan": {
     "scenario_id": "s2",
@@ -218,55 +253,6 @@
           }
         ]
       }
-    ],
-    "documents": [],
-    "tradeoffs": [
-      {
-        "traveler_id": "ran",
-        "issue": "ran has a personal cap of 840 ILS on activities",
-        "decision": "ran skips the jeep trip on 14.3 (220 pp) and the spa on 12.3 (160 pp), and does a snorkel slot at 09:00 instead",
-        "reason": "keeps ran's total at 645 ILS, within the 840 cap; the group stays within 5100 ILS (total 4675)"
-      },
-      {
-        "traveler_id": "itai",
-        "issue": "wish for nightlife, and the only nightlife options are A-07 and A-10 (evenings only)",
-        "decision": "itai goes to the bar on 11.3, 12.3 and 13.3; nobody else joins the evening nightlife",
-        "reason": "no one else in the group listed a nightlife wish; the bars are 90-110 ILS pp, so joining them would cost the group budget"
-      },
-      {
-        "traveler_id": "itai",
-        "issue": "vegetarian: the fish and meat restaurants (A-05, A-09) do not allow him",
-        "decision": "the whole group eats at the vegetarian restaurant A-06 on every lunch",
-        "reason": "A-06 is the only restaurant with vegetarian_ok=true, and it is open at the lunch times used"
-      },
-      {
-        "traveler_id": null,
-        "issue": "the 13.3 (Saturday) list has no food activities and no spa or jeep",
-        "decision": "Saturday is only snorkel 09:00-12:00 for everyone, plus the bar for itai in the evening",
-        "reason": "that is what list_activities returned for 13.3; no lunch is scheduled that day"
-      },
-      {
-        "traveler_id": null,
-        "issue": "the 15.3 return day ends by 16:00 and the only option that fits the group's budget is snorkel",
-        "decision": "snorkel 09:00-12:00 for everyone; nothing afterwards",
-        "reason": "spa, jeep and lunch would exceed the group's remaining budget or the 16:00 end time"
-      },
-      {
-        "traveler_id": "dana",
-        "issue": "the observation tower A-03 has 40 steps and dana's limit is 10",
-        "decision": "dana is not placed on A-03; all her activities are 8 steps or fewer",
-        "reason": "the tool returned cannot_join for dana on A-03; the tower is not in the plan"
-      }
-    ],
-    "budget": {
-      "total": 17075,
-      "by_category": {
-        "transport": 2800,
-        "lodging": 9600,
-        "activities": 4675,
-        "documents": 0,
-        "local_transport": 0
-      }
-    }
+    ]
   }
 }

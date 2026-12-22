@@ -71,16 +71,6 @@ def dispatch(state: TripState) -> dict:
                           model="code")]}
 
 
-def _logistics_summary(out: dict) -> str:
-    """Built in code from the proposal itself, so the trace never says one destination and plans another."""
-    w = T.world()
-    names = {"ETH": "אילת", "ATH": "אתונה", "LON": "לונדון"}
-    tickets = sorted({t["transport_id"] for t in out["transport"]})
-    hotels = ", ".join(w.hotels[lo["hotel_id"]]["name"] for lo in out["lodging"] if lo["hotel_id"] in w.hotels)
-    rooms = sum(len(lo["rooms"]) for lo in out["lodging"])
-    return f"{names.get(out['destination'], out['destination'])}: {', '.join(tickets)}, {hotels}, {rooms} חדרים"
-
-
 def logistics_node(state: TripState) -> dict:
     first = state["round"] == 1
     run = logistics.run(state["scn"], state["screening"], state["instruction"].get("logistics", ""),
@@ -91,7 +81,7 @@ def logistics_node(state: TripState) -> dict:
             "instruction": {**state["instruction"],
                             "itinerary": state["instruction"].get("itinerary") or
                             f"סבב {state['round']}. היעד, התחבורה והמלון נקבעו. בנה מסלול לכל יום ולכל מטייל."},
-            "trace": [_ev(state, "logistics", action, _logistics_summary(out), model=run.tier,
+            "trace": [_ev(state, "logistics", action, out["summary"], model=run.tier,
                           escalated=run.escalated)]}
 
 

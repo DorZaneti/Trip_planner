@@ -39,5 +39,18 @@ def load_scenario(scenario_id: str) -> dict:
         return json.load(f)
 
 
+def scenario_from_test_input(part: dict) -> dict:
+    """Stage 3: a test_input.json holds only the scenario fields that one agent needs.
+    Fields it leaves out are filled with values that limit nothing, so the agent cannot
+    depend on them: no budget limit, no personal cap, no step limit, no wishes."""
+    scn = {"title": "", "story": "", "currency": "ILS", "today": part["trip"]["start_date"],
+           "group_budget_ils": 10 ** 9, "abroad_only": False,
+           "destinations_allowed": sorted({h["city"] for h in world().hotels.values()}), **part}
+    defaults = {"passport_expires": "9999-12-31", "max_steps": None, "dietary": None,
+                "personal_budget_ils": None, "wishes": [], "notes": ""}
+    scn["travelers"] = [{**defaults, **t} for t in part["travelers"]]
+    return scn
+
+
 def all_scenario_ids() -> list[str]:
     return sorted(p.stem for p in SCENARIO_DIR.glob("s*.json"))

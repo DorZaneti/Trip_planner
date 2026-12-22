@@ -1,13 +1,16 @@
 """Stage 3: run one agent alone on its stage3-agents/<agent>/test_input.json and save test_output.json.
 
 Run: python run_agent_test.py logistics
+
+The input is self-contained: "scenario" holds only the scenario fields this agent needs, copied
+from instructions_and_data/scenarios/s2.json, and the ids come from the data files.
 """
 import json
 import sys
 import time
 
 from trip_team.llm import STAGE3
-from trip_team.world import load_scenario
+from trip_team.world import scenario_from_test_input
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -15,7 +18,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 def main(agent: str) -> None:
     folder = STAGE3 / agent
     inp = json.loads((folder / "test_input.json").read_text(encoding="utf-8"))
-    scn = load_scenario(inp["scenario_id"])
+    scn = scenario_from_test_input(inp["scenario"])
     t0 = time.time()
     if agent == "logistics":
         from trip_team.agents import logistics

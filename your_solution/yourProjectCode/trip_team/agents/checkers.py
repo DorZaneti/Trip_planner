@@ -63,7 +63,9 @@ def budget_facts(scn: dict, plan: dict) -> dict:
     no_acts = {**plan, "days": []}
     base = T.compute_costs(scn, no_acts)
     base_over = not base["group_ok"] or bool(base["personal_over_cap"])
-    return {**c, "heads_up": heads_up, "cost_without_activities": base["total"],
+    caps = {t["id"]: t["personal_budget_ils"] for t in scn["travelers"]}
+    return {**c, "personal_caps": {k: v for k, v in caps.items() if v is not None},
+            "travelers_without_cap": [k for k, v in caps.items() if v is None], "heads_up": heads_up, "cost_without_activities": base["total"],
             "over_even_without_activities": base_over}
 
 
@@ -97,8 +99,16 @@ def room_swap_fixes(scn: dict, plan: dict) -> list[dict]:
     return fixes[:1]
 
 
+def _denies_room_swap(text: str) -> bool:
+    """A model line that says a room reassignment cannot help, when code found one that does."""
+    return "שיבוץ" in text and any(w in text for w in ("לא עוזר", "לא יעזור", "לא פותר", "לא יפתור", "התיקון היחיד"))
+
+
 def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     facts = budget_facts(scn, plan)
+    fixes = room_swap_fixes(scn, plan) if facts["budget_problems"] else []
+    if fixes:
+        facts["room_swap_fix"] = fixes[0]["text"]
     msg = ("התוכנית:\n" + json.dumps(plan, ensure_ascii=False) +
            "\n\nהעובדות שהקוד חישב (מקור האמת):\n" + json.dumps(facts, ensure_ascii=False, indent=1))
     run = run_agent("budget", _readonly_tools(scn, plan["destination"]), Review, msg, tier=tier)
@@ -110,9 +120,9 @@ def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     out.fix_owner = _owner(hard, facts["over_even_without_activities"]) if hard else None
     if hard:
         # the order of suggestions is decided in code: a fix that gives nothing up always comes first
-        fixes = room_swap_fixes(scn, plan)
         if fixes:
-            out.suggestions = [f["text"] for f in fixes] + out.suggestions
+            out.notes = [n for n in out.notes if not _denies_room_swap(n.issue + " " + n.decision + " " + n.reason)]
+            out.suggestions = [f["text"] for f in fixes] + [s for s in out.suggestions if "שיבוץ" not in s]
             out.fix_owner = "logistics"   # rooms belong to logistics
     return run
 
