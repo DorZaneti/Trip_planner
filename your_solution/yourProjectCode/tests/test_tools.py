@@ -126,3 +126,13 @@ def test_screening_matches_expected_outcomes():
         got = {d["destination"]: d["possible"] for d in screen_destinations(load_scenario(sid))["destinations"]}
         assert got == exp, sid
     assert not screen_destinations(load_scenario("s4"))["any_possible"]
+
+
+def test_room_swap_fix_comes_first_for_ran_in_single():
+    import json
+    from trip_team.agents.checkers import room_swap_fixes
+    from trip_team.llm import STAGE3
+    inp = json.loads((STAGE3 / "budget" / "test_input.json").read_text(encoding="utf-8"))
+    fixes = room_swap_fixes(load_scenario("s2"), inp["plan"])
+    assert fixes and fixes[0]["traveler_id"] == "ran"
+    assert fixes[0]["new_cost"] <= 3200

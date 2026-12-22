@@ -67,6 +67,36 @@ def budget_facts(scn: dict, plan: dict) -> dict:
             "over_even_without_activities": base_over}
 
 
+def room_swap_fixes(scn: dict, plan: dict) -> list[dict]:
+    """Fixes that give nothing up: a traveler over a personal cap who sleeps in a single room swaps
+    with someone in a double room of the same hotel. Checked in code against the real cost rules."""
+    names = {t["id"]: t["name"] for t in scn["travelers"]}
+    over = T.compute_costs(scn, plan)["personal_over_cap"]
+    fixes = []
+    for o in over:
+        tid = o["traveler_id"]
+        for li, lo in enumerate(plan.get("lodging", [])):
+            singles = [ri for ri, r in enumerate(lo["rooms"]) if r["room_type"] == "single" and r["traveler_ids"] == [tid]]
+            for ri in singles:
+                for rj, r2 in enumerate(lo["rooms"]):
+                    if r2["room_type"] != "double":
+                        continue
+                    for uid in r2["traveler_ids"]:
+                        alt = json.loads(json.dumps(plan))
+                        alt["lodging"][li]["rooms"][ri]["traveler_ids"] = [uid]
+                        alt["lodging"][li]["rooms"][rj]["traveler_ids"] = [tid if x == uid else x for x in r2["traveler_ids"]]
+                        c = T.compute_costs(scn, alt)
+                        if c["group_ok"] and not c["personal_over_cap"]:
+                            pt = c["per_traveler"]
+                            fixes.append({"traveler_id": tid, "swap_with": uid, "new_cost": pt[tid],
+                                          "cap": o["cap"], "other_new_cost": pt[uid],
+                                          "text": f"שיבוץ חדרים בלי ויתור: להחליף בין {names[tid]} ל{names[uid]}, כך ש{names[tid]} "
+                                                  f"בחדר הזוגי ו{names[uid]} בחדר היחיד באותו מלון. העלות של {names[tid]}: "
+                                                  f"{pt[tid]:,.0f} ₪ (תקרה {o['cap']:,} ₪). העלות של {names[uid]}: {pt[uid]:,.0f} ₪."})
+    fixes.sort(key=lambda f: f["other_new_cost"])
+    return fixes[:1]
+
+
 def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     facts = budget_facts(scn, plan)
     msg = ("התוכנית:\n" + json.dumps(plan, ensure_ascii=False) +
@@ -78,6 +108,12 @@ def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     out.verdict = "veto" if hard else "approve"
     out.problems = hard
     out.fix_owner = _owner(hard, facts["over_even_without_activities"]) if hard else None
+    if hard:
+        # the order of suggestions is decided in code: a fix that gives nothing up always comes first
+        fixes = room_swap_fixes(scn, plan)
+        if fixes:
+            out.suggestions = [f["text"] for f in fixes] + out.suggestions
+            out.fix_owner = "logistics"   # rooms belong to logistics
     return run
 
 
