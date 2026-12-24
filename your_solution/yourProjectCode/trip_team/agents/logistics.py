@@ -57,9 +57,9 @@ def build_message(scn: dict, screening: dict, instruction: str = "") -> str:
                                      "days_of_local_transport": T.nights(scn) + 1}
                                   for d in screening["destinations"]],
     }
-    msg = "נתוני המשימה:\n" + json.dumps(parts, ensure_ascii=False, indent=1)
+    msg = "Task data:\n" + json.dumps(parts, ensure_ascii=False, indent=1)
     if instruction:
-        msg += "\n\nהוראה מסוכן הנסיעות:\n" + instruction
+        msg += "\n\nInstruction from the travel agent:\n" + instruction
     return msg
 
 

@@ -8,10 +8,10 @@ from pydantic import BaseModel, Field
 
 class Note(BaseModel):
     """A tradeoff or a heads-up for Noa. Same shape as trip_plan.tradeoffs."""
-    traveler_id: Optional[str] = Field(None, description="המטייל שזה נוגע לו, או null אם זה כל הקבוצה")
-    issue: str = Field(description="מה לא מתקיים או מה כדאי לדעת")
-    decision: str = Field(description="מה הוחלט")
-    reason: str = Field(description="למה, עם מספרים מהכלים")
+    traveler_id: Optional[str] = Field(None, description="The traveler this is about, or null for the whole group")
+    issue: str = Field(description="What does not hold, or what is worth knowing (Hebrew)")
+    decision: str = Field(description="What was decided (Hebrew)")
+    reason: str = Field(description="Why, with numbers from the tools (Hebrew)")
 
 
 class TransportPick(BaseModel):
@@ -34,10 +34,10 @@ class LodgingPick(BaseModel):
 
 class LogisticsProposal(BaseModel):
     destination: Literal["ETH", "ATH", "LON"]
-    transport: list[TransportPick] = Field(description="לכל מטייל בדיוק כרטיס הלוך אחד וחזור אחד")
+    transport: list[TransportPick] = Field(description="Exactly one outbound and one return ticket for every traveler")
     lodging: list[LodgingPick]
-    notes: list[Note] = Field(default_factory=list, description="פשרות והערות לידיעת נועה")
-    summary: str = Field(description="משפט אחד ליומן הריצה")
+    notes: list[Note] = Field(default_factory=list, description="Tradeoffs and notes for Noa (Hebrew)")
+    summary: str = Field(description="One sentence for the run log (Hebrew)")
 
 
 class ActivityPick(BaseModel):
@@ -53,16 +53,16 @@ class DayPlan(BaseModel):
 
 
 class ItineraryProposal(BaseModel):
-    days: list[DayPlan] = Field(description="יום לכל תאריך בטיול, כולל ימי ההגעה והחזרה")
+    days: list[DayPlan] = Field(description="One day for every date of the trip, including the arrival and return days")
     tradeoffs: list[Note] = Field(default_factory=list)
-    summary: str = Field(description="משפט אחד ליומן הריצה")
+    summary: str = Field(description="One sentence for the run log (Hebrew)")
 
 
 class Review(BaseModel):
     """Answer of a checker (budget or compliance)."""
     verdict: Literal["approve", "veto"]
-    problems: list[str] = Field(default_factory=list, description="הפרות של אילוצים קשיחים, כפי שהכלי החזיר")
-    fix_owner: Optional[Literal["logistics", "itinerary"]] = Field(None, description="מי צריך לתקן")
-    suggestions: list[str] = Field(default_factory=list, description="הצעות קונקרטיות לתיקון, עם מזהים ומספרים")
-    notes: list[Note] = Field(default_factory=list, description="דברים לידיעת נועה שלא מצדיקים פסילה")
-    summary: str = Field(description="משפט אחד ליומן הריצה")
+    problems: list[str] = Field(default_factory=list, description="Hard constraint violations, as the tool returned them")
+    fix_owner: Optional[Literal["logistics", "itinerary"]] = Field(None, description="Who needs to fix it")
+    suggestions: list[str] = Field(default_factory=list, description="Concrete fixes, with ids and numbers (Hebrew)")
+    notes: list[Note] = Field(default_factory=list, description="Things for Noa to know that do not justify a veto (Hebrew)")
+    summary: str = Field(description="One sentence for the run log (Hebrew)")

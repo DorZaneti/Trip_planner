@@ -99,9 +99,10 @@ def room_swap_fixes(scn: dict, plan: dict) -> list[dict]:
     return fixes[:1]
 
 
-def _denies_room_swap(text: str) -> bool:
-    """A model line that says a room reassignment cannot help, when code found one that does."""
-    return "שיבוץ" in text and any(w in text for w in ("לא עוזר", "לא יעזור", "לא פותר", "לא יפתור", "התיקון היחיד"))
+def _about_room_swap(text: str) -> bool:
+    """A model line about reassigning rooms, when code already wrote the checked room swap:
+    it would repeat the swap or contradict it."""
+    return any(w in text for w in ("שיבוץ", "לשבץ", "להחליף בין", "החלפת חדרים", "החלפת החדרים"))
 
 
 def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
@@ -109,8 +110,8 @@ def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     fixes = room_swap_fixes(scn, plan) if facts["budget_problems"] else []
     if fixes:
         facts["room_swap_fix"] = fixes[0]["text"]
-    msg = ("התוכנית:\n" + json.dumps(plan, ensure_ascii=False) +
-           "\n\nהעובדות שהקוד חישב (מקור האמת):\n" + json.dumps(facts, ensure_ascii=False, indent=1))
+    msg = ("The plan:\n" + json.dumps(plan, ensure_ascii=False) +
+           "\n\nFacts computed in code (source of truth):\n" + json.dumps(facts, ensure_ascii=False, indent=1))
     run = run_agent("budget", _readonly_tools(scn, plan["destination"]), Review, msg, tier=tier)
     hard = facts["budget_problems"]
     out = run.output
@@ -121,8 +122,8 @@ def run_budget(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     if hard:
         # the order of suggestions is decided in code: a fix that gives nothing up always comes first
         if fixes:
-            out.notes = [n for n in out.notes if not _denies_room_swap(n.issue + " " + n.decision + " " + n.reason)]
-            out.suggestions = [f["text"] for f in fixes] + [s for s in out.suggestions if "שיבוץ" not in s]
+            out.notes = [n for n in out.notes if not _about_room_swap(n.issue + " " + n.decision + " " + n.reason)]
+            out.suggestions = [f["text"] for f in fixes] + [s for s in out.suggestions if not _about_room_swap(s)]
             out.fix_owner = "logistics"   # rooms belong to logistics
     return run
 
@@ -154,8 +155,8 @@ def compliance_facts(scn: dict, plan: dict) -> dict:
 
 def run_compliance(scn: dict, plan: dict, tier: str = "fast") -> AgentRun:
     facts = compliance_facts(scn, plan)
-    msg = ("התוכנית:\n" + json.dumps(plan, ensure_ascii=False) +
-           "\n\nהעובדות שהקוד בדק (מקור האמת):\n" + json.dumps(facts, ensure_ascii=False, indent=1))
+    msg = ("The plan:\n" + json.dumps(plan, ensure_ascii=False) +
+           "\n\nFacts checked in code (source of truth):\n" + json.dumps(facts, ensure_ascii=False, indent=1))
     run = run_agent("compliance", _readonly_tools(scn, plan["destination"]), Review, msg, tier=tier)
     hard = facts["hard_problems"]
     out = run.output

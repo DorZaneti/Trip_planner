@@ -60,11 +60,11 @@ def _tier(state, agent) -> str:
 def dispatch(state: TripState) -> dict:
     scn = state["scn"]
     possible = [d["destination"] for d in state["screening"]["destinations"] if d["possible"]]
-    msg = (f"סבב 1. יעדים אפשריים לפי הסינון: {', '.join(possible)}. בחר יעד, הלוך וחזור לכל מטייל, מלון וחדרים. "
-           f"תקציב קבוצתי {scn['group_budget_ils']} ₪.")
-    caps = [f"{t['name']} {t['personal_budget_ils']} ₪" for t in scn["travelers"] if t["personal_budget_ils"]]
+    msg = (f"Round 1. Possible destinations from the screening: {', '.join(possible)}. Choose a destination, outbound and "
+           f"return for every traveler, a hotel and rooms. Group budget {scn['group_budget_ils']} ILS.")
+    caps = [f"{t['id']} {t['personal_budget_ils']} ILS" for t in scn["travelers"] if t["personal_budget_ils"]]
     if caps:
-        msg += " תקרות אישיות: " + ", ".join(caps) + "."
+        msg += " Personal caps: " + ", ".join(caps) + "."
     return {"round": 1, "veto_counts": {}, "instruction": {"logistics": msg},
             "trace": [_ev({**state, "round": 1}, "travel_agent", "propose",
                           f"פותח משימה. יעדים אפשריים: {', '.join(possible)}. שולח ללוגיסטיקה", to="logistics",
@@ -80,7 +80,7 @@ def logistics_node(state: TripState) -> dict:
     return {"logistics": out,
             "instruction": {**state["instruction"],
                             "itinerary": state["instruction"].get("itinerary") or
-                            f"סבב {state['round']}. היעד, התחבורה והמלון נקבעו. בנה מסלול לכל יום ולכל מטייל."},
+                            f"Round {state['round']}. The destination, transport and hotel are set. Build an itinerary for every day and every traveler."},
             "trace": [_ev(state, "logistics", action, out["summary"], model=run.tier,
                           escalated=run.escalated)]}
 
@@ -127,15 +127,15 @@ def decide(state: TripState) -> dict:
     nxt = state["round"] + 1
     problems = [p for r in vetoes.values() for p in r["problems"]]
     suggestions = [s for r in vetoes.values() for s in r["suggestions"]]
-    text = (f"סבב {nxt}. ההצעה הקודמת נפסלה על ידי {', '.join(vetoes)}.\nהפרות:\n- " + "\n- ".join(problems) +
-            ("\nהצעות תיקון מהבודקים:\n- " + "\n- ".join(suggestions) if suggestions else "") +
-            "\nתקן בדיוק את מה שנפסל ושמור על כל השאר.")
+    text = (f"Round {nxt}. The previous proposal was vetoed by {', '.join(vetoes)}.\nViolations:\n- " + "\n- ".join(problems) +
+            ("\nFixes suggested by the checkers:\n- " + "\n- ".join(suggestions) if suggestions else "") +
+            "\nFix exactly what was vetoed and keep everything else.")
     prev = {"logistics": {k: state["logistics"][k] for k in ("destination", "transport", "lodging")},
             "itinerary": {"days": state["itinerary"]["days"]}}
-    instr = {"logistics": text + "\nההצעה הקודמת שלך:\n" + json.dumps(prev["logistics"], ensure_ascii=False),
-             "itinerary": text + "\nהמסלול הקודם שלך:\n" + json.dumps(prev["itinerary"], ensure_ascii=False)}
+    instr = {"logistics": text + "\nYour previous proposal:\n" + json.dumps(prev["logistics"], ensure_ascii=False),
+             "itinerary": text + "\nYour previous itinerary:\n" + json.dumps(prev["itinerary"], ensure_ascii=False)}
     if owner == "logistics":   # a new hotel or flight means the itinerary is rebuilt too
-        instr["itinerary"] = text + "\nהלוגיסטיקה עודכנה, ולכן בנה את המסלול מחדש לפי השעות והמלון החדשים."
+        instr["itinerary"] = text + "\nThe logistics changed, so rebuild the itinerary for the new times and hotel."
     return {"round": nxt, "owner": owner, "veto_counts": counts, "instruction": instr,
             "trace": [_ev({**state, "round": nxt}, "travel_agent", "revise",
                           f"מחזיר ל-{owner} לתיקון: {problems[0][:120]}", to=owner, model="code")]}

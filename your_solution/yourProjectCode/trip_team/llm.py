@@ -71,5 +71,5 @@ def run_agent(agent_name: str, tools: list, schema: type[BaseModel], message: st
             raise
         reason = f"fast model failed: {type(ex).__name__}: {str(ex)[:200]}"
     out = _call("strong", prompt, tools, schema,
-                message + "\n\nניסיון קודם נכשל: " + reason + "\nתקן את זה.")
+                message + "\n\nThe previous attempt failed: " + reason + "\nFix this.")
     return AgentRun(out, "strong", True, reason)

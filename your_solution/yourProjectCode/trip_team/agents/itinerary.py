@@ -64,9 +64,9 @@ def build_message(scn: dict, logistics, instruction: str = "") -> str:
     travelers = [{k: t[k] for k in ("id", "name", "max_steps", "dietary", "personal_budget_ils", "wishes")}
                  for t in scn["travelers"]]
     parts = {"scenario_id": scn["scenario_id"], "travelers": travelers, **context(scn, logistics)}
-    msg = "נתוני המשימה:\n" + json.dumps(parts, ensure_ascii=False, indent=1)
+    msg = "Task data:\n" + json.dumps(parts, ensure_ascii=False, indent=1)
     if instruction:
-        msg += "\n\nהוראה מסוכן הנסיעות:\n" + instruction
+        msg += "\n\nInstruction from the travel agent:\n" + instruction
     return msg
 
 

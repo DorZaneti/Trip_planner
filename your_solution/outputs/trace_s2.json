@@ -13,7 +13,7 @@
     "agent": "logistics",
     "action": "propose",
     "round": 1,
-    "summary": "אילת: T-ETH-F1, T-ETH-R1, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
+    "summary": "אילת: T-ETH-F1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
     "model": "fast",
     "escalated": false
   },
@@ -22,7 +22,7 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "ספא וארוחה צמחונית ביום ראשון, ג'יפים ושנורקלינג ביום שישי, שנורקלינג בשבת, מצפה לרוב ושייט שקיעה ביום ראשון ושני, וערבי ברים לאיתי.",
+    "summary": "שנורקלינג וג'יפים וארוחה צמחונית משותפים, ערבי בר לאיתי, דנה לא במצפה בגלל הצעדים, ורן נשאר בתקציב 810 מתוך 840.",
     "model": "fast",
     "escalated": false
   },
@@ -31,7 +31,7 @@
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "16,880 מתוך 17,500, רן ב-3,185 מתוך 3,200, מאשר",
+    "summary": "','summary':",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -41,7 +41,7 @@
     "agent": "compliance",
     "action": "approve",
     "round": 1,
-    "summary": "כל הכללים מתקיימים, מאשר.",
+    "summary": "כל הכללים מתקיימים, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -59,7 +59,7 @@
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
-    "summary": "התוכנית מוכנה: אילת ב-16,880 ₪",
+    "summary": "התוכנית מוכנה: אילת ב-16,850 ₪",
     "model": "code"
   }
 ]

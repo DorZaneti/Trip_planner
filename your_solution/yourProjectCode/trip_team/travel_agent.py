@@ -24,16 +24,16 @@ MAX_TRADEOFFS = 7
 
 
 class CuratedTradeoffs(BaseModel):
-    tradeoffs: list[Note] = Field(description="הרשימה הערוכה, עד 7 פריטים, פריט אחד לכל נושא")
+    tradeoffs: list[Note] = Field(description="The edited list, at most 7 items, one item per topic, in Hebrew")
 
 MAX_ALTERNATIVES = 2      # the validator asks for at least 2
 MAX_ATTEMPTS = 3          # at most this many alternatives are tried
 
 
 class Escalation(BaseModel):
-    violated_constraints: list[str] = Field(description="בעברית: כל אילוץ שלא אפשר לעמוד בו, עם המספרים")
-    question_for_human: str = Field(description="שאלה אחת לנועה, שמציגה את החלופות")
-    alternative_titles: list[str] = Field(description="שם קצר לכל חלופה, באותו סדר")
+    violated_constraints: list[str] = Field(description="In Hebrew: every constraint that cannot be met, with the numbers")
+    question_for_human: str = Field(description="One question to Noa, in Hebrew, that presents the alternatives")
+    alternative_titles: list[str] = Field(description="A short Hebrew name for each alternative, in the same order")
 
 
 def _ev(agent, action, summary, rnd=1, **extra):
@@ -95,8 +95,8 @@ def curate_tradeoffs(scn: dict, plan: dict) -> list[dict]:
     facts = {"total": costs["total"], "group_budget_ils": scn["group_budget_ils"],
              "per_traveler": costs["per_traveler"],
              "personal_caps": {t["id"]: t["personal_budget_ils"] for t in scn["travelers"] if t["personal_budget_ils"]}}
-    msg = ("ההערות של הסוכנים:\n" + json.dumps(raw, ensure_ascii=False, indent=1) +
-           "\n\nעובדות שהקוד חישב:\n" + json.dumps(facts, ensure_ascii=False))
+    msg = ("The agents' notes:\n" + json.dumps(raw, ensure_ascii=False, indent=1) +
+           "\n\nFacts computed in code:\n" + json.dumps(facts, ensure_ascii=False))
     known = _numbers(msg)
     ids = {t["id"] for t in scn["travelers"]}
 
@@ -105,11 +105,11 @@ def curate_tradeoffs(scn: dict, plan: dict) -> list[dict]:
         for n in out.tradeoffs:
             unknown = _numbers(n.issue + " " + n.decision + " " + n.reason) - known
             if unknown:
-                bad.append(f"מספרים שלא מופיעים בקלט: {sorted(unknown)}")
+                bad.append(f"numbers that are not in the input: {sorted(unknown)}")
             if n.traveler_id is not None and n.traveler_id not in ids:
-                bad.append(f"traveler_id לא מוכר: {n.traveler_id}")
+                bad.append(f"unknown traveler_id: {n.traveler_id}")
         if len(out.tradeoffs) > MAX_TRADEOFFS:
-            bad.append(f"יותר מ-{MAX_TRADEOFFS} פריטים")
+            bad.append(f"more than {MAX_TRADEOFFS} items")
         return bad
 
     try:
@@ -135,7 +135,7 @@ def _escalate(scn: dict, screening: dict, alts: list[dict], why: str) -> Escalat
                           "traveler_ids": a.get("traveler_ids"), **_costs(scn, {**a, "_relax": a["relaxes"]}),
                           "tradeoffs": [t["issue"] for t in a.get("tradeoffs", [])][:5]} for a in alts],
     }
-    msg = "העובדות (מקור האמת, חושבו בקוד):\n" + json.dumps(facts, ensure_ascii=False, indent=1)
+    msg = "The facts (source of truth, computed in code):\n" + json.dumps(facts, ensure_ascii=False, indent=1)
     return run_agent("travel_agent", [], Escalation, msg, tier="strong").output
 
 

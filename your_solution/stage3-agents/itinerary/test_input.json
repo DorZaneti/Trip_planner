@@ -55,7 +55,7 @@
       }
     ]
   },
-  "instruction": "סבב 1. היעד, הטיסות והמלון נקבעו (הפלט של סוכן הלוגיסטיקה). בנה מסלול לכל יום. שים לב לשבת ב-13.3, לתקרה של רן, ולכך שאיתי צמחוני ורוצה חיי לילה.",
+  "instruction": "Round 1. The destination, flights and hotel are set (the logistics agent's output). Build an itinerary for every day. Mind the Shabbat on 2027-03-13, Ran's cap, and that Itai is vegetarian and wants nightlife.",
   "logistics": {
     "destination": "ETH",
     "transport": [

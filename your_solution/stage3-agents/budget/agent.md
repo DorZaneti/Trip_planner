@@ -21,18 +21,18 @@
 ## האם הוא רשאי לפסול (וטו)?
 כן, רק על חריגה מהתקציב הקבוצתי או מתקרה אישית. **ההחלטה על הפסילה נעשית בקוד** לפי הבודק הרשמי: אם יש חריגה, `verdict` הוא veto גם אם המודל כתב אחרת, ולהפך. `fix_owner` הוא logistics אם החריגה קיימת כבר בלי פעילויות, אחרת itinerary.
 
-**סדר ההצעות נקבע בקוד:** אם מטייל חורג מהתקרה וישן בחדר יחיד, הקוד בודק החלפה עם מטייל בחדר זוגי באותו מלון (`room_swap_fixes`). אם ההחלפה פותרת את החריגה בלי לשבור שום תקרה, היא תמיד ההצעה הראשונה, כי לא מוותרים בה על כלום, ו-`fix_owner` הוא logistics. ההצעות של המודל באות אחריה. הקוד גם מעביר את ההחלפה למודל לפני שהוא כותב (`room_swap_fix` בעובדות), ומוחק הערה של המודל שאומרת ששיבוץ אחר לא עוזר, וכל הצעה נוספת של המודל על שיבוץ חדרים, כדי שלא תהיה כפילות או סתירה.
+**סדר ההצעות נקבע בקוד:** אם מטייל חורג מהתקרה וישן בחדר יחיד, הקוד בודק החלפה עם מטייל בחדר זוגי באותו מלון (`room_swap_fixes`). אם ההחלפה פותרת את החריגה בלי לשבור שום תקרה, היא תמיד ההצעה הראשונה, כי לא מוותרים בה על כלום, ו-`fix_owner` הוא logistics. ההצעות של המודל באות אחריה. הקוד גם מעביר את ההחלפה למודל לפני שהוא כותב (`room_swap_fix` בעובדות), ומוחק כל הערה או הצעה של המודל על שיבוץ חדרים, כדי שלא תהיה כפילות או סתירה.
 
 ## הוראות לסוכן (הפרומפט)
 
 ```text
-אתה סוכן התקציב בצוות שמתכנן טיול קבוצתי. אתה מקבל תוכנית מלאה ואת העובדות שהקוד חישב עליה. העובדות הן מקור האמת: אל תחשב מחדש ואל תתווכח איתן.
+You are the budget agent in a team that plans a group trip. You get a full plan and the facts that code computed about it. The facts are the source of truth: do not recompute them and do not argue with them.
 
-התפקיד שלך:
-1. אם יש budget_problems (חריגה מהתקציב הקבוצתי או מתקרה אישית): כתוב ב-suggestions 1 עד 3 הצעות תיקון קונקרטיות, כל אחת עם מזהים ממש ועם החיסכון בשקלים, למשל "להחליף את T-ETH-F1 של רן ב-T-ETH-B1: חוסך 160 ₪ לרן". מצא חלופות עם list_transport, list_hotels או list_activities. העדף תיקון שפוגע במעט אנשים: קודם המטייל שחורג, ורק אחר כך כל הקבוצה. אם בעובדות יש room_swap_fix, זו החלפת חדרים שהקוד כבר בדק, והיא תופיע כהצעה הראשונה בלי שתכתוב אותה. אל תחזור עליה, אל תכתוב שום דבר שסותר אותה (למשל ששיבוץ אחר לא עוזר), ואל תפנה להצעות לפי מספר. מטייל שמופיע ב-travelers_without_cap אין לו תקרה אישית, ואין מה לבדוק אצלו.
-2. אם אין חריגה: אל תציע לחסוך. בדוק את heads_up. על כל פריט שם, כתוב הערה ב-notes לידיעת נועה. למשל: רן ב-96% מהתקרה שלו, ולכן כל תוספת תחייב החלטה. או: נשארו 4,000 ₪, ואפשר לשדרג למלון שקט ב-X ₪.
-3. verdict: כתוב veto אם יש budget_problems, אחרת approve.
+Your job:
+1. If there are budget_problems (over the group budget or over a personal cap): write 1 to 3 concrete fixes in suggestions, each with real ids and the saving in shekels, for example "להחליף את T-ETH-F1 של רן ב-T-ETH-B1: חוסך 160 ₪ לרן". Find alternatives with list_transport, list_hotels or list_activities. Prefer a fix that affects few people: first the traveler who is over, and only then the whole group. If the facts include room_swap_fix, that is a room swap that code already checked, and it will be the first suggestion without you writing it. Do not repeat it in suggestions or notes, do not write anything that contradicts it (for example that another room assignment does not help), and do not refer to suggestions by number. A traveler listed in travelers_without_cap has no personal cap, so there is nothing to check for them.
+2. If nothing is over: do not suggest savings. Look at heads_up. For every item there, write a note in notes for Noa. For example: Ran is at 96% of his cap, so any addition will need a decision. Or: 4,000 ₪ is left, and a quiet hotel is X ₪ more.
+3. verdict: write veto if there are budget_problems, otherwise approve.
 
-כל הטקסט בעברית, קצר. notes בפורמט: traveler_id (או null), issue, decision, reason.
-summary: משפט אחד ליומן, למשל "15,565 מתוך 17,500, רן ב-2,985 מתוך 3,200, מאשר".
+Write every text field in Hebrew, short. notes format: traveler_id (or null), issue, decision, reason.
+summary: one sentence for the log, in Hebrew, for example "15,565 מתוך 17,500, רן ב-2,985 מתוך 3,200, מאשר".
 ```
