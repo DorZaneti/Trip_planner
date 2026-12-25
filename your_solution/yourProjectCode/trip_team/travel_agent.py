@@ -77,7 +77,12 @@ def destination_note(scn: dict, screening: dict, chosen: str, plan_total, option
         if "budget" in d["breaks"] and d["floor"]:
             why.append(f"המינימום בלי פעילויות הוא {_fmt(d['floor']['floor_total'])} ₪, מול תקציב של {_fmt(scn['group_budget_ils'])} ₪"
                        if d["floor"]["floor_total"] > scn["group_budget_ils"] else "חורגת מתקרה אישית")
-        parts.append(f"{nm} נפסלה: " + "; ".join(why))
+        if "no_transport" in d["breaks"]:
+            why.append("אין תחבורה בתאריכי הטיול (" + ", ".join(d["no_transport_dates"]) + ")")
+        if "no_step_free_hotel" in d["breaks"]:
+            who = ", ".join(names[i] for i in d["steps_blocked"])
+            why.append(f"אין בה מלון שמספיק מעט מדרגות בשביל {who}")
+        parts.append(f"{nm} נפסלה: " + ("; ".join(why) if why else "לא עומדת באילוצים"))
     return {"traveler_id": None, "issue": "בחירת היעד",
             "decision": f"{DEST_NAME[chosen]}, {_fmt(plan_total)} ₪ מתוך {_fmt(scn['group_budget_ils'])} ₪",
             "reason": ". ".join(parts) + "." if parts else "זה היעד היחיד בחבילה."}
@@ -127,10 +132,12 @@ def _escalate(scn: dict, screening: dict, alts: list[dict], why: str) -> Escalat
         "personal_caps": {t["id"]: t["personal_budget_ils"] for t in scn["travelers"] if t["personal_budget_ils"]},
         "why_no_plan": why,
         "destinations": [{"destination": d["destination"], "breaks": d["breaks"],
-                          "passport_blocked": d["passport_blocked"],
+                          "passport_blocked": d["passport_blocked"], "steps_blocked": d["steps_blocked"],
+                          "no_transport_dates": d["no_transport_dates"],
                           "floor_total": (d["floor"] or {}).get("floor_total"),
                           "floor_per_person": (d["floor"] or {}).get("floor_per_person")}
                          for d in screening["destinations"]],
+        "nearby_dates_that_work": T.nearby_dates_that_work(scn) if not alts else [],
         "alternatives": [{"destination": a["destination"], "relaxes": a["relaxes"],
                           "traveler_ids": a.get("traveler_ids"), **_costs(scn, {**a, "_relax": a["relaxes"]}),
                           "tradeoffs": [t["issue"] for t in a.get("tradeoffs", [])][:5]} for a in alts],
@@ -191,7 +198,7 @@ def run_scenario(scn: dict, log=print) -> tuple[dict, list]:
     for cand in candidate_alternatives(scn, screening)[:MAX_ATTEMPTS]:
         if len(alts) >= MAX_ALTERNATIVES:
             break
-        label = f"חלופה {len(alts) + 1}: {cand['destination']}, משחררת {cand['relaxes']}"
+        label = f"חלופה {len(alts) + 1}: {cand['destination']}, משחררת {' + '.join(cand['relaxes'])}"
         log(f"{scn['scenario_id']}: {label}")
         trace.append(_ev("travel_agent", "propose", f"[{label}] שולח לצוות לבנות תוכנית מלאה", to="logistics",
                          model="code"))
@@ -201,7 +208,7 @@ def run_scenario(scn: dict, log=print) -> tuple[dict, list]:
         if st["status"] != "approved":
             continue
         p = st["plan"]
-        p.update({"scenario_id": scn["scenario_id"], "relaxes": [cand["relaxes"]]})
+        p.update({"scenario_id": scn["scenario_id"], "relaxes": cand["relaxes"]})
         if ids:
             p["traveler_ids"] = ids
         p["status"] = "feasible"

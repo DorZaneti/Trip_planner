@@ -1,0 +1,65 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "פותח משימה. יעדים אפשריים: ETH. שולח ללוגיסטיקה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 2,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "אילת: T-ETH-F1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 3,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "שנורקלינג, ג'יפים ואקווריום לנועה, איתי, רן ויעל, ספא ומסעדה לדנה במקביל, מועדון לאיתי ביום ראשון וארוחות צמחוניות לכולם",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "19,170 מתוך 38,000, אין חריגות אישיות, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 5,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "כל הכללים מתקיימים, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התוכנית מוכנה: אילת ב-19,170 ₪",
+    "model": "code"
+  }
+]

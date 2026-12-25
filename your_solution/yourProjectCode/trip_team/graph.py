@@ -181,45 +181,60 @@ def plan_with_team(scn: dict, label: str = "", traveler_ids: list | None = None)
 
 # ---------------- relaxed scenarios, for alternatives ----------------
 
-def relaxed_scenario(scn: dict, dest: str, relax: str) -> tuple[dict, list | None]:
-    """A copy of the scenario where one constraint is lifted, for planning one alternative.
+RELAX_ORDER = {"everyone_travels": 0, "abroad_only": 1, "passport": 2, "budget": 3}
+
+
+def relaxed_scenario(scn: dict, dest: str, relaxes: list[str]) -> tuple[dict, list | None]:
+    """A copy of the scenario with one or more constraints lifted, for planning one alternative.
     The final alternative is still checked by validate.py against the real scenario with `relaxes`."""
     s = copy.deepcopy(scn)
     s["destinations_allowed"] = [dest]
     ids = None
-    if relax == "abroad_only":
+    relaxes = set(relaxes)
+    if "abroad_only" in relaxes:
         s["abroad_only"] = False
-    elif relax == "budget":
-        s["group_budget_ils"] = 10 ** 7
-        for t in s["travelers"]:
-            t["personal_budget_ils"] = None
-    elif relax == "passport":   # plan as if the blocked passports were renewed
+    if "passport" in relaxes:   # plan as if the blocked passports were renewed
         blocked = set(T.check_passports(scn, dest)["blocked"])
         for t in s["travelers"]:
             if t["id"] in blocked:
                 t["passport_expires"] = "2099-12-31"
-    elif relax == "everyone_travels":
-        blocked = set(T.check_passports(scn, dest)["blocked"])
-        s["travelers"] = [t for t in s["travelers"] if t["id"] not in blocked]
+    if "everyone_travels" in relaxes:
+        # leave home whoever blocks this destination: a passport (unless it is renewed) or stairs in every hotel
+        drop = set(T.steps_blocked_everywhere(scn, dest))
+        if "passport" not in relaxes:
+            drop |= set(T.check_passports(scn, dest)["blocked"])
+        s["travelers"] = [t for t in s["travelers"] if t["id"] not in drop]
         ids = [t["id"] for t in s["travelers"]]
+    if "budget" in relaxes:
+        s["group_budget_ils"] = 10 ** 7
+        for t in s["travelers"]:
+            t["personal_budget_ils"] = None
     return s, ids
 
 
 def candidate_alternatives(scn: dict, screening: dict) -> list[dict]:
-    """Every alternative that lifts exactly one constraint and then has a real plan, cheapest floor first."""
+    """Alternatives that lift one constraint, or two when one is not enough, and then pass the screening.
+    Fewer lifted constraints first; per destination only the smallest sets that work.
+    Dates cannot be lifted (validate.py has no such key), so a destination with no transport on the
+    trip dates never gives an alternative."""
+    from itertools import combinations
     out = []
     for d in screening["destinations"]:
-        breaks = set(d["breaks"])
-        if breaks == {"abroad_only"} or breaks == {"budget"}:
-            out.append({"destination": d["destination"], "relaxes": next(iter(breaks))})
-        if breaks == {"passport"}:
-            out.append({"destination": d["destination"], "relaxes": "passport"})
-            out.append({"destination": d["destination"], "relaxes": "everyone_travels"})
-    for c in out:
-        s, ids = relaxed_scenario(scn, c["destination"], c["relaxes"])
-        floor = T.cheapest_base_cost(s, c["destination"], ids)
-        c["floor_total"] = floor["floor_total"] if floor else None
-        c["possible"] = T.screen_destinations(s)["any_possible"]
-    out = [c for c in out if c["possible"]]
-    order = {"everyone_travels": 0, "abroad_only": 1, "passport": 2, "budget": 3}
-    return sorted(out, key=lambda c: (order[c["relaxes"]], c["floor_total"] or 0))
+        if "no_transport" in d["breaks"]:
+            continue
+        found = []
+        for k in (1, 2):
+            for combo in combinations(sorted(RELAX_ORDER, key=RELAX_ORDER.get), k):
+                if any(set(f) <= set(combo) for f in found):
+                    continue      # a smaller set already works; skip its supersets
+                if "passport" in combo and "everyone_travels" in combo:
+                    continue
+                s, ids = relaxed_scenario(scn, d["destination"], list(combo))
+                if T.screen_destinations(s)["any_possible"]:
+                    floor = T.cheapest_base_cost(s, d["destination"], ids)
+                    found.append(combo)
+                    out.append({"destination": d["destination"], "relaxes": list(combo),
+                                "floor_total": floor["floor_total"] if floor else None})
+            if found and k == 1:
+                break
+    return sorted(out, key=lambda c: (len(c["relaxes"]), [RELAX_ORDER[r] for r in c["relaxes"]], c["floor_total"] or 0))

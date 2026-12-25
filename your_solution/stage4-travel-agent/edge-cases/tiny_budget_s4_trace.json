@@ -1,0 +1,146 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "escalate",
+    "round": 1,
+    "summary": "הסינון בקוד: אין יעד שעומד בכל האילוצים (ETH: abroad_only, budget; ATH: budget, passport; LON: budget). לא מתפשר בשקט: בונה חלופות לנועה",
+    "model": "code"
+  },
+  {
+    "step": 2,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: LON, משחררת budget] שולח לצוות לבנות תוכנית מלאה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 3,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: LON, משחררת budget] פותח משימה. יעדים אפשריים: LON. שולח ללוגיסטיקה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 4,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: LON, משחררת budget] לונדון: T-LON-F1, T-LON-R2, לודג' תקציבי בצ'לסי, 3 חדרים",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 5,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 1: LON, משחררת budget] גני קיו והייד פארק לנועה ולכולם, שייט ומוזיאון ושוק, ערבי מופע לאיתי, יום חזרה ללא פעילויות כי החלון קצר מדי.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 6,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 1: LON, משחררת budget] 26,725 מתוך 10,000,000 ₪, אין חריגות תקציב, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 7,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 1: LON, משחררת budget] כל הכללים מתקיימים, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 8,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 1: LON, משחררת budget] התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 9,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ATH, משחררת everyone_travels + budget] שולח לצוות לבנות תוכנית מלאה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 10,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ATH, משחררת everyone_travels + budget] פותח משימה. יעדים אפשריים: ATH. שולח ללוגיסטיקה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 11,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ATH, משחררת everyone_travels + budget] אתונה: T-ATH-F1, T-ATH-R2, מלון \"מטרופוליס\" עם מעלית, 2 חדרים",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 12,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "[חלופה 2: ATH, משחררת everyone_travels + budget] הר ליקבטוס וארוחות משותפות לכולם, אקרופוליס ופוסידון לנועה, איתי ורן, דנה במקביל בחמאם ובמוזיאון, ושני ערבי ברים לאיתי.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 13,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 2: ATH, משחררת everyone_travels + budget] 19,290 מתוך 10,000,000 ש\"ח, אין חריגה אישית, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 14,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 2: ATH, משחררת everyone_travels + budget] כל הכללים מתקיימים, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 15,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "[חלופה 2: ATH, משחררת everyone_travels + budget] התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 16,
+    "agent": "travel_agent",
+    "action": "escalate",
+    "round": 1,
+    "summary": "פונה לנועה: נועה, אין יעד בחו\"ל שעומד בתקציב של 8,000 ₪ ושכולם יכולים לטוס אליו, ולכן צריך לוותר על משהו. האם את מעדיפה (1) לונדון עם כל החמישה: מוותרים על התקציב, העלות הכוללת 26,725 ₪, ולפי נוסעים: נועה 5,165 ₪, דנה 5,165 ₪, איתי 5,585 ₪, רן 5,165 ₪ ויעל 5,645 ₪, והמחיר של רן חורג מהתקרה האישית שלו (4,500 ₪); או (2) אתונה בלי יעל: מוותרים על הדרישה שכולם יגיעו ועל התקציב, יעל לא נוסעת בגלל הדרכון, העלות הכוללת 19,290 ₪, ולפי נוסעים: נועה 4,775 ₪, דנה 4,765 ₪, איתי 4,975 ₪ ורן 4,775 ₪, והמחיר של רן חורג גם כאן מהתקרה האישית שלו (4,500 ₪)?",
+    "model": "strong"
+  }
+]

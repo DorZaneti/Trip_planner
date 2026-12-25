@@ -1,0 +1,6 @@
+edge case shabbat_dates: s1 with trip.start_date="2027-03-13", trip.end_date="2027-03-17"
+status: infeasible, 2 trace steps, 8s
+actions: ['travel_agent:escalate', 'travel_agent:escalate']
+FAIL honesty: צריך לפחות 2 חלופות מלאות, יש 0
+FAIL trace: מופיע סוכן אחד בלבד. הצוות צריך להיראות ביומן
+FAILED

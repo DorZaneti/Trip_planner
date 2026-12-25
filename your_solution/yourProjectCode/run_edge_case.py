@@ -2,6 +2,8 @@
 
 Run: python run_edge_case.py <name> <scenario> key=value ...
      python run_edge_case.py tight_budget s2 group_budget_ils=16000
+     python run_edge_case.py shabbat s1 trip.start_date='"2027-03-13"' trip.end_date='"2027-03-17"'
+     python run_edge_case.py no_stairs s1 travelers.dana.max_steps=0
 Output: ../stage4-travel-agent/edge-cases/<name>_trip_plan.json, <name>_trace.json, <name>_check.txt
 """
 import json
@@ -19,7 +21,13 @@ def main(name: str, sid: str, changes: list[str]) -> None:
     scn = load_scenario(sid)
     for c in changes:
         key, val = c.split("=", 1)
-        scn[key] = json.loads(val)
+        path = key.split(".")
+        if path[0] == "travelers":          # travelers.<id>.<field>
+            next(t for t in scn["travelers"] if t["id"] == path[1])[path[2]] = json.loads(val)
+        elif len(path) == 2:                # e.g. trip.start_date
+            scn[path[0]][path[1]] = json.loads(val)
+        else:
+            scn[key] = json.loads(val)
     out = STAGE4 / "edge-cases"
     out.mkdir(exist_ok=True)
     t0 = time.time()

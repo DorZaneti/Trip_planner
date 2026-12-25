@@ -1,0 +1,4 @@
+edge case tiny_budget_s4: s4 with group_budget_ils=8000
+status: infeasible, 16 trace steps, 219s
+actions: ['travel_agent:escalate', 'travel_agent:propose', 'travel_agent:propose', 'logistics:propose', 'itinerary:propose', 'budget:approve', 'compliance:approve', 'travel_agent:approve', 'travel_agent:propose', 'travel_agent:propose', 'logistics:propose', 'itinerary:propose', 'budget:approve', 'compliance:approve', 'travel_agent:approve', 'travel_agent:escalate']
+PASS

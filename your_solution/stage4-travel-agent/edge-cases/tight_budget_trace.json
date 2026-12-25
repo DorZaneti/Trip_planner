@@ -1,0 +1,65 @@
+[
+  {
+    "step": 1,
+    "agent": "travel_agent",
+    "action": "propose",
+    "round": 1,
+    "summary": "פותח משימה. יעדים אפשריים: ETH. שולח ללוגיסטיקה",
+    "to": "logistics",
+    "model": "code"
+  },
+  {
+    "step": 2,
+    "agent": "logistics",
+    "action": "propose",
+    "round": 1,
+    "summary": "אילת: T-ETH-F1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 3,
+    "agent": "itinerary",
+    "action": "propose",
+    "round": 1,
+    "summary": "שנורקלינג ושייט לכולם, שני ערבי ברים לאיתי, ספא ביום שישי ואוכל צמחוני בקבוצה, ודנה בספא כשהקבוצה במצפה ביום שני.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 4,
+    "agent": "budget",
+    "action": "approve",
+    "round": 1,
+    "summary": "15,780 מתוך 16,000, רן ב-2,965 מתוך 3,200, מאשר.», \"notes\": [{\"traveler_id\": \"ran\", \"issue\": \"רן נמצא ב-93% מהתקרה האישית שלו (2,965 מתוך 3,200 ₪)\", \"decision\": \"אין שינוי בתוכנית; כל תוספת לרן תדרוש החלטה מראש\", \"reason\": \"נשארו 235 ₪ מתחת לתקרה, ולכן כל פעילות נוספת או שינוי מחיר עלול לחרוג\"}]}",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 5,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 1,
+    "summary": "כל הכללים מתקיימים, מאשר",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 6,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התוכנית מוכנה: אילת ב-15,780 ₪",
+    "model": "code"
+  }
+]

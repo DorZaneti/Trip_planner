@@ -1,6 +1,6 @@
-edge case ran_low_cap: s2 with Ran personal_budget_ils=2000
-status: feasible, 6 trace steps, 168s
-actions: ['travel_agent:propose', 'logistics:propose', 'itinerary:propose', 'budget:approve', 'compliance:approve', 'travel_agent:approve']
+edge case ran_low_cap: s2 with travelers.ran.personal_budget_ils=2000
+status: feasible, 7 trace steps, 173s
+actions: ['travel_agent:propose', 'logistics:propose', 'itinerary:propose', 'budget:approve', 'compliance:approve', 'travel_agent:approve', 'travel_agent:approve']
 warn wish: נועה ביקשה שקט, ו-H-ETH-2 לא שקט. אם זה מכוון, כתבו את זה ב-tradeoffs
 warn trace: אין אף veto ביומן. בתרחישים עם התנגשויות מצפים לראות פסילה ותיקון
 PASS

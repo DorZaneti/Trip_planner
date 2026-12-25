@@ -252,6 +252,38 @@ def cheapest_base_cost(scn: dict, dest: str, traveler_ids: list[str] | None = No
                       "lodging": lodging, "hotel_id": best["hotel_id"], "layout": best["layouts"][0]}}
 
 
+def nearby_dates_that_work(scn: dict, max_shift: int = 3) -> list[dict]:
+    """Same trip length, moved by up to max_shift days: which dates pass the screening.
+    Used only to tell Noa what she could move to; dates are not something an alternative can relax."""
+    import copy
+    from datetime import date, timedelta
+    start, end = (date.fromisoformat(scn["trip"][k]) for k in ("start_date", "end_date"))
+    out = []
+    for shift in sorted(range(-max_shift, max_shift + 1), key=lambda x: (abs(x), x)):
+        if shift == 0:
+            continue
+        s = copy.deepcopy(scn)
+        s["trip"]["start_date"], s["trip"]["end_date"] = str(start + timedelta(shift)), str(end + timedelta(shift))
+        sc = screen_destinations(s)
+        if sc["any_possible"]:
+            out.append({"start_date": s["trip"]["start_date"], "end_date": s["trip"]["end_date"],
+                        "possible_destinations": [d["destination"] for d in sc["destinations"] if d["possible"]]})
+        if len(out) == 2:
+            break
+    return out
+
+
+def steps_blocked_everywhere(scn: dict, dest: str) -> list[str]:
+    """Travelers who cannot reach any hotel in dest because of stairs."""
+    hotels = list_hotels(scn, dest)["hotels"]
+    if not hotels:
+        return []
+    blocked = set(hotels[0]["blocked_by_steps"])
+    for h in hotels[1:]:
+        blocked &= set(h["blocked_by_steps"])
+    return sorted(blocked)
+
+
 def screen_destinations(scn: dict) -> dict:
     """For each allowed destination: is it possible at all, and if not, which constraint breaks."""
     w = world()
@@ -265,8 +297,12 @@ def screen_destinations(scn: dict) -> dict:
         if pp["blocked"]:
             reasons.append("passport")
         floor = cheapest_base_cost(scn, dest)
-        if floor is None:
-            reasons.append("no_transport_or_hotel")
+        tr = list_transport(scn, dest)
+        step_blocked = steps_blocked_everywhere(scn, dest)
+        if not tr["outbound"] or not tr["return"]:
+            reasons.append("no_transport")
+        elif floor is None:
+            reasons.append("no_step_free_hotel")
         else:
             if floor["floor_total"] > scn["group_budget_ils"]:
                 reasons.append("budget")
@@ -276,6 +312,8 @@ def screen_destinations(scn: dict) -> dict:
                     reasons.append("budget")
                     break
         out.append({"destination": dest, "possible": not reasons, "breaks": sorted(set(reasons)),
-                    "passport_blocked": pp["blocked"], "floor": floor})
+                    "passport_blocked": pp["blocked"], "steps_blocked": step_blocked, "floor": floor,
+                    "no_transport_dates": [] if tr["outbound"] and tr["return"] else
+                    [d for d, legs in ((scn["trip"]["start_date"], tr["outbound"]), (scn["trip"]["end_date"], tr["return"])) if not legs]})
     return {"scenario_id": scn["scenario_id"], "destinations": out,
             "any_possible": any(d["possible"] for d in out)}

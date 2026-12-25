@@ -5,14 +5,15 @@
     "action": "propose",
     "round": 1,
     "summary": "פותח משימה. יעדים אפשריים: ETH. שולח ללוגיסטיקה",
-    "to": "logistics"
+    "to": "logistics",
+    "model": "code"
   },
   {
     "step": 2,
     "agent": "logistics",
     "action": "propose",
     "round": 1,
-    "summary": "אילת לא רלוונטי: ETH, אוטובוס הלוך וחזור, מלון הטיילת עם חדר יחיד לנועה ושני זוגיים.",
+    "summary": "אילת: T-ETH-B1, T-ETH-B2, מלון \"הטיילת\" - במרכז הבילוי, 3 חדרים",
     "model": "fast",
     "escalated": false
   },
@@ -21,7 +22,7 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "שנורקלינג לכולם ביום הראשון, שספא שקט לנועה, ערבי ברים לאיתי, ג'יפים לרן, וחוף שקט בשבת; סך הכל 2105 ₪ מתוך 2200 ולרן 400 מתוך 1560.",
+    "summary": "שנורקלינג ליום שישי ושבת, שייט שקיעה ביום הראשון, ספא ביום ראשון, שני ערבי ברים לאיתי, ויום ההחזרה ריק כי הפעילויות נפתחות רק אחרי שעת הסיום של 08:00.",
     "model": "fast",
     "escalated": false
   },
@@ -30,7 +31,7 @@
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "10,905 מתוך 11,000, רן ב-2,040 מתוך 3,200, מאשר",
+    "summary": "10,850 מתוך 11,000, רן ב-2,010 מתוך 3,200, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -40,7 +41,7 @@
     "agent": "compliance",
     "action": "approve",
     "round": 1,
-    "summary": "כל הכללים מתקיימים, מאשר. הערה אחת לנועה: מלון הטיילת לא שקט, והפשרה מתועדת.",
+    "summary": "כל הכללים מתקיימים, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -50,6 +51,15 @@
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
-    "summary": "התקציב והכללים אישרו. התוכנית מוכנה"
+    "summary": "התקציב והכללים אישרו. התוכנית מוכנה",
+    "model": "code"
+  },
+  {
+    "step": 7,
+    "agent": "travel_agent",
+    "action": "approve",
+    "round": 1,
+    "summary": "התוכנית מוכנה: אילת ב-10,850 ₪",
+    "model": "code"
   }
 ]
