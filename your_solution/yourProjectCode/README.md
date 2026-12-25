@@ -13,7 +13,7 @@ python ../../instructions_and_data/selfValidationTool/validate.py ../outputs
 ```
 
 - `python run_agent_test.py <logistics|itinerary|budget|compliance>`: run one agent alone on its `stage3-agents/<agent>/test_input.json`.
-- `pytest`: tests for the deterministic tools, and for the veto loop (`tests/test_veto_loop.py`).
+- `pytest`: tests for the deterministic tools, for the veto loop (`tests/test_veto_loop.py`), and for the alternatives when no plan fits (`tests/test_alternatives.py`).
 - `python run_edge_case.py <name> <scenario> key=value`: run the team on a changed scenario, saved to `stage4-travel-agent/edge-cases/`.
 - `python veto_loop_demo.py`: the veto loop with a deliberately broken first itinerary, no model calls, saved to `stage4-travel-agent/examples/`.
 - Code map: `trip_team/graph.py` (the LangGraph orchestrator), `trip_team/travel_agent.py` (feasible / infeasible flow), `trip_team/agents/` (the four workers), `trip_team/tools.py` (deterministic checks that reuse the official validator). Prompts live in each agent's `agent.md`.

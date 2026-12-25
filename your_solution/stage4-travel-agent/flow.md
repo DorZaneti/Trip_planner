@@ -24,10 +24,10 @@ flowchart TD
     X -->|veto בסבב 3| E
 
     Q -->|לא| E[escalate:<br/>בונים חלופות]
-    E --> R[לכל חלופה: תרחיש עם אילוץ אחד משוחרר<br/>budget / passport / abroad_only / everyone_travels]
+    E --> R[לכל חלופה: תרחיש עם אילוץ אחד משוחרר,<br/>או שניים כשאחד לא מספיק<br/>budget / passport / abroad_only / everyone_travels]
     R --> T[אותו צוות, אותו גרף<br/>עד 3 סבבים לכל חלופה]
     T --> H[סוכן הנסיעות על Sonnet:<br/>violated_constraints + שאלה לנועה]
-    H --> N[trip_plan infeasible<br/>+ לפחות 2 חלופות מלאות]
+    H --> N[trip_plan infeasible<br/>+ לפחות 2 חלופות מלאות,<br/>או תאריכים קרובים כשאין תחבורה בתאריכים]
 ```
 
 ## מה רץ במקביל
