@@ -1,29 +1,29 @@
-# סוכן התקציב (`budget`)
+# Budget agent (`budget`)
 
-## תפקיד
-בודק את העלות הקבוצתית והאישית של תוכנית מלאה מול התקציב והתקרות. פוסל רק על חריגה בפועל, ובכל פסילה מציע תיקון קונקרטי. כל השאר מסומן לידיעת נועה.
+## Role
+Checks the group and personal cost of a full plan against the budget and the caps. It vetoes only on an actual breach, and with every veto it suggests a concrete fix. Everything else is flagged for Noa.
 
-## קלט
-תוכנית מלאה (`trip_plan`), והעובדות שהקוד חישב בעזרת הבודק הרשמי: סך הכול, לפי קטגוריה, לפי מטייל, מי חורג, העלות בלי פעילויות, והתראות (מטייל מעל 90% מהתקרה שלו, או יותר מ-25% מהתקציב לא מנוצל).
+## Input
+A full plan (`trip_plan`), and the facts code computed with the official validator: the total, by category, by traveler, who is over, the cost without activities, and heads-ups (a traveler above 90% of their cap, or more than 25% of the budget unused).
 
-## פלט (מובנה, `Review`)
-`verdict` (approve או veto), `problems`, `fix_owner` (logistics או itinerary), `suggestions`, `notes`, `summary`.
+## Output (structured, `Review`)
+`verdict` (approve or veto), `problems`, `fix_owner` (logistics or itinerary), `suggestions`, `notes`, `summary`.
 
-## כלים ונתונים שמותר לו להשתמש בהם
-- `compute_costs` רץ בקוד לפני הסוכן, והתוצאה מגיעה אליו כ"מקור האמת".
-- לקריאה בלבד, כדי למצוא חלופות זולות יותר: `list_transport()`, `list_hotels()`, `list_activities(date)`.
+## Tools and data it may use
+- `compute_costs` runs in code before the agent, and its result reaches the agent as the "source of truth".
+- Read only, to find cheaper alternatives: `list_transport()`, `list_hotels()`, `list_activities(date)`.
 
-## מה אסור לו (גבולות - Guardrails)
-- לא מחשב סכומים בעצמו ולא מעגל: כל מספר מגיע מהעובדות או מהכלים.
-- לא משנה את התוכנית. הוא מציע, והתיקון חוזר דרך סוכן הנסיעות לעובד האחראי.
-- לא פוסל על "יקר" כשאין חריגה.
+## What it must not do (guardrails)
+- Does not compute totals itself and does not round: every number comes from the facts or the tools.
+- Does not change the plan. It suggests, and the fix goes back through the travel agent to the responsible worker.
+- Does not veto for "expensive" when nothing is over.
 
-## האם הוא רשאי לפסול (וטו)?
-כן, רק על חריגה מהתקציב הקבוצתי או מתקרה אישית. **ההחלטה על הפסילה נעשית בקוד** לפי הבודק הרשמי: אם יש חריגה, `verdict` הוא veto גם אם המודל כתב אחרת, ולהפך. `fix_owner` הוא logistics אם החריגה קיימת כבר בלי פעילויות, אחרת itinerary.
+## May it veto?
+Yes, only on a breach of the group budget or a personal cap. **The veto decision is made in code** by the official validator: if there is a breach, `verdict` is veto even if the model wrote otherwise, and the other way around. `fix_owner` is logistics if the breach exists even without activities, otherwise itinerary.
 
-**סדר ההצעות נקבע בקוד:** אם מטייל חורג מהתקרה וישן בחדר יחיד, הקוד בודק החלפה עם מטייל בחדר זוגי באותו מלון (`room_swap_fixes`). אם ההחלפה פותרת את החריגה בלי לשבור שום תקרה, היא תמיד ההצעה הראשונה, כי לא מוותרים בה על כלום, ו-`fix_owner` הוא logistics. ההצעות של המודל באות אחריה. הקוד גם מעביר את ההחלפה למודל לפני שהוא כותב (`room_swap_fix` בעובדות), ומוחק כל הערה או הצעה של המודל על שיבוץ חדרים, כדי שלא תהיה כפילות או סתירה.
+**The order of suggestions is set in code:** if a traveler is over their cap and sleeps in a single room, code tries a swap with a traveler in a double room in the same hotel (`room_swap_fixes`). If the swap fixes the breach without breaking any cap, it is always the first suggestion, because nothing is given up, and `fix_owner` is logistics. The model's suggestions come after it. Code also passes the swap to the model before it writes (`room_swap_fix` in the facts), and deletes any model note or suggestion about room assignment, so there is no duplicate or contradiction.
 
-## הוראות לסוכן (הפרומפט)
+## Instructions for the agent (the prompt)
 
 ```text
 You are the budget agent in a team that plans a group trip. You get a full plan and the facts that code computed about it. The facts are the source of truth: do not recompute them and do not argue with them.

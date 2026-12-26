@@ -135,22 +135,22 @@ def summary() -> None:
                 "fail_examples": [f for r in rs for f in (r.get("fails") or [r.get("error", "")])][:3],
             })
     (EVAL / "results.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2), encoding="utf-8")
-    lines = ["| מערכת | תרחיש | עברו את הבודק | סטטוס נכון | פסילות | עלות הטיול (₪, בריצות שעברו) | טוקנים בממוצע | שניות בממוצע | $ להרצה |",
+    lines = ["| System | Scenario | Passed validator | Correct status | Vetoes | Trip cost (ILS, passing runs) | Avg tokens | Avg seconds | $ per run |",
              "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
-        name = {"single": "סוכן יחיד", "single_tiered": "סוכן יחיד מדורג", "team": "צוות"}[r["system"]]
+        name = {"single": "Single agent", "single_tiered": "Tiered single agent", "team": "Team"}[r["system"]]
         lines.append(f"| {name} | {r['scenario']} | {r['passed']}/{r['runs']} | {r['correct_status']}/{r['runs']} | "
                      f"{'-' if r['vetoes'] is None else r['vetoes']} | {r['cost_range']} | {r['avg_tokens']:,} | {r['avg_seconds']} | "
                      f"{r['usd_per_run']:.3f} |")
     recs_by = {}
     for r in recs:
         recs_by.setdefault(r["system"], []).append(r)
-    lines += ["", "| מערכת | עברו | $ לכל 12 ההרצות | $ להרצה | $ להרצה שעברה |", "|---|---|---|---|---|"]
+    lines += ["", "| System | Passed | $ for all 12 runs | $ per run | $ per passing run |", "|---|---|---|---|---|"]
     for system in ("single", "single_tiered", "team"):
         rs = recs_by.get(system, [])
         if not rs:
             continue
-        name = {"single": "סוכן יחיד", "single_tiered": "סוכן יחיד מדורג", "team": "צוות"}[system]
+        name = {"single": "Single agent", "single_tiered": "Tiered single agent", "team": "Team"}[system]
         tot, ok = sum(usd(r) for r in rs), sum(r["passed"] for r in rs)
         lines.append(f"| {name} | {ok}/{len(rs)} | {tot:.2f} | {tot / len(rs):.3f} | {tot / ok:.3f} |" if ok else
                      f"| {name} | 0/{len(rs)} | {tot:.2f} | {tot / len(rs):.3f} | - |")

@@ -1,42 +1,42 @@
-# תרשים זרימה
+# Flow chart
 
-הגרף כפי שהוא בנוי בקוד (`yourProjectCode/trip_team/graph.py`). כל חץ הוא הודעה שעוברת דרך סוכן הנסיעות ונכתבת ל-trace.
+The graph as it is built in code (`yourProjectCode/trip_team/graph.py`). Every arrow is a message that goes through the travel agent and is written to the trace.
 
 ```mermaid
 flowchart TD
-    S[תרחיש] --> SC[סינון בקוד:<br/>חו״ל, דרכונים, עלות מינימלית]
-    SC --> Q{יש יעד שעומד<br/>בכל האילוצים?}
+    S[Scenario] --> SC[Screening in code:<br/>abroad, passports, transport,<br/>reachable hotel, minimum cost]
+    SC --> Q{Is there a destination that<br/>meets every constraint?}
 
-    Q -->|כן| D[סוכן הנסיעות: dispatch<br/>סבב 1]
-    D --> L[לוגיסטיקה<br/>יעד, תחבורה, מלון, חדרים]
-    L --> I[מסלול<br/>פעילויות לכל יום]
-    I --> B[תקציב]
-    I --> C[כללים]
-    B --> X{סוכן הנסיעות: decide}
+    Q -->|yes| D[Travel agent: dispatch<br/>round 1]
+    D --> L[Logistics<br/>destination, transport, hotel, rooms]
+    L --> I[Itinerary<br/>activities for every day]
+    I --> B[Budget]
+    I --> C[Compliance]
+    B --> X{Travel agent: decide}
     C --> X
-    X -->|שניהם approve| O{עוד יעד<br/>בלי חריגה?}
-    O -->|כן| OO[אותו צוות בונה תוכנית<br/>ליעד השני: other_options]
-    O -->|לא| ED
-    OO --> ED[סוכן הנסיעות: פשרת יעד בקוד<br/>+ עריכת tradeoffs]
+    X -->|both approve| O{Another destination<br/>with no breach?}
+    O -->|yes| OO[Same team builds a plan<br/>for the second destination: other_options]
+    O -->|no| ED
+    OO --> ED[Travel agent: destination tradeoff in code<br/>+ edit the tradeoffs]
     ED --> P[trip_plan feasible]
-    X -->|veto, סבב < 3<br/>fix_owner = logistics| L
-    X -->|veto, סבב < 3<br/>fix_owner = itinerary| I
-    X -->|veto בסבב 3| E
+    X -->|veto, round < 3<br/>fix_owner = logistics| L
+    X -->|veto, round < 3<br/>fix_owner = itinerary| I
+    X -->|veto in round 3| E
 
-    Q -->|לא| E[escalate:<br/>בונים חלופות]
-    E --> R[לכל חלופה: תרחיש עם אילוץ אחד משוחרר,<br/>או שניים כשאחד לא מספיק<br/>budget / passport / abroad_only / everyone_travels]
-    R --> T[אותו צוות, אותו גרף<br/>עד 3 סבבים לכל חלופה]
-    T --> H[סוכן הנסיעות על Sonnet:<br/>violated_constraints + שאלה לנועה]
-    H --> N[trip_plan infeasible<br/>+ לפחות 2 חלופות מלאות,<br/>או תאריכים קרובים כשאין תחבורה בתאריכים]
+    Q -->|no| E[escalate:<br/>build alternatives]
+    E --> R[For each alternative: a scenario with one constraint lifted,<br/>or two when one is not enough<br/>budget / passport / abroad_only / everyone_travels]
+    R --> T[Same team, same graph<br/>up to 3 rounds per alternative]
+    T --> H[Travel agent on Sonnet:<br/>violated_constraints + question for Noa]
+    H --> N[trip_plan infeasible<br/>+ at least 2 full alternatives,<br/>or nearby dates when there is no transport on the dates]
 ```
 
-## מה רץ במקביל
-התקציב והכללים רצים במקביל (שני ענפים בגרף), וסוכן הנסיעות מחכה לשניהם לפני שהוא מחליט.
+## What runs in parallel
+Budget and compliance run in parallel (two branches in the graph), and the travel agent waits for both before it decides.
 
-## מודל לכל צומת
-| צומת | מודל |
+## Model per node
+| Node | Model |
 |---|---|
-| סינון, decide, הרכבת התוכנית | קוד, בלי מודל |
-| לוגיסטיקה, מסלול, תקציב, כללים | Haiku. עוברים ל-Sonnet אם הפלט שבור או אם אותו סוכן נפסל פעמיים |
-| עריכת tradeoffs | Haiku. Sonnet אם מופיע מספר שלא היה בקלט |
-| הסבר infeasible לנועה | Sonnet |
+| Screening, decide, assembling the plan | Code, no model |
+| Logistics, itinerary, budget, compliance | Haiku. Move to Sonnet if the output is broken or the same agent was vetoed twice. Logistics also moves to Sonnet if a traveler who asked for quiet shares a room with one who asked for nightlife |
+| Editing the tradeoffs | Haiku. Sonnet if a number appears that was not in the input |
+| Explaining infeasible to Noa | Sonnet |

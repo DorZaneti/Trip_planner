@@ -1,50 +1,50 @@
-# תכנון הצוות: תפקידים
+# Team design: roles
 
-חמישה סוכנים: סוכן הנסיעות (מנהל) וארבעה עובדים. שני עובדים מציעים (לוגיסטיקה, מסלול) ושניים בודקים ורשאים לפסול (תקציב, כללים). הסוכנים לא מדברים זה עם זה: כל הודעה עוברת דרך סוכן הנסיעות ונרשמת ב-trace.
+Five agents: the travel agent (the manager) and four workers. Two workers propose (logistics, itinerary) and two check and may veto (budget, compliance). The agents do not talk to each other: every message goes through the travel agent and is written to the trace.
 
-כלל שחל על כולם: כל עובדה שיש לה תשובה נכונה אחת (ימי פעילות, שעות, דרכונים, מדרגות, מחירים, סכומים) מגיעה מכלי בקוד (`yourProjectCode/trip_team/tools.py`), שבנוי על הבודק הרשמי. הסוכן בוחר ומנמק, ולא מחשב או קורא טבלאות בעצמו.
+A rule for all of them: every fact with one right answer (days of operation, hours, passports, stairs, prices, totals) comes from a tool in code (`yourProjectCode/trip_team/tools.py`), built on the official validator. The agent chooses and explains; it does not compute or read tables itself.
 
-| שם | תפקיד (משפט אחד) | קלט | פלט | כלים או נתונים | מה אסור לו (גבולות - Guardrails) | רשאי לפסול (וטו)? על מה | למה הוא קיים (איזה כשל משלב 1 הוא פותר) |
+| Name | Role (one sentence) | Input | Output | Tools or data | What it must not do (guardrails) | May it veto? On what | Why it exists (which stage 1 failure it solves) |
 |---|---|---|---|---|---|---|---|
-| **סוכן הנסיעות** (`travel_agent`) | מנהל את הצוות: מחליט מי עובד ובאיזה סדר, מעביר פסילות לתיקון, עוצר אחרי 3 סבבים ומרכיב את הפלט הסופי | התרחיש, תוצאת סינון היעדים, הצעות ופסילות של העובדים | `trip_plan` ו-`trace`, ובמקרה הצורך `question_for_human` וחלופות | `screen_destinations`, `evaluate_plan`, הבודק הרשמי | לא בוחר פריטים בעצמו, לא מתעלם מפסילה, לא מכריז feasible כשבודק פסל, לא עובר 3 סבבים | לא פוסל. מחליט ומסלים לנועה | כשל 1 וכשל 2: הכרזת infeasible על סמך עובדה שקרית, וחלופות שאינן תוכניות. כאן infeasible נקבע רק אחרי סינון בקוד, וכל חלופה נבנית ונבדקת כמו תוכנית רגילה |
-| **סוכן הלוגיסטיקה** (`logistics`) | בוחר יעד, כרטיסי הלוך וחזור, מלון וחלוקת חדרים | התרחיש, היעדים שעברו סינון, הוראות מסוכן הנסיעות (כולל סיבת פסילה) | יעד, `transport`, `lodging` | `list_transport`, `list_hotels`, `check_passports`, `required_documents` | לא ממציא מזהים, לא בוחר כרטיס שלא פועל באותו יום, לא שם מטייל במלון עם יותר מדרגות מה-`max_steps` שלו | לא | כשל 1: הסוכן היחיד קרא לא נכון את ימי הפעילות של הכרטיסים. כאן הכלי מחזיר רק כרטיסים שפועלים בתאריך |
-| **סוכן המסלול** (`itinerary`) | בונה לוח פעילויות לכל יום ולכל מטייל לפי הרצונות, וכותב `tradeoffs` לרצון שלא קוים | התרחיש, היעד, הכרטיסים והמלון שנבחרו, שעת ההגעה ושעת היציאה | `days` ו-`tradeoffs` | `list_activities`, `check_activity_slot` | לא משבץ פעילות סגורה או מחוץ לשעות, לא משאיר מטייל בלי פעילות ביום מלא בלי לנמק, לא כותב נימוק שלא נבדק בכלי | לא | כשל 5: שבת ריקה לנועה ולדנה, וטענה שקרית שאין ארוחת ערב צמחונית |
-| **סוכן התקציב** (`budget`) | מחשב עלות קבוצתית ואישית לפי החבילה ובודק מול התקרות | התוכנית המוצעת | `approve`, `approve` עם הערות או `veto`, עם הסכום, מי חורג ובכמה, והצעה איפה לחסוך | `compute_costs` (חישוב העלות של הבודק הרשמי) | לא משנה את התוכנית בעצמו, לא מעגל ולא מעריך: כל מספר מגיע מהכלי. לא פוסל על "יקר" כשאין חריגה, רק מעיר | כן, רק על חריגה בפועל מהתקציב הקבוצתי או מהתקרה האישית (למשל רן). קרבה לתקרה או ניצול נמוך מסומנים לידיעה | כשל 4: נימוק תקציבי שקרי לפסילת לונדון |
-| **סוכן הכללים** (`compliance`) | בודק דרכונים, מסמכי כניסה, מדרגות, תזונה, ימים ושעות פתיחה ושבת | התוכנית המוצעת | `approve`, `approve` עם הערות או `veto`, עם רשימת ההפרות ומי אחראי לתקן (לוגיסטיקה או מסלול) | `evaluate_plan`, `check_passports`, `required_documents` | לא מאשר תוכנית שהכלי מצא בה הפרה. לא פוסל בגלל רצון (שקט, טבע): רצון שלא קוים מסומן לידיעה ונכנס ל-`tradeoffs` | כן: דרכון לא תקף, מסמך חסר, מדרגות מעל `max_steps`, פעילות סגורה או מחוץ לשעות, מסעדה לא צמחונית למטייל צמחוני | כשל 1 וכשל 5: עובדות על ימים ושעות שהסוכן היחיד קבע בלי לבדוק |
+| **Travel agent** (`travel_agent`) | Runs the team: decides who works and in what order, sends vetoes back for a fix, stops after 3 rounds and assembles the final output | The scenario, the destination screening, the workers' proposals and vetoes | `trip_plan` and `trace`, and when needed `question_for_human` and alternatives | `screen_destinations`, `evaluate_plan`, the official validator | Does not pick items itself, does not ignore a veto, does not declare feasible when a checker vetoed, does not go past 3 rounds | No. It decides and escalates to Noa | Failures 1 and 2: declaring infeasible on a false fact, and alternatives that are not plans. Here infeasible is decided only after screening in code, and every alternative is built and checked like a normal plan |
+| **Logistics agent** (`logistics`) | Picks the destination, outbound and return tickets, the hotel and the room assignment | The scenario, the destinations that passed screening, instructions from the travel agent (including the reason for a veto) | Destination, `transport`, `lodging` | `list_transport`, `list_hotels`, `check_passports`, `required_documents` | Does not invent ids, does not pick a ticket that does not run that day, does not put a traveler in a hotel with more stairs than their `max_steps` | No | Failure 1: the single agent misread the tickets' days of operation. Here the tool returns only tickets that run on the date |
+| **Itinerary agent** (`itinerary`) | Builds an activity schedule for every day and every traveler according to their wishes, and writes `tradeoffs` for a wish that was not met | The scenario, the chosen destination, tickets and hotel, the arrival and departure times | `days` and `tradeoffs` | `list_activities`, `check_activity_slot` | Does not place a closed activity or one outside its hours, does not leave a traveler with nothing on a full day without a reason, does not write a reason that was not checked with a tool | No | Failure 5: an empty Shabbat for Noa and Dana, and a false claim that there is no vegetarian dinner |
+| **Budget agent** (`budget`) | Computes the group and personal cost by the data package and checks it against the caps | The proposed plan | `approve`, `approve` with notes, or `veto`, with the total, who is over and by how much, and a suggestion where to save | `compute_costs` (the official validator's cost computation) | Does not change the plan itself, does not round or estimate: every number comes from the tool. Does not veto for "expensive" when nothing is over, only notes it | Yes, only on an actual breach of the group budget or a personal cap (for example Ran). Being close to a cap or leaving a lot unused is flagged for Noa | Failure 4: a false budget reason for rejecting London |
+| **Compliance agent** (`compliance`) | Checks passports, entry documents, stairs, diet, opening days and hours, and Shabbat | The proposed plan | `approve`, `approve` with notes, or `veto`, with the list of violations and who has to fix them (logistics or itinerary) | `evaluate_plan`, `check_passports`, `required_documents` | Does not approve a plan in which the tool found a violation. Does not veto because of a wish (quiet, nature): a wish not met is flagged and goes into `tradeoffs` | Yes: an invalid passport, a missing document, stairs over `max_steps`, an activity that is closed or outside its hours, a non-vegetarian restaurant for a vegetarian traveler | Failures 1 and 5: facts about days and hours that the single agent stated without checking |
 
-## למה הצוות הזה ולא קטן יותר?
-הפרדנו בין מי שמציע למי שבודק, כי בשלב 1 אותו סוכן גם בחר וגם אישר את עצמו, ונימק החלטות בעובדות שלא היו נכונות (כשלים 1, 4, 5). פיצלנו את ההצעה לשניים: ללוגיסטיקה יש החלטה אחת גדולה (יעד, טיסות, מלון), ולמסלול יש הרבה החלטות קטנות שתלויות בשעת ההגעה ובשעת היציאה. כך כל סוכן מחזיק פחות מידע, הפלט שלו קצר יותר, ופחות סביר שייקטע (כשל 3). איחדנו את בדיקת הנגישות, המסמכים והשעות לסוכן כללים אחד, כי כולן נבדקות באותו כלי ומחזירות את אותו סוג תשובה. תקציב נשאר נפרד, כי זה האילוץ שהכי הרבה מתנגש ברצונות, ולתיקון שלו יש כיוון אחר (לחסוך, לא לתקן הפרה).
+## Why this team and not a smaller one?
+We separated who proposes from who checks, because in stage 1 the same agent both chose and approved itself, and explained its decisions with facts that were not true (failures 1, 4, 5). We split the proposal in two: logistics has one big decision (destination, flights, hotel), and the itinerary has many small decisions that depend on the arrival and departure times. That way each agent holds less information, its output is shorter, and it is less likely to be cut off (failure 3). We merged the accessibility, document and hours checks into one compliance agent, because all of them are checked with the same tool and return the same kind of answer. Budget stays separate, because it is the constraint that clashes most with wishes, and fixing it goes the other way (saving money, not fixing a violation).
 
-## שלוש רמות תשובה: פסילה רק על אילוץ קשיח
-בודק לא פוסל בגלל רצון או העדפה. הוא מסמן את זה לידיעה, והאדם בלופ (נועה) מחליט. לכן לכל בודק יש שלוש תשובות:
+## Three levels of answer: veto only on a hard constraint
+A checker does not veto because of a wish or a preference. It flags it, and the human in the loop (Noa) decides. So every checker has three answers:
 
-| תשובה | מתי | מה קורה |
+| Answer | When | What happens |
 |---|---|---|
-| `veto` | הפרה של אילוץ קשיח: חריגה מתקציב קבוצתי או אישי, דרכון, מסמך, מדרגות, שעות, שבת, תזונה | חוזר לתיקון אצל העובד האחראי, עם הסיבה והצעה לתיקון. תוכנית עם הפרה לא יוצאת כ-feasible, כי הבודק הרשמי פוסל אותה |
-| `approve` עם הערות | התוכנית חוקית, אבל יש בה משהו שנועה צריכה לדעת | התוכנית ממשיכה. ההערה נכנסת ל-`tradeoffs` עם `issue`, `decision`, `reason`, וכשאפשר גם החלופה ומחירה |
-| `approve` | אין מה להעיר | התוכנית ממשיכה |
+| `veto` | A hard-constraint violation: over the group or personal budget, passport, document, stairs, hours, Shabbat, diet | Goes back to the responsible worker for a fix, with the reason and a suggested fix. A plan with a violation never goes out as feasible, because the official validator fails it |
+| `approve` with notes | The plan is valid, but there is something Noa needs to know | The plan goes on. The note goes into `tradeoffs` with `issue`, `decision`, `reason`, and when possible the alternative and its price |
+| `approve` | Nothing to note | The plan goes on |
 
-## כולם יחד, ושיבוץ חדרים
-- ברירת המחדל: כל הקבוצה באותו מלון ובאותן טיסות. פיצול רק כשאילוץ קשיח מחייב, ואז הוא מסומן לנועה.
-- הקוד מחשב את כל חלוקות החדרים האפשריות ומחירן. הסוכן משבץ: מי שיש לו תקרה אישית לא מקבל חדר יחיד (שם הוא משלם את כל המחיר), וכל מטייל במלון שהוא יכול להגיע אליו.
-- אין בתרחישים מידע על מי רוצה לישון עם מי, ולכן הזוגות מסומנים לנועה כהצעה.
+## Everyone together, and room assignment
+- Default: the whole group in the same hotel and on the same tickets. A split only when a hard constraint requires it, and then it is flagged for Noa.
+- Code computes every possible room layout and its price. The agent assigns: a traveler with a personal cap does not get a single room (there they pay the full price), every traveler is in a hotel they can reach, and a traveler who asked for quiet does not share a room with one who asked for nightlife.
+- The scenarios say nothing about who wants to sleep with whom, so the pairs are flagged to Noa as a suggestion.
 
-מקרים שמסומנים לידיעה ולא נפסלים:
+Cases that are flagged and not vetoed:
 
-| מקרה | מי מסמן | מה נכתב לנועה |
+| Case | Who flags it | What Noa is told |
 |---|---|---|
-| מלון לא שקט לנועה, או מלון שקט ורחוק מהברים לאיתי | כללים | מי מוותר על מה, ומה המחיר של מלון שמתאים לשניהם, אם יש כזה |
-| הקבוצה מפוצלת בין שני מלונות | לוגיסטיקה | למה, וכמה יעלה לאחד אותה |
-| מטייל אחד נוסע באמצעי תחבורה אחר (למשל רן באוטובוס כי טיסה חורגת מהתקרה שלו) | תקציב | ההפרש בשעות ובכסף, ושאפשר לאחד אם רן מקבל תוספת |
-| מטייל מגיע לתקרה האישית שלו (90% ומעלה) | תקציב | כמה נשאר לו, ושכל תוספת תחייב החלטה |
-| נשאר הרבה תקציב (יותר מ-25%) | תקציב | הצעה לשדרוג (מלון שקט, טיסה נוחה) ומחירה |
-| מטייל לא יכול להצטרף לפעילות קבוצתית (דנה ומדרגות, איתי ומסעדה) | מסלול | מה הוא עושה באותו זמן |
-| יום עם מעט פעילות (שבת, יום ההגעה, יום החזרה) | מסלול | מה פתוח, ולמה זה מה שנבחר |
-| יעד זול יותר נפסל בגלל מטייל אחד (אתונה ויעל) | סוכן הנסיעות | כמה היה נחסך, ומה צריך לקרות כדי שיתאפשר (דרכון חדש) |
-| שני יעדים טובים כמעט באותה מידה | סוכן הנסיעות | שתי האפשרויות, ובמה הן שונות |
-| ערב מאוחר שאחריו פעילות מוקדמת בבוקר | מסלול | ההתנגשות, ואפשרות להזיז |
+| A hotel that is not quiet for Noa, or a quiet hotel far from the bars for Itai | Compliance | Who gives up what, and the price of a hotel that suits both, if there is one |
+| The group is split between two hotels | Logistics | Why, and what it would cost to bring it together |
+| One traveler travels by other transport (for example Ran by bus because a flight goes over his cap) | Budget | The difference in hours and money, and that it can be merged if Ran gets more budget |
+| A traveler reaches their personal cap (90% or more) | Budget | How much is left, and that any addition will need a decision |
+| A lot of budget is left (more than 25%) | Budget | A suggested upgrade (quiet hotel, convenient flight) and its price |
+| A traveler cannot join a group activity (Dana and stairs, Itai and a restaurant) | Itinerary | What they do at that time |
+| A day with little activity (Shabbat, arrival day, return day) | Itinerary | What is open, and why this is what was chosen |
+| A cheaper destination is rejected because of one traveler (Athens and Yael) | Travel agent | How much would be saved, and what has to happen for it to work (a new passport) |
+| Two destinations that are almost equally good | Travel agent | Both options, and how they differ |
+| A late evening followed by an early morning activity | Itinerary | The clash, and an option to move it |
 
-## מודל מדורג
-**מה השתנה בבנייה (שלבים 3-4):** ההחלטה אם לפסול נקבעת בקוד לפי הבודק הרשמי, והמודל של הבודק רק מסביר ומציע תיקון. התקציב והכללים רצים במקביל. סוכן הנסיעות כותב בקוד את הפשרה על בחירת היעד ועורך את שאר הפשרות לרשימה אחת. כשיותר מיעד אחד עומד בכל האילוצים, הצוות בונה תוכנית גם ליעד השני (`other_options`) כדי שנועה תשווה.
+## Tiered model
+**What changed while building (stages 3-4):** the decision to veto is made in code by the official validator, and the checker's model only explains and suggests a fix. Budget and compliance run in parallel. The travel agent writes the tradeoff about the choice of destination in code and edits the other tradeoffs into one list. When more than one destination meets every constraint, the team also builds a plan for the second one (`other_options`) so Noa can compare.
 
-כל סוכן רץ קודם על Claude Haiku. הקוד מעביר ל-Claude Sonnet כשהפלט לא עומד במבנה, כשאותו עובד נפסל פעמיים, או כשסוכן הנסיעות צריך להכריע על infeasible ולבנות חלופות. כל מעבר נרשם ב-trace.
+Every agent first runs on Claude Haiku. Code moves to Claude Sonnet when the output does not match the schema, when the same worker was vetoed twice, or when the travel agent has to decide infeasible and build alternatives. Every switch is written to the trace.

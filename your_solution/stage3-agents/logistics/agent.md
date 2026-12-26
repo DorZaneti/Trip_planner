@@ -1,34 +1,34 @@
-# סוכן הלוגיסטיקה (`logistics`)
+# Logistics agent (`logistics`)
 
-## תפקיד
-בוחר יעד, כרטיס הלוך וכרטיס חזור לכל מטייל, מלון וחלוקת חדרים. עובד ראשון בכל סבב, כי המסלול תלוי בשעות ההגעה והיציאה ובמלון.
+## Role
+Picks the destination, an outbound and a return ticket for every traveler, the hotel and the room assignment. It works first in every round, because the itinerary depends on the arrival and departure times and on the hotel.
 
-## קלט
-התרחיש (תאריכים, תקציב, מטיילים), תוצאת סינון היעדים בקוד (`screen_destinations`), והוראה מסוכן הנסיעות. בסבב תיקון ההוראה כוללת את סיבת הפסילה.
+## Input
+The scenario (dates, budget, travelers), the destination screening done in code (`screen_destinations`), and an instruction from the travel agent. In a fix round the instruction includes the reason for the veto.
 
-## פלט (מובנה, `LogisticsProposal`)
-`destination`, `transport` (מזהה, תאריך, מטיילים), `lodging` (מלון, תאריכים, חדרים), `notes` (הערות לידיעת נועה), `summary` (משפט ליומן, נכתב בקוד מתוך ההצעה עצמה: יעד, כרטיסים, מלון ומספר חדרים, כדי שלא יסתור את הבחירה).
-המסמכים והתקציב לא נבחרים כאן. הקוד מוסיף אותם (`plan.py`), כדי שלא יהיה מה לנחש.
+## Output (structured, `LogisticsProposal`)
+`destination`, `transport` (id, date, travelers), `lodging` (hotel, dates, rooms), `notes` (notes for Noa), `summary` (one sentence for the log, written in code from the proposal itself: destination, tickets, hotel and number of rooms, so it cannot contradict the choice).
+Documents and budget are not chosen here. Code adds them (`plan.py`), so there is nothing to guess.
 
-## כלים ונתונים שמותר לו להשתמש בהם
-- `list_transport(destination)`: רק כרטיסים שפועלים בתאריך, עם מחיר, שעת "פנויים מ-" אחרי נחיתה והעברה, ו"פעילות אחרונה עד" ביום החזרה.
-- `list_hotels(destination)`: מדרגות, שקט, מחיר חדר, מי חסום בגלל מדרגות, ומחיר כל חלוקת חדרים לכל השהות.
+## Tools and data it may use
+- `list_transport(destination)`: only tickets that run on the date, with the price, the "free from" time after landing and transfer, and the "last activity by" time on the return day.
+- `list_hotels(destination)`: stairs, quiet, room price, who is blocked by stairs, and the price of every room layout for the whole stay.
 - `check_passports(destination)`, `required_documents(destination)`.
 
-## מה אסור לו (גבולות - Guardrails)
-- לא משתמש במזהה שלא הגיע מכלי, ולא בכרטיס שלא מופיע ב-`list_transport`.
-- לא שם מטייל במלון שהוא מופיע אצלו ב-`blocked_by_steps`.
-- לא בוחר יעד שהסינון סימן כלא אפשרי, אלא אם סוכן הנסיעות ביקש במפורש חלופה שמשחררת אילוץ.
-- לא מחשב סכומים בראש: משתמש במחירים ובסכומים שהכלים החזירו.
+## What it must not do (guardrails)
+- Does not use an id that did not come from a tool, or a ticket that is not in `list_transport`.
+- Does not put a traveler in a hotel whose `blocked_by_steps` lists them.
+- Does not pick a destination the screening marked as not possible, unless the travel agent explicitly asked for an alternative that relaxes a constraint.
+- Does not add up amounts in its head: it uses the prices and totals the tools returned.
 
-## בדיקה בקוד אחרי שהוא עונה
-- **בתוך הצוות (שלב 4):** בדיקה אחת בקוד: מי שביקש שקט לא חולק חדר עם מי שביקש חיי לילה (`room_pairing_check`). אם זה קורה, המשימה חוזרת פעם אחת ל-Sonnet עם הסיבה. מעבר לזה אין בדיקה עצמית. ההצעה עוברת לסוכני התקציב והכללים, והפרה חוזרת אליו כפסילה עם הצעות תיקון, דרך סוכן הנסיעות. אם הוא נפסל פעמיים, הניסיון הבא רץ על Sonnet. פלט שבור (JSON לא תקין) עובר ל-Sonnet מיד.
-- **בבדיקה הבודדת (שלב 3, `run_agent_test.py`):** אין בודקים, ולכן הקוד מריץ את הבודק הרשמי על הפלט שלו. הפרה מחזירה את המשימה פעם אחת ל-Sonnet. התוצאה נשמרת ב-`code_check` ב-`test_output.json`.
+## Code check after it answers
+- **Inside the team (stage 4):** one check in code: a traveler who asked for quiet does not share a room with one who asked for nightlife (`room_pairing_check`). If that happens, the task goes back once to Sonnet with the reason. Beyond that there is no self-check. The proposal goes to the budget and compliance agents, and a violation comes back to it as a veto with suggested fixes, through the travel agent. If it is vetoed twice, the next attempt runs on Sonnet. Broken output (invalid JSON) goes to Sonnet at once.
+- **In the isolated test (stage 3, `run_agent_test.py`):** there are no checkers, so code runs the official validator on its output. A violation sends the task back once to Sonnet. The result is saved in `code_check` in `test_output.json`.
 
-## האם הוא רשאי לפסול (וטו)?
-לא. הוא מציע.
+## May it veto?
+No. It proposes.
 
-## הוראות לסוכן (הפרומפט)
+## Instructions for the agent (the prompt)
 
 ```text
 You are the logistics agent in a team that plans a 5-day group trip. You take instructions only from the travel agent, and you return a proposal to it.

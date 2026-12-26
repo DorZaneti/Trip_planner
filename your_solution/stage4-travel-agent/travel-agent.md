@@ -1,17 +1,17 @@
-# סוכן הנסיעות (Orchestrator)
+# Travel agent (orchestrator)
 
-## תפקיד
-מנהל את ארבעת הסוכנים: מחלק להם משימות, מקבל את ההצעות ואת הפסילות, מחזיר לתיקון עד 3 סבבים, ומחליט אם התוכנית מוכנה או שצריך לפנות לנועה.
+## Role
+Runs the four agents: gives them tasks, receives the proposals and the vetoes, sends work back for a fix for up to 3 rounds, and decides whether the plan is ready or Noa has to be asked.
 
-## איך זה בנוי
-סוכן הנסיעות הוא גרף ב-LangGraph (`StateGraph`, בקובץ `yourProjectCode/trip_team/graph.py`). כל סוכן הוא צומת בגרף, ומצב הגרף (`TripState`) הוא "השולחן" של סוכן הנסיעות: מה כל סוכן הציע, מי פסל ולמה, באיזה סבב אנחנו, ומה ההוראה הבאה לכל סוכן.
+## How it is built
+The travel agent is a LangGraph graph (`StateGraph`, in `yourProjectCode/trip_team/graph.py`). Each agent is a node in the graph, and the graph state (`TripState`) is the travel agent's "desk": what each agent proposed, who vetoed and why, which round we are in, and the next instruction for each agent.
 
-**חלוקת עבודה בין קוד למודל:**
-- **הקוד מחליט** כל מה שאפשר להחליט לפי עובדות: אילו יעדים אפשריים בכלל (סינון), מי צריך לתקן, מתי עוצרים, ומתי עוברים למודל החזק.
-- **המודל של סוכן הנסיעות** נקרא רק כשהתשובה היא infeasible. אז הוא מנסח לנועה מה לא מתקיים ושואל אותה שאלה אחת. הקריאה הזו רצה תמיד על המודל החזק (Sonnet), כי זו ההחלטה שנועה תקרא.
+**Split of work between code and model:**
+- **Code decides** everything that can be decided from facts: which destinations are possible at all (screening), who has to fix what, when to stop, and when to move to the strong model.
+- **The travel agent's model** is called when the answer is infeasible, to write for Noa what does not hold and ask her one question. That call always runs on the strong model (Sonnet), because it is the decision Noa will read. It is also called, on Haiku, to edit the tradeoffs (below).
 
-## הוראות (הפרומפט המלא)
-הפרומפט הזה משמש כשאין תוכנית שעומדת בכל האילוצים:
+## Instructions (the full prompt)
+This prompt is used when no plan meets every constraint:
 
 ```text
 You are the travel agent, the manager of a team that plans a group trip. The team could not build a plan that meets every constraint, and your job now is to explain this to Noa, the trip organizer, and let her decide.
@@ -32,8 +32,8 @@ Rules:
 - Write in plain Hebrew, with no technical ids other than destination names.
 ```
 
-### עריכת הפשרות (tradeoffs) לפני שהתוכנית יוצאת
-כל סוכן כותב הערות משלו, ולכן יש חזרות. לפני שהתוכנית יוצאת, סוכן הנסיעות (Haiku) עורך אותן לרשימה אחת קצרה. את הפשרה על בחירת היעד הקוד כותב לבד מתוך הסינון, כדי שהיא לא תהיה שגויה. בדיקה בקוד: אסור שבפשרה יופיע מספר שלא הופיע בקלט. אם מופיע, העריכה עוברת ל-Sonnet, ואם גם זה נכשל, נשארות ההערות המקוריות.
+### Editing the tradeoffs before the plan goes out
+Every agent writes its own notes, so there are repeats. Before the plan goes out, the travel agent (Haiku) edits them into one short list. Code writes the tradeoff about the choice of destination itself, from the screening, so it cannot be wrong. Code check: no number may appear in a tradeoff that was not in the input. If one does, the edit moves to Sonnet, and if that fails too, the original notes stay. Code also fixes two Hebrew words: stairs are always מדרגות and prices are in ₪.
 
 ```text
 You are the travel agent. Before the plan goes to Noa, edit the notes the agents wrote into one short, clear list of tradeoffs.
@@ -49,28 +49,28 @@ Rules:
 8. Stairs are מדרגות, never צעדים. Prices are in ₪, never ש"ח.
 ```
 
-## אפשרויות נוספות בלי חריגה
-אם יותר מיעד אחד עומד בכל האילוצים, הצוות בונה תוכנית מלאה גם ליעד השני, והיא נכנסת לשדה `other_options` (נוסף על הפורמט, לא במקום). התוכנית הראשית נשארת אחת ו-`feasible`, והפשרה על בחירת היעד מראה לנועה את שני המחירים, כדי שהיא תוכל לבחור.
+## More options with no breach
+If more than one destination meets every constraint, the team also builds a full plan for the second destination, and it goes into the `other_options` field (added to the format, not instead of anything). The main plan stays one and `feasible`, and the tradeoff about the choice of destination shows Noa both prices, so she can choose.
 
-## סדר עבודה ותלויות
-1. **סינון בקוד** (`screen_destinations`): לכל יעד בודקים חו"ל, דרכונים, והעלות המינימלית בלי פעילויות מול התקציב והתקרות האישיות.
-2. **לוגיסטיקה** קודם: יעד, תחבורה, מלון וחדרים. המסלול תלוי בשעות ההגעה והיציאה ובמלון.
-3. **מסלול**: פעילויות לכל יום, לפי השעות שהקוד חישב מתוך הלוגיסטיקה, ולפי התקציב שנשאר.
-4. **תקציב וכללים במקביל**: שניהם בודקים את התוכנית המלאה, ואף אחד מהם לא משנה אותה.
-5. **החלטה**: אם שניהם אישרו, התוכנית מוכנה. אם מישהו פסל, מחזירים לתיקון.
+## Order of work and dependencies
+1. **Screening in code** (`screen_destinations`): for every destination, check abroad, passports, transport on the trip dates, a hotel every traveler can reach, and the minimum cost with no activities against the budget and the personal caps.
+2. **Logistics** first: destination, transport, hotel and rooms. The itinerary depends on the arrival and departure times and on the hotel.
+3. **Itinerary**: activities for every day, by the times code computed from the logistics, and by the budget that is left.
+4. **Budget and compliance in parallel**: both check the full plan, and neither changes it.
+5. **Decision**: if both approved, the plan is ready. If one vetoed, it goes back for a fix.
 
-## איך הוא מנהל פסילות
-- הפסילה כוללת `problems` (מה הבודק הרשמי מצא), `fix_owner` (מי צריך לתקן) ו-`suggestions` (הצעות קונקרטיות).
-- סוכן הנסיעות שולח לסוכן האחראי הוראה עם ההפרות, ההצעות וההצעה הקודמת שלו, ומבקש לתקן רק את מה שנפסל.
-- אם הלוגיסטיקה מתקנת (מלון או טיסה חדשים), גם המסלול נבנה מחדש, כי הוא תלוי בהם.
-- **מגבלה: עד 3 סבבים.** אם אותו סוכן נפסל פעמיים, הניסיון הבא שלו רץ על המודל החזק.
-- אם אחרי 3 סבבים עדיין יש פסילה, הוא לא מתפשר בשקט: הוא עוצר (`escalate`) ופונה לנועה עם חלופות.
+## How it handles vetoes
+- A veto includes `problems` (what the official validator found), `fix_owner` (who has to fix it) and `suggestions` (concrete suggestions).
+- The travel agent sends the responsible agent an instruction with the violations, the suggestions and its previous proposal, and asks it to fix only what was vetoed.
+- If logistics changes something (a new hotel or ticket), the itinerary is rebuilt too, because it depends on them.
+- **Limit: up to 3 rounds.** If the same agent is vetoed twice, its next attempt runs on the strong model.
+- If there is still a veto after 3 rounds, it does not compromise quietly: it stops (`escalate`) and asks Noa, with alternatives.
 
-## איך הסוכנים מדברים
-הסוכנים לא מדברים זה עם זה. כל הודעה עוברת דרך מצב הגרף של סוכן הנסיעות, וכל הודעה נכתבת ל-`trace`: מי (`agent`), מה (`action`: propose, veto, revise, approve, escalate), באיזה סבב (`round`), משפט סיכום (`summary`), ועל איזה מודל זה רץ (`model`).
+## How the agents talk
+The agents do not talk to each other. Every message goes through the travel agent's graph state, and every message is written to the `trace`: who (`agent`), what (`action`: propose, veto, revise, approve, escalate), in which round (`round`), a one-sentence summary (`summary`), and which model it ran on (`model`).
 
-## המודל המדורג
-כל סוכן מתחיל על Haiku. הקוד מעביר ל-Sonnet רק כש:
-- הפלט לא תואם את המבנה (JSON שבור או חתוך),
-- אותו סוכן נפסל פעמיים,
-- סוכן הנסיעות צריך לנסח החלטת infeasible לנועה.
+## The tiered model
+Every agent starts on Haiku. Code moves to Sonnet only when:
+- the output does not match the schema (broken or cut-off JSON),
+- the same agent was vetoed twice,
+- the travel agent has to write an infeasible decision for Noa.

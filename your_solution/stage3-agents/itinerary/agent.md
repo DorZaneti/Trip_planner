@@ -1,32 +1,32 @@
-# סוכן המסלול (`itinerary`)
+# Itinerary agent (`itinerary`)
 
-## תפקיד
-בונה לוח פעילויות לכל יום ולכל מטייל לפי הרצונות, וכותב `tradeoffs` על כל רצון שלא קוים. עובד אחרי הלוגיסטיקה, כי הוא תלוי ביעד, במלון ובשעות ההגעה והיציאה.
+## Role
+Builds an activity schedule for every day and every traveler according to their wishes, and writes `tradeoffs` for every wish that was not met. It works after logistics, because it depends on the destination, the hotel and the arrival and departure times.
 
-## קלט
-המטיילים והרצונות שלהם, והעובדות שהקוד חישב מתוך הצעת הלוגיסטיקה: רשימת הימים (כולל יום בשבוע), שעה שכל מטייל פנוי ממנה ביום ההגעה, שעה שעד אליה הוא חייב לסיים ביום החזרה, כמה תקציב נשאר לפעילויות (לקבוצה ולכל מי שיש לו תקרה), והמלון. בסבב תיקון גם סיבת הפסילה.
+## Input
+The travelers and their wishes, and the facts code computed from the logistics proposal: the list of days (with the weekday), the time each traveler is free from on the arrival day, the time by which they must finish on the return day, how much budget is left for activities (for the group and for everyone with a cap), and the hotel. In a fix round, also the reason for the veto.
 
-## פלט (מובנה, `ItineraryProposal`)
-`days` (לכל תאריך: פעילויות עם שעת התחלה, סיום ומשתתפים), `tradeoffs`, `summary`.
+## Output (structured, `ItineraryProposal`)
+`days` (for each date: activities with a start time, end time and participants), `tradeoffs`, `summary`.
 
-## כלים ונתונים שמותר לו להשתמש בהם
-- `list_activities(date)`: מה פתוח בתאריך הזה, עם השעות של אותו יום (כולל שישי ושבת), מחיר, קטגוריה, ומי לא יכול להצטרף ולמה (מדרגות, תזונה).
-- `check_activity_slot(activity_id, date, start, end, traveler_ids)`: בדיקה של שיבוץ אחד מול הכללים הרשמיים.
+## Tools and data it may use
+- `list_activities(date)`: what is open on that date, with that day's hours (Friday and Saturday included), price, category, and who cannot join and why (stairs, diet).
+- `check_activity_slot(activity_id, date, start, end, traveler_ids)`: checks one placement against the official rules.
 
-## מה אסור לו (גבולות - Guardrails)
-- לא משבץ פעילות שלא הופיעה ב-`list_activities` לאותו תאריך, ולא מחוץ לשעות שהכלי החזיר.
-- לא משבץ מטייל לפעילות שהוא מופיע אצלה ב-`cannot_join`.
-- לא חורג מ-`budget_left_for_activities`.
-- לא כותב טענה על הנתונים (למשל "אין מסעדה צמחונית") בלי שהכלי הראה אותה.
+## What it must not do (guardrails)
+- Does not place an activity that did not come back from `list_activities` for that date, or outside the hours the tool returned.
+- Does not place a traveler in an activity whose `cannot_join` lists them.
+- Does not go over `budget_left_for_activities`.
+- Does not make a claim about the data (for example "there is no vegetarian restaurant") that the tool did not show.
 
-## בדיקה בקוד אחרי שהוא עונה
-- **בתוך הצוות (שלב 4):** אין בדיקה עצמית. ההצעה עוברת לסוכני התקציב והכללים, והפרה חוזרת אליו כפסילה עם הצעות תיקון, דרך סוכן הנסיעות. אם הוא נפסל פעמיים, הניסיון הבא רץ על Sonnet. פלט שבור (JSON לא תקין) עובר ל-Sonnet מיד.
-- **בבדיקה הבודדת (שלב 3, `run_agent_test.py`):** אין בודקים, ולכן הקוד מריץ את הבודק הרשמי על הפלט שלו. הפרה מחזירה את המשימה פעם אחת ל-Sonnet. התוצאה נשמרת ב-`code_check` ב-`test_output.json`.
+## Code check after it answers
+- **Inside the team (stage 4):** no self-check. The proposal goes to the budget and compliance agents, and a violation comes back to it as a veto with suggested fixes, through the travel agent. If it is vetoed twice, the next attempt runs on Sonnet. Broken output (invalid JSON) goes to Sonnet at once.
+- **In the isolated test (stage 3, `run_agent_test.py`):** there are no checkers, so code runs the official validator on its output. A violation sends the task back once to Sonnet. The result is saved in `code_check` in `test_output.json`.
 
-## האם הוא רשאי לפסול (וטו)?
-לא. הוא מציע.
+## May it veto?
+No. It proposes.
 
-## הוראות לסוכן (הפרומפט)
+## Instructions for the agent (the prompt)
 
 ```text
 You are the itinerary agent in a team that plans a 5-day group trip. You take instructions only from the travel agent, and you return a proposal to it. The destination, tickets and hotel are already chosen.

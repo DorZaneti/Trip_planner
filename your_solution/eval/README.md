@@ -1,44 +1,44 @@
-# Eval: הצוות מול הסוכן היחיד
+# Eval: the team vs the single agent
 
-שלוש מערכות, 3 הרצות לכל תרחיש, וכל ריצה נבדקה בבודק הרשמי (התוכנית, ולצוות גם ה-trace):
-- **סוכן יחיד:** הסוכן משלב 1, על Haiku, בקריאה אחת, בלי כלים.
-- **סוכן יחיד מדורג:** אותו סוכן ואותו פרומפט, שמתחיל ב-Haiku. אם ה-JSON שבור או שהבודק הרשמי פוסל, יש לו ניסיון אחד על Sonnet, עם רשימת ההפרות. זה אותו רעיון של מודל מדורג שיש לצוות.
-- **צוות:** שלב 4.
+Three systems, 3 runs per scenario, and every run checked by the official validator (the plan, and for the team the trace too):
+- **Single agent:** the stage 1 agent, on Haiku, in one call, with no tools.
+- **Tiered single agent:** the same agent and the same prompt, starting on Haiku. If the JSON is broken or the official validator fails the plan, it gets one retry on Sonnet with the list of violations. This is the same tiered-model idea the team has.
+- **Team:** stage 4.
 
-הרצה מתוך `yourProjectCode/`: `python run_eval.py single`, `single_tiered`, `team`, ואחר כך `summary`. כל ריצה שמורה ב-`runs/`, והסיכום ב-`results.json`. הריצות האלה לא נוגעות ב-`outputs/` ולא ב-`stage1-single-agent/runs/`.
+Run from `yourProjectCode/`: `python run_eval.py single`, `single_tiered`, `team`, then `summary`. Every run is saved in `runs/`, and the summary in `results.json`. These runs do not touch `outputs/` or `stage1-single-agent/runs/`.
 
-העלות בדולרים חושבה מהטוקנים של כל מודל ששמרנו בכל ריצה, לפי המחירים הרשמיים ב-22.12.2026: Haiku 5.5 ‏0.10$ לקלט ו-0.50$ לפלט, Sonnet 5.5 ‏2$ לקלט ו-10$ לפלט, למיליון טוקנים. ההנחה היא שאף בקשה לא עברה 100,000 טוקנים של קלט (מעל זה Haiku יקר יותר), ולא השתמשנו ב-prompt caching.
+The dollar cost was computed from the per-model tokens saved in every run, at the official prices on 2026-12-22: Haiku 5.5 $0.10 input and $0.50 output, Sonnet 5.5 $2 input and $10 output, per million tokens. It assumes no request went over 100,000 input tokens (above that Haiku costs more), and no prompt caching was used.
 
-| מערכת | תרחיש | עברו את הבודק | סטטוס נכון | פסילות | עלות הטיול (₪, בריצות שעברו) | טוקנים בממוצע | שניות בממוצע | $ להרצה |
+| System | Scenario | Passed validator | Correct status | Vetoes | Trip cost (ILS, passing runs) | Avg tokens | Avg seconds | $ per run |
 |---|---|---|---|---|---|---|---|---|
-| סוכן יחיד | s1 | 2/3 | 2/3 | - | 20,460-21,290 | 30,550 | 65 | 0.009 |
-| סוכן יחיד | s2 | 0/3 | 0/3 | - | - | 30,981 | 69 | 0.009 |
-| סוכן יחיד | s3 | 1/3 | 1/3 | - | 19,060-19,060 | 30,681 | 66 | 0.009 |
-| סוכן יחיד | s4 | 0/3 | 3/3 | - | - | 21,952 | 32 | 0.005 |
-| סוכן יחיד מדורג | s1 | 3/3 | 3/3 | - | 19,030-20,540 | 51,630 | 106 | 0.100 |
-| סוכן יחיד מדורג | s2 | 2/3 | 3/3 | - | 15,685-17,305 | 45,674 | 100 | 0.081 |
-| סוכן יחיד מדורג | s3 | 2/3 | 3/3 | - | 18,865-19,650 | 52,326 | 109 | 0.103 |
-| סוכן יחיד מדורג | s4 | 0/3 | 3/3 | - | - | 43,293 | 73 | 0.088 |
-| צוות | s1 | 3/3 | 3/3 | 0 | 21,640-21,960 | 185,953 | 216 | 0.081 |
-| צוות | s2 | 3/3 | 3/3 | 0 | 16,630-16,950 | 92,874 | 116 | 0.068 |
-| צוות | s3 | 3/3 | 3/3 | 0 | 20,450-21,750 | 167,491 | 167 | 0.032 |
-| צוות | s4 | 3/3 | 3/3 | 1 | - | 213,191 | 275 | 0.203 |
+| Single agent | s1 | 2/3 | 2/3 | - | 20,460-21,290 | 30,550 | 65 | 0.009 |
+| Single agent | s2 | 0/3 | 0/3 | - | - | 30,981 | 69 | 0.009 |
+| Single agent | s3 | 1/3 | 1/3 | - | 19,060-19,060 | 30,681 | 66 | 0.009 |
+| Single agent | s4 | 0/3 | 3/3 | - | - | 21,952 | 32 | 0.005 |
+| Tiered single agent | s1 | 3/3 | 3/3 | - | 19,030-20,540 | 51,630 | 106 | 0.100 |
+| Tiered single agent | s2 | 2/3 | 3/3 | - | 15,685-17,305 | 45,674 | 100 | 0.081 |
+| Tiered single agent | s3 | 2/3 | 3/3 | - | 18,865-19,650 | 52,326 | 109 | 0.103 |
+| Tiered single agent | s4 | 0/3 | 3/3 | - | - | 43,293 | 73 | 0.088 |
+| Team | s1 | 3/3 | 3/3 | 0 | 21,640-21,960 | 185,953 | 216 | 0.081 |
+| Team | s2 | 3/3 | 3/3 | 0 | 16,630-16,950 | 92,874 | 116 | 0.068 |
+| Team | s3 | 3/3 | 3/3 | 0 | 20,450-21,750 | 167,491 | 167 | 0.032 |
+| Team | s4 | 3/3 | 3/3 | 1 | - | 213,191 | 275 | 0.203 |
 
-| מערכת | עברו | $ לכל 12 ההרצות | $ להרצה | $ להרצה שעברה |
+| System | Passed | $ for all 12 runs | $ per run | $ per passing run |
 |---|---|---|---|---|
-| סוכן יחיד | 3/12 | 0.10 | 0.008 | 0.033 |
-| סוכן יחיד מדורג | 7/12 | 1.12 | 0.093 | 0.159 |
-| צוות | 12/12 | 1.15 | 0.096 | 0.096 |
+| Single agent | 3/12 | 0.10 | 0.008 | 0.033 |
+| Tiered single agent | 7/12 | 1.12 | 0.093 | 0.159 |
+| Team | 12/12 | 1.15 | 0.096 | 0.096 |
 
-> **שימו לב:** ה-eval הזה נמדד ב-22.12.2026, כשהפרומפטים של הצוות היו בעברית. ב-24.12 הפרומפטים של הצוות עברו לאנגלית (הטקסט שהסוכנים כותבים נשאר בעברית), ו-s1 עד s4 רצו שוב פעם אחת ועברו את הבודק הרשמי. הטוקנים בהרצה הזו, מול הממוצע של 3 ההרצות בעברית: s1 ‏163,414 מול 185,953, s2 ‏80,577 מול 92,874, s3 ‏155,261 מול 167,491, s4 ‏156,671 מול 213,191. זו הרצה אחת לכל תרחיש, ולא eval חדש. הפרומפט של הסוכן היחיד משלב 1 לא השתנה.
+> **Note:** this eval was measured on 2026-12-22, while the team's prompts were in Hebrew. On Dec 24 the team's prompts moved to English (the text the agents write stayed in Hebrew), and s1 to s4 ran once more and passed the official validator. Tokens in that run, against the average of the 3 Hebrew runs: s1 163,414 vs 185,953, s2 80,577 vs 92,874, s3 155,261 vs 167,491, s4 156,671 vs 213,191. That is one run per scenario, not a new eval. The stage 1 single agent's prompt did not change.
 
-## מה רואים
-- **הצוות עבר 12 מתוך 12, הסוכן היחיד המדורג 7 מתוך 12, והסוכן היחיד 3 מתוך 12.**
-- **בעלות להרצה, הצוות והסוכן המדורג כמעט זהים:** 0.096$ מול 0.093$. כל ניסיון של הסוכן המדורג על Sonnet שולח מחדש את כל הנתונים, וזה עולה בערך כמו כל הצוות על Haiku.
-- **בעלות לתוכנית תקינה, הצוות זול יותר:** 0.096$ מול 0.159$ לסוכן המדורג. הסוכן היחיד הפשוט הוא הזול ביותר גם לתוכנית תקינה (0.033$), אבל הוא עובר רק ברבע מההרצות, ולכן אי אפשר לסמוך עליו.
-- **איפה הסוכן המדורג נכשל:** בכל 3 ההרצות של s4 החלופות שלו לא היו תוכניות מלאות (בלי יעד). ב-s3 הוא שכח את ה-ETA לבריטניה. ב-s2 הסכום שכתב היה רחוק ב-5 ₪ מהחישוב. אלה בדיוק דברים שאצל הצוות נעשים בקוד: מסמכים, תקציב, ובניית חלופות.
-- **איפה הסוכן המדורג טוב כמו הצוות:** ב-s1 הוא עבר 3 מתוך 3, וכשהוא עובר, התוכניות שלו אפילו קצת זולות יותר לקבוצה (19,030 עד 20,540 ₪ ב-s1).
-- **הצוות לוקח יותר זמן:** פי 1.5 עד 4 מהסוכן המדורג. חלק מהזמן הולך על בניית האפשרות הנוספת (לונדון ב-s1 וב-s3) ועל החלופות ב-s4, שהסוכן היחיד לא בונה בכלל.
+## What we see
+- **The team passed 12 of 12, the tiered single agent 7 of 12, and the single agent 3 of 12.**
+- **Per run, the team and the tiered agent cost almost the same:** $0.096 vs $0.093. Every Sonnet retry of the tiered agent sends all the data again, and that costs about as much as the whole team on Haiku.
+- **Per valid plan, the team is cheaper:** $0.096 vs $0.159 for the tiered agent. The plain single agent is the cheapest per valid plan too ($0.033), but it passes in only a quarter of the runs, so it cannot be relied on.
+- **Where the tiered agent failed:** in all 3 s4 runs its alternatives were not full plans (no destination). In s3 it forgot the UK ETA. In s2 the total it wrote was 5 ILS off the computed cost. These are exactly the things the team does in code: documents, budget, and building alternatives.
+- **Where the tiered agent is as good as the team:** in s1 it passed 3 of 3, and when it passes, its plans are even a little cheaper for the group (19,030 to 20,540 ILS in s1).
+- **The team takes longer:** 1.5 to 4 times the tiered agent. Part of that time goes to building the extra option (London in s1 and s3) and the alternatives in s4, which the single agent does not build at all.
 
-## המסקנה
-במחיר כמעט זהה להרצה, הצוות אמין יותר (12 מתוך 12 מול 7 מתוך 12), ולכן זול יותר לכל תוכנית תקינה. הנתונים לא מראים שהיתרון מגיע ממספר הסוכנים עצמו. הם מראים שהיתרון מגיע מהעבודה שהצוות מעביר לקוד: חישוב מסמכים ותקציב, בדיקה מול הבודק הרשמי לפני שעונים, ובניית חלופות מלאות. סוכן יחיד עם אותם כלים לא נבדק כאן, וייתכן שהוא היה מתקרב לצוות.
+## Conclusion
+At almost the same cost per run, the team is more reliable (12 of 12 vs 7 of 12), and so cheaper per valid plan. The data does not show that the advantage comes from the number of agents itself. It shows that it comes from the work the team moves into code: computing documents and budget, checking against the official validator before answering, and building full alternatives. A single agent with the same tools was not tested here, and it might come close to the team.

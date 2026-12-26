@@ -1,51 +1,51 @@
-# כללי עצירה, פסילה ופנייה לאדם
+# Rules for stopping, vetoing and asking a human
 
-## מגבלת סבבים
-מקסימום 3 סבבים לכל תוכנית (גם לכל חלופה בנפרד). סבב חדש מתחיל כשסוכן הנסיעות מחזיר הצעה לתיקון (`revise`). אם אותו סוכן נפסל פעמיים, הניסיון הבא שלו רץ על המודל החזק. אחרי פסילה בסבב 3, עוצרים.
+## Round limit
+At most 3 rounds per plan (also per alternative, separately). A new round starts when the travel agent sends a proposal back for a fix (`revise`). If the same agent is vetoed twice, its next attempt runs on the strong model. After a veto in round 3, we stop.
 
-## מי רשאי לפסול, ועל מה
-- **תקציב**: רק על חריגה בפועל מהתקציב הקבוצתי או מתקרה אישית. בכל פסילה הוא מציע תיקון.
-- **כללים**: רק על הפרה של אילוץ קשיח: דרכון, מסמך, מדרגות, תזונה, ימים ושעות פתיחה, תזמון הגעה ויציאה, כרטיס או מיטה חסרים.
-- ההחלטה אם לפסול נעשית **בקוד**, לפי הבודק הרשמי. המודל רק מסביר ומציע תיקון, ולכן הוא לא יכול לאשר תוכנית שבורה או לפסול תוכנית תקינה.
-- **לא פוסלים** על רצון: שקט, טבע, חיי לילה, פיצול הקבוצה, מטייל קרוב לתקרה, יום דליל. כל אלה נכתבים ב-`tradeoffs` כדי שנועה תחליט.
+## Who may veto, and on what
+- **Budget**: only on an actual breach of the group budget or a personal cap. With every veto it suggests a fix.
+- **Compliance**: only on a hard-constraint violation: passport, document, stairs, diet, opening days and hours, arrival and departure timing, a missing ticket or bed.
+- The decision to veto is made **in code**, by the official validator. The model only explains and suggests a fix, so it cannot approve a broken plan or veto a valid one.
+- **No veto** on a wish: quiet, nature, nightlife, a split group, a traveler close to their cap, a thin day. All of these go into `tradeoffs` so Noa can decide.
 
-## מתי התוכנית מוכנה (`feasible`)
-כששני הבודקים אישרו באותו סבב, כלומר הבודק הרשמי לא מצא אף הפרה. התוכנית יוצאת עם:
-- `tradeoffs`: כל רצון שלא קוים וכל הערה של הבודקים, עם ההחלטה והסיבה.
-- `budget.total`: מחושב בקוד, לא על ידי מודל.
-- `documents`: מחושבים בקוד מתוך `rules.json`.
+## When the plan is ready (`feasible`)
+When both checkers approved in the same round, meaning the official validator found no violation. The plan goes out with:
+- `tradeoffs`: every wish not met and every checker note, with the decision and the reason.
+- `budget.total`: computed in code, not by a model.
+- `documents`: computed in code from `rules.json`.
 
-## מתי עוצרים ופונים לנועה (`infeasible`)
-1. **הסינון בקוד מראה שאין יעד אפשרי**: כל יעד נופל על אילוץ קשיח (חו"ל, דרכון, או עלות מינימלית מעל התקציב). סוכן הנסיעות לא מחליט את זה לפי שיקול דעת. זה נקבע מהעובדות.
-2. **הצוות נתקע**: אחרי 3 סבבים עדיין יש פסילה.
+## When we stop and ask Noa (`infeasible`)
+1. **The screening in code shows no possible destination**: every destination breaks on a hard constraint (abroad, passport, no transport on the dates, no hotel a traveler can reach, or a minimum cost above the budget). The travel agent does not decide this by judgment. It follows from the facts.
+2. **The team is stuck**: there is still a veto after 3 rounds.
 
-במקרה כזה הוא מחזיר:
-- `violated_constraints`: כל אילוץ שמונע תוכנית, בעברית, עם המספרים.
-- `alternatives`: לפחות 2 תוכניות מלאות. כל אחת נבנית על ידי כל הצוות, בגרף, עם אילוץ אחד משוחרר (`relaxes`), או שניים כשאחד לא מספיק לאף יעד, ועוברת את אותם בודקים. היוצא מן הכלל: כשאין תחבורה בתאריכי הטיול אין חלופה מלאה, כי אי אפשר לשחרר תאריכים, ואז סוכן הנסיעות מציע תאריכים קרובים (ראו "מקרי קצה כשאין פתרון" למטה). הסדר: קודם חלופה שמשאירה את כולם בתנאים המקוריים חוץ מדבר אחד (למשל בלי מטייל שהדרכון שלו לא תקף, או יעד בארץ), ורק בסוף חריגה מהתקציב.
-- `question_for_human`: שאלה אחת לנועה שמציגה את החלופות, מה מוותרים בכל אחת וכמה היא עולה.
+In that case it returns:
+- `violated_constraints`: every constraint that prevents a plan, in Hebrew, with the numbers.
+- `alternatives`: at least 2 full plans. Each is built by the whole team, in the graph, with one constraint lifted (`relaxes`), or two when one is not enough for any destination, and passes the same checkers. The exception: when there is no transport on the trip dates there is no full alternative, because dates cannot be relaxed, and the travel agent suggests nearby dates instead (see "Edge cases with no solution" below). The order: first an alternative that keeps everyone on the original terms except one thing (for example without a traveler whose passport is not valid, or a destination in Israel), and only at the end a budget breach.
+- `question_for_human`: one question to Noa that presents the alternatives, what is given up in each and what it costs.
 
-## מה הוא לא עושה
-- לא מתפשר בשקט: לא מוריד מטייל, לא חורג מהתקציב ולא משנה יעד בלי לכתוב את זה ולשאול.
-- לא ממציא פתרון: כל מזהה מגיע מהנתונים, וכל מספר מחושב בקוד.
-- לא מחליט בשביל נועה בין החלופות.
-- לא נותן לסוכנים לדבר ישירות זה עם זה.
+## What it does not do
+- Does not compromise quietly: does not drop a traveler, go over the budget or change the destination without writing it down and asking.
+- Does not invent a solution: every id comes from the data, and every number is computed in code.
+- Does not choose between the alternatives for Noa.
+- Does not let the agents talk to each other directly.
 
-## איפה רואים את לולאת הפסילה בפעולה
-בהרצה הסופית (26.12) יש פסילה אמיתית בתוצר ההגשה עצמו: ב-`trace_s4.json` (צעדים 7 עד 9) סוכן הכללים פסל את החלופה של אתונה, כי מוזיאון האקרופוליס סגור ביום שני, וסוכן המסלול תיקן בסבב 2. בריצות האמיתיות של s1, s2 ו-s3 הצוות בנה תוכנית תקינה כבר בסבב הראשון, ולכן הבודק העצמי מזהיר ש"אין אף veto ביומן". זה לא אומר שהמנגנון חסר: הכלים נותנים לסוכנים את השעות, המחירים ומי לא יכול להצטרף, ולכן הם כבר לא חוזרים על הכשלים משלב 1. גם שלושה מקרי קצה קשים יותר (תקציב 16,000 ותקציב 11,000 ב-s2, ותקרה של 2,000 לרן) עברו בסבב הראשון. כולם שמורים ב-`edge-cases/`, וההרצה האחרונה שלהם היא מ-25.12, על הגרסה עם הפרומפטים באנגלית.
+## Where to see the veto loop in action
+The final run (Dec 26) has a real veto in the submitted output itself: in `trace_s4.json` (steps 7 to 9) the compliance agent vetoed the Athens alternative, because the Acropolis Museum is closed on Monday, and the itinerary agent fixed it in round 2. In the real runs of s1, s2 and s3 the team built a valid plan in the first round, so the validator warns that "there is no veto in the log". That does not mean the mechanism is missing: the tools give the agents the hours, the prices and who cannot join, so they no longer repeat the stage 1 failures. Three harder edge cases (a budget of 16,000 and of 11,000 in s2, and a cap of 2,000 for Ran) also passed in the first round. All of them are saved in `edge-cases/`, and their last run is from Dec 25, on the version with English prompts.
 
-את הפסילה והתיקון רואים כאן:
-- **ריצה אמיתית**: `examples/real_veto_s2_trace.json`. בהרצה אחת של s2 סוכן המסלול שיבץ ספא בשבת, סוכן הכללים פסל, והתיקון אושר בסבב 2. בלי שום ביום. בהרצה האחרונה (שב-`outputs/`) הצוות צדק כבר בסבב הראשון, ולכן היא לא כוללת פסילה. התוכנית של אותה ריצה שמורה לידה. היא מגרסה קודמת של הקוד, שבה סיכום הלוגיסטיקה ב-trace עוד נכתב על ידי המודל (ולכן כתוב בו בטעות "אתונה").
-- **שלב 3**: `stage3-agents/budget/test_output.json` (חריגה של רן מהתקרה, veto עם הצעת תיקון) ו-`stage3-agents/compliance/test_output.json` (3 הפרות, veto עם חלופות).
-- **הגרף המלא**: `examples/veto_loop_trace.json`. ההצעה הראשונה של סוכן המסלול נשברה **בכוונה** (ג'יפים בשבת, דנה במצפה עם 40 מדרגות, חפיפה). סוכן הכללים פסל, סוכן הנסיעות החזיר לסוכן המסלול, והתוכנית אושרה בסבב 2. הגרף והבדיקות אמיתיים, ורק תשובות העובדים כתובות מראש. אותו תרחיש רץ כבדיקה אוטומטית: `yourProjectCode/tests/test_veto_loop.py`.
+The veto and the fix can be seen here:
+- **A real run**: `examples/real_veto_s2_trace.json`. In one s2 run the itinerary agent placed a spa on Shabbat, the compliance agent vetoed, and the fix was approved in round 2. Nothing staged. The plan from that run is saved next to it. It is from an earlier version of the code, in which the logistics summary in the trace was still written by the model (which is why it wrongly says "אתונה").
+- **Stage 3**: `stage3-agents/budget/test_output.json` (Ran over his cap, a veto with a suggested fix) and `stage3-agents/compliance/test_output.json` (violations, a veto with alternatives).
+- **The full graph**: `examples/veto_loop_trace.json`. The itinerary agent's first proposal was broken **on purpose** (jeeps on Shabbat, Dana at the observatory with 40 stairs, an overlap). The compliance agent vetoed, the travel agent sent it back to the itinerary agent, and the plan was approved in round 2. The graph and the checks are real; only the workers' answers are scripted. The same scenario runs as an automated test: `yourProjectCode/tests/test_veto_loop.py`.
 
-## מקרי קצה כשאין פתרון (25.12)
+## Edge cases with no solution (Dec 25)
 
-הרצנו את הצוות על שלושה שינויים בתרחישים. כל אחד שמור ב-`edge-cases/` עם קובץ `_check.txt` של הבודק הרשמי:
+We ran the team on three changed scenarios. Each is saved in `edge-cases/` with the official validator's `_check.txt`:
 
-| מקרה | מה קורה | בודק |
+| Case | What happens | Validator |
 |---|---|---|
-| `tiny_budget_s4`: s4 עם תקציב 8,000 ₪ | אף חלופה של אילוץ אחד לא מספיקה מלבד לונדון בלי תקציב. לכן סוכן הנסיעות בונה גם חלופה שמשחררת שני אילוצים: אתונה בלי יעל וגם בלי תקציב. | עובר |
-| `no_stairs_dana`: s1 כשדנה לא יכולה לעלות אף מדרגה | אילת מתאימה. בפשרות כתוב בקוד למה לונדון ואתונה נפסלו: אין בהן מלון שמספיק מעט מדרגות בשביל דנה. | עובר |
-| `shabbat_dates`: s1 מ-13.3 עד 17.3 (יציאה בשבת) | אין כרטיס לאף יעד ביום היציאה. תאריכים הם לא אילוץ שאפשר לשחרר (ב-`relaxes` של הבודק אין מפתח כזה), ולכן אין חלופה מלאה. סוכן הנסיעות אומר לנועה את זה בכנות ומציע תאריכים קרובים שעובדים: 12.3 עד 16.3, או 14.3 עד 18.3. | נכשל, כצפוי: הבודק דורש 2 חלופות |
+| `tiny_budget_s4`: s4 with a budget of 8,000 ILS | No one-constraint alternative works except London without the budget. So the travel agent also builds an alternative that lifts two constraints: Athens without Yael and without the budget. | Passes |
+| `no_stairs_dana`: s1 when Dana cannot climb a single stair | Eilat fits. The tradeoffs say, written in code, why London and Athens were rejected: neither has a hotel with few enough stairs for Dana. | Passes |
+| `shabbat_dates`: s1 from 13.3 to 17.3 (leaving on Shabbat) | No ticket to any destination on the departure day. Dates are not a constraint that can be relaxed (the validator's `relaxes` has no such key), so there is no full alternative. The travel agent tells Noa so honestly and suggests nearby dates that work: 12.3 to 16.3, or 14.3 to 18.3. | Fails, as expected: the validator requires 2 alternatives |
 
-כלל החלופות: כל חלופה משחררת אילוץ אחד. רק כשאילוץ אחד לא מספיק לאף יעד, היא משחררת שניים. חלופות עם פחות ויתורים באות קודם.
+The rule for alternatives: each alternative lifts one constraint. Only when one constraint is not enough for any destination does it lift two. Alternatives with fewer concessions come first.
