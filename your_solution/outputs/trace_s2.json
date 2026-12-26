@@ -13,7 +13,7 @@
     "agent": "logistics",
     "action": "propose",
     "round": 1,
-    "summary": "אילת: T-ETH-B1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
+    "summary": "אילת: T-ETH-F1, T-ETH-R2, מלון \"ים סוף\" - ריזורט שקט על החוף, 3 חדרים",
     "model": "fast",
     "escalated": false
   },
@@ -22,16 +22,16 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "שנורקל וג'יפים לרוב הקבוצה, ארוחות צמחוניות במסעדת הפרדס, שני ערבי ברים לאיתי, ורן בספא בבוקר כשהוא לא נוסע בג'יפים בגלל התקציב.",
-    "model": "fast",
-    "escalated": false
+    "summary": "שנורקלינג, ארוחה צמחונית, ג'יפים וספא לכולם בתוך התקציב, ושלושה ערבי חיי לילה לאיתי.",
+    "model": "strong",
+    "escalated": true
   },
   {
     "step": 4,
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "16,520 מתוך 17,500, רן ב-3,030 מתוך 3,200, מאשר",
+    "summary": "16,540 מתוך 17,500, רן ב-3,130 מתוך 3,200, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -59,7 +59,7 @@
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
-    "summary": "התוכנית מוכנה: אילת ב-16,520 ₪",
+    "summary": "התוכנית מוכנה: אילת ב-16,540 ₪",
     "model": "code"
   }
 ]

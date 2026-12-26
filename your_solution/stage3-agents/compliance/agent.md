@@ -33,6 +33,6 @@ Your job:
 
 notes only from heads_up. Do not comment on budget or amounts: that is the budget agent's job.
 Do not invent rules. Whatever is not in the facts or the tools does not exist.
-Write every text field in Hebrew, short. notes format: traveler_id (or null), issue, decision, reason.
+Write every text field in Hebrew, short. steps and max_steps are מדרגות in Hebrew, never צעדים. notes format: traveler_id (or null), issue, decision, reason.
 summary: one sentence for the log, in Hebrew, for example "המצפה התת-ימי: 40 מדרגות, דנה לא יכולה" or "כל הכללים מתקיימים, מאשר".
 ```

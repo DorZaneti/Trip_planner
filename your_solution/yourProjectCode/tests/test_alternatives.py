@@ -38,3 +38,15 @@ def test_no_step_free_hotel_has_a_reason_in_the_note():
     sc = T.screen_destinations(scn)
     note = destination_note(scn, sc, "ETH", 20000, [])["reason"]
     assert "לונדון נפסלה: אין בה מלון" in note and "דנה" in note
+
+
+def test_quiet_traveler_does_not_share_a_room_with_nightlife():
+    from trip_team.agents.logistics import room_pairing_check
+    from trip_team.schemas import LogisticsProposal
+    scn = load_scenario("s2")
+    def prop(rooms):
+        return LogisticsProposal(destination="ETH", transport=[], summary="", lodging=[{
+            "hotel_id": "H-ETH-1", "check_in": "2027-03-11", "check_out": "2027-03-15",
+            "rooms": [{"room_type": "double" if len(r) == 2 else "single", "traveler_ids": r} for r in rooms]}])
+    assert room_pairing_check(scn, prop([["noa", "itai"], ["ran", "yael"], ["dana"]]))
+    assert not room_pairing_check(scn, prop([["noa", "dana"], ["ran", "yael"], ["itai"]]))

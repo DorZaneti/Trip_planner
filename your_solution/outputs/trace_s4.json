@@ -39,7 +39,7 @@
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] ליקבטוס, טברנה ומוזיאון לכולם, אקרופוליס ופלאקה עם חלופה לדנה, שני ערבי ברים לאיתי ורן וארוחת גג לכולם, והכול בתוך התקציב.",
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] ליקבטוס, מוזיאון, חמאם וארוחות לכולם, אקרופוליס לכל מי שיכול (דנה במוזיאון), ושני ערבי ברים לאיתי",
     "model": "strong",
     "escalated": true
   },
@@ -48,7 +48,7 @@
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] 14,990 מתוך 17,000, רן ב-3,835 מתוך 4,500, מאשר",
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] 14,795 מתוך 17,000, רן ב-3,665 מתוך 4,500, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
@@ -56,23 +56,63 @@
   {
     "step": 7,
     "agent": "compliance",
-    "action": "approve",
+    "action": "veto",
     "round": 1,
-    "summary": "[חלופה 1: ATH, משחררת everyone_travels] כל הכללים מתקיימים, מאשר",
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] מוזיאון האקרופוליס סגור ביום שני 8.3, יש להחליף ב-A-ATH-09, מחייב תיקון.",
+    "model": "fast",
+    "fix_owner": "itinerary",
+    "problems": [
+      "activity: A-ATH-02 (מוזיאון האקרופוליס) סגורה ביום שני (2027-03-08)"
+    ]
+  },
+  {
+    "step": 8,
+    "agent": "travel_agent",
+    "action": "revise",
+    "round": 2,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] מחזיר ל-itinerary לתיקון: activity: A-ATH-02 (מוזיאון האקרופוליס) סגורה ביום שני (2027-03-08)",
+    "to": "itinerary",
+    "model": "code"
+  },
+  {
+    "step": 9,
+    "agent": "itinerary",
+    "action": "revise",
+    "round": 2,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] אחרי תיקון הווטו: חמאם וספא לכולם ב-08.3 במקום המוזיאון הסגור, שאר התוכנית נשארה כמות שהייתה, ערבי ברים לאיתי ב-08.3 וב-10.3, תקציב קבוצתי 4975 ₪ מתוך 6620 ₪.",
+    "model": "fast",
+    "escalated": false
+  },
+  {
+    "step": 10,
+    "agent": "budget",
+    "action": "approve",
+    "round": 2,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] 15,355 מתוך 17,000, רן ב-3,805 מתוך 4,500, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
   },
   {
-    "step": 8,
+    "step": 11,
+    "agent": "compliance",
+    "action": "approve",
+    "round": 2,
+    "summary": "[חלופה 1: ATH, משחררת everyone_travels] כל הכללים מתקיימים, מאשר; נקודה לנועה: המלון H-ATH-2 אינו שקט, הפשרה מתועדת.",
+    "model": "fast",
+    "fix_owner": null,
+    "problems": []
+  },
+  {
+    "step": 12,
     "agent": "travel_agent",
     "action": "approve",
-    "round": 1,
+    "round": 2,
     "summary": "[חלופה 1: ATH, משחררת everyone_travels] התקציב והכללים אישרו. התוכנית מוכנה",
     "model": "code"
   },
   {
-    "step": 9,
+    "step": 13,
     "agent": "travel_agent",
     "action": "propose",
     "round": 1,
@@ -81,7 +121,7 @@
     "model": "code"
   },
   {
-    "step": 10,
+    "step": 14,
     "agent": "travel_agent",
     "action": "propose",
     "round": 1,
@@ -90,7 +130,7 @@
     "model": "code"
   },
   {
-    "step": 11,
+    "step": 15,
     "agent": "logistics",
     "action": "propose",
     "round": 1,
@@ -99,26 +139,26 @@
     "escalated": false
   },
   {
-    "step": 12,
+    "step": 16,
     "agent": "itinerary",
     "action": "propose",
     "round": 1,
-    "summary": "[חלופה 2: ETH, משחררת abroad_only] שנורקלינג, ג'יפים, ספא ושייט לכולם, וערבי בר לאיתי בלבד, סך 4340 שקל מתוך 4600.",
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] צהריים צמחוניים בהפרדס לכולם בכל יום, שנורקלינג ושייט שקיעה לכולם, וערב ברים לאיתי; התקציב הקבוצתי 4435 מתוך 4600 ₪.",
     "model": "fast",
     "escalated": false
   },
   {
-    "step": 13,
+    "step": 17,
     "agent": "budget",
     "action": "approve",
     "round": 1,
-    "summary": "[חלופה 2: ETH, משחררת abroad_only] 16,740 מתוך 17,000, רן ב-3,170 מתוך 4,500, מאשר",
+    "summary": "[חלופה 2: ETH, משחררת abroad_only] 16,835 מתוך 17,000, רן ב-3,225 מתוך 4,500, מאשר",
     "model": "fast",
     "fix_owner": null,
     "problems": []
   },
   {
-    "step": 14,
+    "step": 18,
     "agent": "compliance",
     "action": "approve",
     "round": 1,
@@ -128,7 +168,7 @@
     "problems": []
   },
   {
-    "step": 15,
+    "step": 19,
     "agent": "travel_agent",
     "action": "approve",
     "round": 1,
@@ -136,11 +176,11 @@
     "model": "code"
   },
   {
-    "step": 16,
+    "step": 20,
     "agent": "travel_agent",
     "action": "escalate",
     "round": 1,
-    "summary": "פונה לנועה: נועה, אין יעד שעומד בכל האילוצים, ויש שתי אפשרויות: (1) אתונה בלי יעל: מוותרים על כך שכולם מגיעים, יעל לא נוסעת, בטיול משתתפים נועה, דנה, איתי ורן, העלות הכוללת 14,990 ₪, ולכל נוסע: נועה 3,635 ₪, דנה 3,685 ₪, איתי 3,835 ₪ ורן 3,835 ₪. (2) אילת עם כל החמישה: מוותרים על דרישת ההנהלה לטיול בחו\"ל, כולם נוסעים כולל יעל, העלות הכוללת 16,740 ₪ מתוך 17,000 ₪, ולכל נוסע: נועה 3,770 ₪, דנה 3,170 ₪, איתי 3,460 ₪, רן 3,170 ₪ ויעל 3,170 ₪. איזו אפשרות תבחרי?",
+    "summary": "פונה לנועה: נועה, אין יעד שעומד בכל האילוצים, ובנינו שתי חלופות. האם לבחור באתונה בלי יעל, או באילת עם כולם אבל בלי חו\"ל? באתונה מוותרים על כך שכולם נוסעים: יעל לא נוסעת, והנוסעים הם נועה, דנה, איתי ורן, בעלות כוללת של 15,355 ₪ (נועה 3,805 ₪, דנה 3,740 ₪, איתי 4,005 ₪, רן 3,805 ₪). באילת מוותרים על הדרישה של ההנהלה לחו\"ל: כל חמשת המשתתפים נוסעים, בעלות כוללת של 16,835 ₪ (נועה, דנה, רן ויעל 3,225 ₪ כל אחד, איתי 3,935 ₪), וההנהלה היא זו שיכולה להתנגד.",
     "model": "strong"
   }
 ]

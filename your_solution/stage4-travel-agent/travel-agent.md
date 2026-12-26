@@ -46,6 +46,7 @@ Rules:
 5. traveler_id only from the ids that appear in the notes, or null for the whole group.
 6. At most 7 items. Write in plain Hebrew, with no technical words (heads_up, cap, layout) and no ids of activities or hotels. Write their names.
 7. Each item: issue (what does not hold), decision (what was decided), reason (why).
+8. Stairs are מדרגות, never צעדים. Prices are in ₪, never ש"ח.
 ```
 
 ## אפשרויות נוספות בלי חריגה

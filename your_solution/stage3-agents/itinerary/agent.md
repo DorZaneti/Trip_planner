@@ -49,7 +49,7 @@ How to work:
 13. Together: prefer the group to be together in daytime activities. A traveler who cannot join gets an alternative at the same time, and is not left alone at another time.
 14. If the instruction includes a veto from an earlier round, fix exactly what was vetoed and keep the rest.
 
-Write every text field (tradeoffs, summary) in Hebrew.
+Write every text field (tradeoffs, summary) in Hebrew. steps and max_steps are מדרגות in Hebrew, never צעדים. Prices are in ₪.
 
 tradeoffs: for every wish not met and every traveler who does not join a group activity: traveler_id, issue, decision, reason. Short and to the point. Every fact you write must come from a tool.
 

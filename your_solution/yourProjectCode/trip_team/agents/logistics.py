@@ -68,6 +68,21 @@ def code_check(scn: dict, out: LogisticsProposal) -> list[str]:
     return [p for p in ev["problems"] if p.startswith(OWNED)]
 
 
+def room_pairing_check(scn: dict, out: LogisticsProposal) -> list[str]:
+    """A traveler who asked for quiet does not share a room with one who asked for nightlife."""
+    wishes = {t["id"]: set(t.get("wishes") or []) for t in scn["travelers"]}
+    names = {t["id"]: t["name"] for t in scn["travelers"]}
+    bad = []
+    for lo in out.lodging:
+        for r in lo.rooms:
+            quiet = [i for i in r.traveler_ids if "שקט" in wishes.get(i, set())]
+            night = [i for i in r.traveler_ids if "חיי לילה" in wishes.get(i, set())]
+            if quiet and night and set(quiet) != set(night):
+                bad.append(f"rooms: {names[quiet[0]]} asked for quiet and shares a room with {names[night[0]]}, "
+                           f"who asked for nightlife. Pair them differently.")
+    return bad
+
+
 def summary_of(out: dict) -> str:
     """Built in code from the proposal itself, so the summary never names one destination and plans another."""
     w = T.world()
@@ -82,6 +97,6 @@ def run(scn: dict, screening: dict, instruction: str = "", tier: str = "fast",
         self_check: bool = False) -> AgentRun:
     run = run_agent("logistics", make_tools(scn), LogisticsProposal,
                     build_message(scn, screening, instruction), tier=tier,
-                    check=None if not self_check else lambda out: code_check(scn, out))
+                    check=lambda out: room_pairing_check(scn, out) + (code_check(scn, out) if self_check else []))
     run.output.summary = summary_of(run.output.model_dump())
     return run

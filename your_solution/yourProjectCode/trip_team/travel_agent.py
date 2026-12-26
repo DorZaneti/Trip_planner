@@ -92,7 +92,25 @@ def _numbers(text: str) -> set[str]:
     return {n.replace(",", "") for n in re.findall(r"\d[\d,]*", text)}
 
 
+WORD_FIXES = {"צעדים": "מדרגות", "ש\"ח": "₪"}   # the data says "steps"; in Hebrew stairs are מדרגות
+
+
+def _fix_words(notes: list[dict]) -> list[dict]:
+    out = []
+    for n in notes:
+        n = dict(n)
+        for k in ("issue", "decision", "reason"):
+            for a, b in WORD_FIXES.items():
+                n[k] = (n.get(k) or "").replace(a, b)
+        out.append(n)
+    return out
+
+
 def curate_tradeoffs(scn: dict, plan: dict) -> list[dict]:
+    return _fix_words(_curate_tradeoffs(scn, plan))
+
+
+def _curate_tradeoffs(scn: dict, plan: dict) -> list[dict]:
     """The Travel Agent edits the workers' and checkers' notes into one short list for Noa.
     Code guard: a note may not carry a number that is not in its input; if it does, the strong model redoes it."""
     raw = [n for n in plan.get("tradeoffs", [])]
