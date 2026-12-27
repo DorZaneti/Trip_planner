@@ -1,7 +1,9 @@
 """Small eval: the team vs the stage 1 single agent, 3 runs per scenario each.
 
-Run: python run_eval.py team      (or: single, or: summary)
-Results: ../eval/runs/<system>_<scenario>_<n>.json, then ../eval/results.json and ../eval/README.md
+Run: python run_eval.py team [set]      (or: single, single_tiered, summary)
+`set` is the folder under ../eval/: "english" (default, today's English prompts) or "hebrew"
+(the first eval, Dec 22, with the Hebrew prompts; kept as it was, rerunning it skips every saved run).
+Results: ../eval/<set>/runs/<system>_<scenario>_<n>.json, then ../eval/<set>/results.json and table.md
 Nothing here writes to ../outputs/ or ../stage1-single-agent/runs/.
 """
 import json
@@ -13,7 +15,7 @@ from langchain_core.callbacks import get_usage_metadata_callback
 from trip_team.world import REPO_ROOT, all_scenario_ids, load_scenario, validator, world
 
 sys.stdout.reconfigure(encoding="utf-8")
-EVAL = REPO_ROOT / "your_solution" / "eval"
+EVAL = REPO_ROOT / "your_solution" / "eval" / (sys.argv[2] if len(sys.argv) > 2 else "english")
 RUNS = EVAL / "runs"
 N = 3
 # USD per million tokens (input, output), platform.claude.com/docs/en/about-claude/pricing, checked 2026-12-22.

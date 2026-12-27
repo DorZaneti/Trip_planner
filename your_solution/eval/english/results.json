@@ -1,0 +1,218 @@
+[
+  {
+    "system": "single",
+    "scenario": "s1",
+    "runs": 3,
+    "passed": 1,
+    "correct_status": 1,
+    "vetoes": null,
+    "cost_range": "19,950-19,950",
+    "avg_tokens": 30709,
+    "avg_seconds": 69,
+    "usd_per_run": 0.0094,
+    "usd_per_pass": 0.0283,
+    "fail_examples": [
+      "JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "JSONDecodeError: Expecting ',' delimiter: line 182 column 6 (char 4969)",
+      ""
+    ]
+  },
+  {
+    "system": "single",
+    "scenario": "s2",
+    "runs": 3,
+    "passed": 2,
+    "correct_status": 2,
+    "vetoes": null,
+    "cost_range": "14,260-17,305",
+    "avg_tokens": 30483,
+    "avg_seconds": 67,
+    "usd_per_run": 0.0093,
+    "usd_per_pass": 0.014,
+    "fail_examples": [
+      "",
+      "",
+      "JSONDecodeError: Expecting ',' delimiter: line 182 column 6 (char 5334)"
+    ]
+  },
+  {
+    "system": "single",
+    "scenario": "s3",
+    "runs": 3,
+    "passed": 1,
+    "correct_status": 1,
+    "vetoes": null,
+    "cost_range": "18,945-18,945",
+    "avg_tokens": 30166,
+    "avg_seconds": 68,
+    "usd_per_run": 0.0092,
+    "usd_per_pass": 0.0275,
+    "fail_examples": [
+      "JSONDecodeError: Expecting ',' delimiter: line 294 column 6 (char 6780)",
+      "",
+      "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    ]
+  },
+  {
+    "system": "single",
+    "scenario": "s4",
+    "runs": 3,
+    "passed": 0,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "-",
+    "avg_tokens": 20371,
+    "avg_seconds": 27,
+    "usd_per_run": 0.0043,
+    "usd_per_pass": null,
+    "fail_examples": [
+      "alternative 1: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
+      "alternative 2: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']",
+      "alternative 3: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']"
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s1",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "18,865-21,310",
+    "avg_tokens": 43274,
+    "avg_seconds": 90,
+    "usd_per_run": 0.0642,
+    "usd_per_pass": 0.0642,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s2",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "17,185-17,245",
+    "avg_tokens": 53102,
+    "avg_seconds": 121,
+    "usd_per_run": 0.1132,
+    "usd_per_pass": 0.1132,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s3",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "18,275-20,650",
+    "avg_tokens": 51328,
+    "avg_seconds": 106,
+    "usd_per_run": 0.0959,
+    "usd_per_pass": 0.0959,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "single_tiered",
+    "scenario": "s4",
+    "runs": 3,
+    "passed": 0,
+    "correct_status": 3,
+    "vetoes": null,
+    "cost_range": "-",
+    "avg_tokens": 39879,
+    "avg_seconds": 59,
+    "usd_per_run": 0.0728,
+    "usd_per_pass": null,
+    "fail_examples": [
+      "alternative 1: documents: חסר אישור כניסה אלקטרוני לבריטניה (ETA) עבור: נועה, דנה, איתי, רן, יעל",
+      "alternative 1: transport: לנועה יש 0 כרטיסי הלוך (צריך בדיוק אחד)",
+      "alternative 1: transport: לנועה יש 0 כרטיסי חזור (צריך בדיוק אחד)"
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s1",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 0,
+    "cost_range": "19,450-21,750",
+    "avg_tokens": 149884,
+    "avg_seconds": 165,
+    "usd_per_run": 0.0293,
+    "usd_per_pass": 0.0293,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s2",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 0,
+    "cost_range": "16,350-16,650",
+    "avg_tokens": 94883,
+    "avg_seconds": 119,
+    "usd_per_run": 0.0605,
+    "usd_per_pass": 0.0605,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s3",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 0,
+    "cost_range": "18,350-21,750",
+    "avg_tokens": 164870,
+    "avg_seconds": 191,
+    "usd_per_run": 0.0431,
+    "usd_per_pass": 0.0431,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "system": "team",
+    "scenario": "s4",
+    "runs": 3,
+    "passed": 3,
+    "correct_status": 3,
+    "vetoes": 1,
+    "cost_range": "-",
+    "avg_tokens": 186186,
+    "avg_seconds": 257,
+    "usd_per_run": 0.1687,
+    "usd_per_pass": 0.1687,
+    "fail_examples": [
+      "",
+      "",
+      ""
+    ]
+  }
+]
