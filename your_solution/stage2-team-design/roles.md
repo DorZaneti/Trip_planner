@@ -47,4 +47,4 @@ Cases that are flagged and not vetoed:
 ## Tiered model
 **What changed while building (stages 3-4):** the decision to veto is made in code by the official validator, and the checker's model only explains and suggests a fix. Budget and compliance run in parallel. The travel agent writes the tradeoff about the choice of destination in code and edits the other tradeoffs into one list. When more than one destination meets every constraint, the team also builds a plan for the second one (`other_options`) so Noa can compare.
 
-Every agent first runs on Claude Haiku. Code moves to Claude Sonnet when the output does not match the schema, when the same worker was vetoed twice, or when the travel agent has to decide infeasible and build alternatives. Every switch is written to the trace.
+Every agent first runs on Claude Haiku. Code moves to Claude Sonnet when the output does not match the schema, when its summary for the trace is empty or a placeholder (for example "x"), when the same worker was vetoed twice, or when the travel agent has to decide infeasible and build alternatives. Every switch is written to the trace.

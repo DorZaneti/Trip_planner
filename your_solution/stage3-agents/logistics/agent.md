@@ -22,7 +22,7 @@ Documents and budget are not chosen here. Code adds them (`plan.py`), so there i
 - Does not add up amounts in its head: it uses the prices and totals the tools returned.
 
 ## Code check after it answers
-- **Inside the team (stage 4):** one check in code: a traveler who asked for quiet does not share a room with one who asked for nightlife (`room_pairing_check`). If that happens, the task goes back once to Sonnet with the reason. Beyond that there is no self-check. The proposal goes to the budget and compliance agents, and a violation comes back to it as a veto with suggested fixes, through the travel agent. If it is vetoed twice, the next attempt runs on Sonnet. Broken output (invalid JSON) goes to Sonnet at once.
+- **Inside the team (stage 4):** one check in code: a traveler who asked for quiet does not share a room with one who asked for nightlife (`room_pairing_check`). If that happens, the task goes back once to Sonnet with the reason. Beyond that there is no self-check. The proposal goes to the budget and compliance agents, and a violation comes back to it as a veto with suggested fixes, through the travel agent. If it is vetoed twice, the next attempt runs on Sonnet. Broken output (invalid JSON), or a summary for the trace that is empty or a placeholder such as "x", goes to Sonnet at once.
 - **In the isolated test (stage 3, `run_agent_test.py`):** there are no checkers, so code runs the official validator on its output. A violation sends the task back once to Sonnet. The result is saved in `code_check` in `test_output.json`.
 
 ## May it veto?

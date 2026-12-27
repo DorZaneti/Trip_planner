@@ -20,7 +20,7 @@ The travelers and their wishes, and the facts code computed from the logistics p
 - Does not make a claim about the data (for example "there is no vegetarian restaurant") that the tool did not show.
 
 ## Code check after it answers
-- **Inside the team (stage 4):** no self-check. The proposal goes to the budget and compliance agents, and a violation comes back to it as a veto with suggested fixes, through the travel agent. If it is vetoed twice, the next attempt runs on Sonnet. Broken output (invalid JSON) goes to Sonnet at once.
+- **Inside the team (stage 4):** no self-check. The proposal goes to the budget and compliance agents, and a violation comes back to it as a veto with suggested fixes, through the travel agent. If it is vetoed twice, the next attempt runs on Sonnet. Broken output (invalid JSON), or a summary for the trace that is empty or a placeholder such as "x", goes to Sonnet at once.
 - **In the isolated test (stage 3, `run_agent_test.py`):** there are no checkers, so code runs the official validator on its output. A violation sends the task back once to Sonnet. The result is saved in `code_check` in `test_output.json`.
 
 ## May it veto?

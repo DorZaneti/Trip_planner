@@ -2,7 +2,7 @@
 
 **What we built:** a team of 5 agents that plans a 5-day trip for 5 travelers. A travel agent (the manager) splits the work between four agents: logistics, itinerary, budget and compliance. The two checkers may veto a hard-constraint violation, and the proposal then goes back for a fix, for up to 3 rounds. When more than one destination meets every constraint, the team also builds a plan for the second one (`other_options`), so Noa can compare prices. When no plan can meet every constraint, the team builds at least 2 full alternatives and asks Noa what to give up. The only case with no alternatives is when there is no transport on the trip dates; Noa then gets nearby dates that work.
 
-**Tools and model:** Python 3.13 with LangGraph (the travel agent's graph) and LangChain (`create_agent` for each agent, with Pydantic structured output). The model is Claude in a tiered setup: every agent starts on Haiku, and the code moves to Sonnet only when the output is broken, when the same agent was vetoed twice, or when an infeasible decision has to be written for Noa. Every check that code can do is done in code, with the official validator.
+**Tools and model:** Python 3.13 with LangGraph (the travel agent's graph) and LangChain (`create_agent` for each agent, with Pydantic structured output). The model is Claude in a tiered setup: every agent starts on Haiku, and the code moves to Sonnet only when the output is broken, when an agent's summary for the trace is empty or a placeholder, when the same agent was vetoed twice, or when an infeasible decision has to be written for Noa. Every check that code can do is done in code, with the official validator.
 
 **How to run:**
 ```
