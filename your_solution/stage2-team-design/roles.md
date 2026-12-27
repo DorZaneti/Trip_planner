@@ -12,6 +12,28 @@ A rule for all of them: every fact with one right answer (days of operation, hou
 | **Budget agent** (`budget`) | Computes the group and personal cost by the data package and checks it against the caps | The proposed plan | `approve`, `approve` with notes, or `veto`, with the total, who is over and by how much, and a suggestion where to save | `compute_costs` (the official validator's cost computation) | Does not change the plan itself, does not round or estimate: every number comes from the tool. Does not veto for "expensive" when nothing is over, only notes it | Yes, only on an actual breach of the group budget or a personal cap (for example Ran). Being close to a cap or leaving a lot unused is flagged for Noa | Failure 3: a false budget reason for rejecting London |
 | **Compliance agent** (`compliance`) | Checks passports, entry documents, stairs, diet, opening days and hours, and Shabbat | The proposed plan | `approve`, `approve` with notes, or `veto`, with the list of violations and who has to fix them (logistics or itinerary) | `evaluate_plan`, `check_passports`, `required_documents` | Does not approve a plan in which the tool found a violation. Does not veto because of a wish (quiet, nature): a wish not met is flagged and goes into `tradeoffs` | Yes: an invalid passport, a missing document, stairs over `max_steps`, an activity that is closed or outside its hours, a non-vegetarian restaurant for a vegetarian traveler | Failures 2 and 4: hours and passport dates that the single agent stated without checking |
 
+## Guardrails, grounding and harness
+Where each of the three is in this project. The file names are under `yourProjectCode/trip_team/`.
+
+**Guardrails: what an agent cannot do**
+- Each agent's limits are in the "What it must not do" column above, and in the guardrails section of each worker's `agent.md` in stage 3.
+- Each agent gets only its own tools, and every tool only reads or checks the data. No agent can change another agent's work: logistics and the itinerary propose, the checkers only answer `approve` or `veto`.
+- The checkers' verdict is set in code by the official validator (`agents/checkers.py`): if the model writes `approve` on a plan with a violation, or `veto` on a valid one, code overrides it. A plan with a violation can never go out as feasible.
+- At most 3 rounds (`MAX_ROUNDS` in `graph.py`). After that the travel agent stops and asks Noa instead of compromising quietly. Infeasible is decided by the screening in code, not by a model.
+
+**Grounding: every fact comes from the data**
+- The agents choose only from what the tools return from the data files: tickets that run on the date, hotels with their stairs and room prices, activities with that day's hours and who cannot join (`tools.py`).
+- An id that is not in the data is caught by the tools and by the official validator (`grounding: unknown activity ...`).
+- Costs, documents, passports and the reason a destination was or was not chosen are computed in code, so no model writes a number or a fact about them.
+- When the travel agent edits the tradeoffs, code checks that every number in them appeared in its input. A new number sends the edit to Sonnet, and if that fails too, the original notes stay.
+- The limit: the free-text wording of a tradeoff or a summary is only partly checked. Numbers are checked, and an empty or placeholder summary is rejected, but an inaccurate sentence can still pass. The plan itself is checked in full.
+
+**Harness: the system that runs the agents**
+- The travel agent is a LangGraph `StateGraph` (`graph.py`). Its edges set the order: dispatch, then logistics, then the itinerary, then budget and compliance in parallel (two edges out of the itinerary, joined into one `decide` node). `decide` reads both verdicts and a conditional edge routes the work back to the agent that has to fix it (logistics or the itinerary), or ends the graph. The graph state holds what each agent proposed, who vetoed and why, and the round.
+- Every agent must return structured output (a Pydantic schema). Broken output, an empty or placeholder summary, or a second veto for the same agent moves the next call from Haiku to Sonnet (`llm.py`).
+- Every step is written to the trace: who, what, which round, a summary and which model ran it.
+- Automated tests (`yourProjectCode/tests/`, including the veto loop) and the eval (`your_solution/eval/`) check the whole system.
+
 ## Why this team and not a smaller one?
 We separated who proposes from who checks, because in stage 1 the same agent both chose and approved itself, and explained its decisions with facts that were not true (failures 2, 3, 4). We split the proposal in two: logistics has one big decision (destination, flights, hotel), and the itinerary has many small decisions that depend on the arrival and departure times. That way each agent holds less information, its output is shorter, and it is less likely to be cut off (failure 1). We merged the accessibility, document and hours checks into one compliance agent, because all of them are checked with the same tool and return the same kind of answer. Budget stays separate, because it is the constraint that clashes most with wishes, and fixing it goes the other way (saving money, not fixing a violation).
 
