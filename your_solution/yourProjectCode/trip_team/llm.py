@@ -2,6 +2,7 @@
 
 The escalation decision is made here, in code, never by a model:
   - the fast model's output did not parse into the agent's schema  -> retry on strong
+  - the output's summary is empty or a placeholder (it goes into the trace) -> retry on strong
   - the caller asks for strong (repeated veto, infeasible decision) -> strong from the start
 """
 from __future__ import annotations
@@ -55,6 +56,17 @@ def _call(tier: str, prompt: str, tools: list, schema: type[BaseModel], message:
     return out
 
 
+def summary_problems(out: BaseModel) -> list[str]:
+    """The summary is written to the trace, so a blank or placeholder one ("x", "...") is not accepted:
+    it needs at least two words of two or more letters."""
+    summary = getattr(out, "summary", None)
+    if summary is None:
+        return []
+    if len(re.findall(r"[^\W\d_]{2,}", summary)) < 2:
+        return [f"summary {summary!r} is empty or a placeholder: write one real sentence about what you decided"]
+    return []
+
+
 def run_agent(agent_name: str, tools: list, schema: type[BaseModel], message: str,
               tier: str = "fast", check: Callable[[BaseModel], list[str]] | None = None,
               prompt_block: int = 0) -> AgentRun:
@@ -62,7 +74,7 @@ def run_agent(agent_name: str, tools: list, schema: type[BaseModel], message: st
     prompt = load_prompt(agent_name, prompt_block)
     try:
         out = _call(tier, prompt, tools, schema, message)
-        problems = check(out) if check else []
+        problems = summary_problems(out) + (check(out) if check else [])
         if not problems or tier == "strong":
             return AgentRun(out, tier, False)
         reason = "code check failed: " + "; ".join(problems[:3])

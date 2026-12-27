@@ -37,6 +37,6 @@ Budget and compliance run in parallel (two branches in the graph), and the trave
 | Node | Model |
 |---|---|
 | Screening, decide, assembling the plan | Code, no model |
-| Logistics, itinerary, budget, compliance | Haiku. Move to Sonnet if the output is broken or the same agent was vetoed twice. Logistics also moves to Sonnet if a traveler who asked for quiet shares a room with one who asked for nightlife |
+| Logistics, itinerary, budget, compliance | Haiku. Move to Sonnet if the output is broken, its summary for the trace is empty or a placeholder, or the same agent was vetoed twice. Logistics also moves to Sonnet if a traveler who asked for quiet shares a room with one who asked for nightlife |
 | Editing the tradeoffs | Haiku. Sonnet if a number appears that was not in the input |
 | Explaining infeasible to Noa | Sonnet |

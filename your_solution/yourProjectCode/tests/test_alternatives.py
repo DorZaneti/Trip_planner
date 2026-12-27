@@ -50,3 +50,13 @@ def test_quiet_traveler_does_not_share_a_room_with_nightlife():
             "rooms": [{"room_type": "double" if len(r) == 2 else "single", "traveler_ids": r} for r in rooms]}])
     assert room_pairing_check(scn, prop([["noa", "itai"], ["ran", "yael"], ["dana"]]))
     assert not room_pairing_check(scn, prop([["noa", "dana"], ["ran", "yael"], ["itai"]]))
+
+
+def test_placeholder_summary_is_rejected():
+    from types import SimpleNamespace
+    from trip_team.llm import summary_problems
+    assert summary_problems(SimpleNamespace(summary="x"))
+    assert summary_problems(SimpleNamespace(summary="..."))
+    assert summary_problems(SimpleNamespace(summary=" "))
+    assert not summary_problems(SimpleNamespace(summary="כל הכללים מתקיימים, מאשר"))
+    assert not summary_problems(SimpleNamespace(notes=[]))

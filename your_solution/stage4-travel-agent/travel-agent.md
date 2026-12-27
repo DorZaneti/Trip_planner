@@ -72,5 +72,6 @@ The agents do not talk to each other. Every message goes through the travel agen
 ## The tiered model
 Every agent starts on Haiku. Code moves to Sonnet only when:
 - the output does not match the schema (broken or cut-off JSON),
+- the summary that goes into the trace is empty or a placeholder (for example "x"),
 - the same agent was vetoed twice,
 - the travel agent has to write an infeasible decision for Noa.
