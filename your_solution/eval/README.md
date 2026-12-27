@@ -30,7 +30,7 @@ The dollar cost was computed from the per-model tokens saved in every run, at th
 | Tiered single agent | 7/12 | 1.12 | 0.093 | 0.159 |
 | Team | 12/12 | 1.15 | 0.096 | 0.096 |
 
-> **Note:** this eval was measured on 2026-12-22, while the team's prompts were in Hebrew. On Dec 24 the team's prompts moved to English (the text the agents write stayed in Hebrew), and s1 to s4 ran once more and passed the official validator. Tokens in that run, against the average of the 3 Hebrew runs: s1 163,414 vs 185,953, s2 80,577 vs 92,874, s3 155,261 vs 167,491, s4 156,671 vs 213,191. That is one run per scenario, not a new eval. The stage 1 single agent's prompt did not change.
+> **Note:** this eval was measured on 2026-12-22, while the team's prompts were in Hebrew. On Dec 24 the team's prompts moved to English (the text the agents write stayed in Hebrew), and s1 to s4 ran once more and passed the official validator. Tokens in that run, against the average of the 3 Hebrew runs: s1 163,414 vs 185,953, s2 80,577 vs 92,874, s3 155,261 vs 167,491, s4 156,671 vs 213,191. That is one run per scenario, not a new eval. The single agent's numbers here were measured with the original Hebrew stage 1 prompt. On Dec 27 that prompt moved to English and ran twice on s2 and s3 (`stage1-single-agent/runs/english/`): one of the four runs passed the validator. That is not a new eval either.
 
 ## What we see
 - **The team passed 12 of 12, the tiered single agent 7 of 12, and the single agent 3 of 12.**

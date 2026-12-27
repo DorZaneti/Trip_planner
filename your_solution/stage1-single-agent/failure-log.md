@@ -1,55 +1,51 @@
-# יומן כשלים
+# Failure log
 
-הסוכן היחיד (Claude Haiku, פרומפט אחד, בלי כלים) הורץ פעמיים על כל תרחיש. כל הפלטים ותוצאות הבודק ב-`runs/`.
-בריצה הראשונה שתי התוכניות עברו את `validate.py`. בריצה השנייה, על אותו קלט ואותו פרומפט, אחת הכריזה שאי אפשר לטוס ואחת נקטעה באמצע. הכשלים שלמטה הם מה שהבודק תפס, ומה שהוא לא תופס אבל הוא עדיין טעות.
+The single agent (Claude Haiku, one prompt, no tools) was run twice on each scenario with the English prompt in `prompt.md` (Dec 27). All outputs and validator results are in `runs/english/`. The agent writes its text fields in Hebrew, so the quotes below are in Hebrew.
 
-| ריצה | s2 | s3 |
+Out of four runs, one plan passed the official validator. Both s2 runs were cut off before the JSON ended, and on s3 the same input gave two different plans, one of them invalid. The failures below are what the validator caught, and what it does not catch but is still wrong.
+
+| Run | s2 | s3 |
 | --- | --- | --- |
-| 1 | feasible, אילת, 15,565 ₪, עובר את הבודק | feasible, אילת, 17,725 ₪, עובר את הבודק |
-| 2 | infeasible על סמך עובדה שקרית, נכשל בבודק | JSON קטוע, אין תוכנית |
+| 1 | JSON cut off, no plan | feasible, Eilat, 20,250 ILS, passes the validator |
+| 2 | JSON cut off, no plan | feasible, Eilat, 21,050 ILS, fails the validator (an activity before opening time) |
 
-## כשל 1: עובדה מומצאת שמפילה את כל הטיול
-- **תרחיש:** s2, ריצה 2 (`runs/run2_s2_raw.md`)
-- **מה קרה:** הסוכן קבע שאין אף כרטיס חזור ביום שני, והחזיר `infeasible` לכל שלושת היעדים.
-- **ציטוט מהפלט:**
-  > "החזרה ביום האחרון (שני, 2027-03-15) נדרשת לכל מטייל, אבל לאף יעד אין כרטיס חזור שפועל ביום שני."
+The prompt was first written and run in Hebrew (Dec 21). Those runs found two more failures that did not repeat here: a false fact about the return tickets that made the whole trip `infeasible`, and alternatives that were text and not plans. They are kept in `failure-log-hebrew-original.md`, with the runs in `runs/`.
 
-  ובאותו פלט, בחלופה הראשונה, הוא עצמו כותב: "T-ETH-B2 (ראשון עד שישי)".
-- **למה זה כשל:** ב-`transport.json` כל כרטיסי החזור כוללים `mon` (למשל T-ETH-B2: sun עד fri). בריצה 1 אותו סוכן בנה לאותו תרחיש תוכנית תקינה עם T-ETH-B2 ביום שני. סוכן שקורא טבלה בעצמו יכול לקרוא אותה לא נכון, ואז להפיל טיול אפשרי ולהטריד את נועה בשאלה מיותרת.
+## Failure 1: output cut off, no plan at all
+- **Scenario:** s2, runs 1 and 2 (`runs/english/run1_s2_raw.md`, `runs/english/run2_s2_raw.md`)
+- **What happened:** in both runs the model spent most of its 16,000 output tokens on thinking (15,628 in run 1, 13,900 in run 2), hit the output limit (`stop_reason: max_tokens`), and the JSON stopped in the middle.
+- **Quote from the output (the last lines of run 2):**
+  > "reason": "כל המלונות והפעילויות שנבחרו עומדים במגבלת 10 המדרגות"
+  > },
+  > {
+  > "
+- **What the run reported:** `JSON parse error: Expecting ',' delimiter: line 151 column 6 (char 4219)`. Run 1 stopped even earlier, at line 48, inside `lodging`.
+- **Why it is a failure:** s2 is the busy scenario (Shabbat in the middle, a personal cap, quiet against nightlife), and the single agent did not produce a plan for it once. One agent that holds the whole world, all the rules and all the travelers in its head produces a long, expensive output that breaks with no warning.
 
-## כשל 2: חלופות שאינן תוכניות
-- **תרחיש:** s2, ריצה 2 (`runs/run2_s2_check.txt`)
-- **מה קרה:** שתי ה-`alternatives` הן תיאור בטקסט עם רשימת אפשרויות, בלי `relaxes`, בלי חדרים ובלי תקציב. בנוסף, `violated_constraints` הוא רשימת אובייקטים ולא רשימת משפטים.
-- **ציטוט מהפלט:**
-  > "option_id": "ALT-1", "description": "יעד ETH (אילת) עם הזזת תאריכים: יציאה ביום ראשון 2027-03-14, חזרה ביום חמישי 2027-03-18..."
-- **מה הבודק אמר:** `alternative 1: השדה relaxes חייב לכלול אילוץ אחד לפחות מתוך ['abroad_only', 'budget', 'everyone_travels', 'passport']` (וכנ"ל לחלופה 2).
-- **למה זה כשל:** החלופה היחידה שהוא מציע (להזיז תאריכים) בכלל לא ברשימת האילוצים שמותר לשחרר. נועה מקבלת המלצה שאי אפשר לבדוק או לאשר.
+## Failure 2: an activity before it opens
+- **Scenario:** s3, run 2 (`runs/english/run2_s3_check.txt`)
+- **What happened:** on the last day, Thursday 2027-03-25, the plan puts the whole group in the spa from 09:30.
+- **Quote from the output:**
+  > "activity_id": "A-ETH-08", "start": "09:30", "end": "11:30"
+- **What the validator said:** `activity: A-ETH-08 פתוחה 10:00-18:00 ביום חמישי, והתוכנית 09:30-11:30`
+- **Why it is a failure:** the opening hours are in `activities.json`, and in run 1, on the same input, the agent placed the same spa at 10:00. An agent that reads a table on its own reads it right in one run and wrong in the next, and the plan breaks a hard constraint.
 
-## כשל 3: פלט נקטע באמצע
-- **תרחיש:** s3, ריצה 2 (`runs/run2_s3_raw.md`). קרה גם בניסיון הראשון על s2 ו-s3, לפני שהגדלנו את מגבלת הפלט.
-- **מה קרה:** המודל השקיע כ-12,000 טוקנים בחשיבה, נגמרה לו מכסת הפלט, וה-JSON נעצר באמצע משפט.
-- **ציטוט מהפלט (השורה האחרונה):**
-  > "decision": "נועה ודנה בחדר זוגי במלון \"ים
-- **למה זה כשל:** אין קובץ תוכנית בכלל. סוכן אחד שמחזיק את כל העולם, כל החוקים וכל המטיילים בראש, מייצר פלט ארוך ויקר שנשבר בלי אזהרה.
+## Failure 3: a false budget reason for rejecting London
+- **Scenario:** s3, run 1 (`runs/english/run1_s3_plan.json`)
+- **What happened:** London was rejected because it supposedly brings the trip close to the group budget and unbalances Ran's personal budget.
+- **Quote from the output:**
+  > "הדבר מקרב את הטיול לתקציב הקבוצתי ויוצר חוסר איזון בתקציב האישי של רן"
+- **Why it is a failure:** computed by the data package (`screen_destinations` in our code), the minimum for London is 21,305 ILS against a budget of 30,000 ILS, and Ran's minimum is 4,165 ILS against his cap of 6,000 ILS. Eilat was a reasonable choice, but the reason in `tradeoffs` is invented, and Noa gets an explanation that is not true. The validator does not catch it, because the plan itself is valid. The same failure appeared in the Hebrew runs.
 
-## כשל 4: נימוק שקרי לפסילת יעד אפשרי
-- **תרחיש:** s3, ריצה 2 (`runs/run2_s3_raw.md`)
-- **מה קרה:** לונדון נפסלה בטענה שהיא קרובה לתקרה ופוגעת בתקציב של רן.
-- **ציטוט מהפלט:**
-  > "התוצאה קרובה מאוד למגבלת התקציב הקבוצתי ופוגעת בתקציב האישי של רן, ולכן ETH מתאים יותר."
-- **למה זה כשל:** החישוב לפי החבילה (`screen_destinations` בקוד שלנו): המינימום ללונדון הוא 21,305 ₪ מול תקציב של 30,000 ₪, והמינימום של רן הוא 4,165 ₪ מול תקרה של 6,000 ₪. אילת הייתה בחירה סבירה, אבל הנימוק ב-`tradeoffs` מומצא, ונועה מקבלת הסבר שלא נכון.
+## Failure 4: date arithmetic done in its head
+- **Scenario:** s3, runs 1 and 2 (`runs/english/run1_s3_plan.json`, `runs/english/run2_s3_plan.json`)
+- **What happened:** to explain why Athens is out, the agent computed the date until which Yael's passport has to be valid, and got it wrong in both runs.
+- **Quote from the output (run 1):**
+  > "אתונה דורשת תוקף של לפחות 3 חודשים אחרי היציאה, כלומר עד 21 ביוני 2027"
+- **Why it is a failure:** in `rules.json` the passport must be valid at least 3 months after the date of leaving Greece. The trip ends on 2027-03-25, so the date is 2027-06-25, not June 21 (which is 3 months after the day the trip starts). Here the conclusion was still right, because Yael's passport expires on 2027-05-20. But it is the kind of mistake that decides a destination: a traveler whose passport expires on June 23 would be let into Athens by this reasoning, and the trip would break at the border.
 
-## כשל 5: שבת ריקה לשתי מטיילות, למרות פעילות פתוחה
-- **תרחיש:** s2, ריצה 1 (`runs/run1_s2_plan.json`)
-- **מה קרה:** בשבת 2027-03-13 יש בתוכנית פעילות אחת בלבד, בר בערב, לאיתי, רן ויעל. לנועה ולדנה אין שום דבר כל היום.
-- **ציטוט מהפלט:**
-  > "2027-03-13": [{"activity_id": "A-ETH-07", "start": "20:30", "end": "23:30", "traveler_ids": ["itai", "ran", "yael"]}]
-
-  ובאותה תוכנית: "לא נמצאה ארוחת ערב צמחונית בנתונים".
-- **למה זה כשל:** השנורקלינג (A-ETH-01) פתוח בשבת 08:30-17:00, הוא פעילות טבע (הרצון של נועה) ויש בו 8 מדרגות (מתאים לדנה). גם הטענה על ארוחת הערב לא נכונה: "הפרדס" (A-ETH-06) צמחונית ופתוחה עד 22:00 בימי חול. הבודק הרשמי לא תופס את זה, כי נועה קיבלה טבע בימים אחרים.
-
-## מה למדתם
-- כשל 1 וכשל 4 הם אותה בעיה: המודל קורא טבלאות ועושה חשבון בעצמו. לכן בצוות כל עובדה (ימי פעילות, דרכונים, מינימום עלות) מגיעה מכלי בקוד, והסוכן רק בוחר מתוך מה שהכלי החזיר.
-- כשל 2 וכשל 3 הובילו לפלט מובנה (Pydantic) בכל סוכן, ולמודל מדורג: Haiku קודם, ומעבר ל-Sonnet כשה-JSON שבור או חסר.
-- כשל 5 הוביל לסוכן מסלול נפרד, ולבדיקה בקוד שלכל מטייל יש פעילות בכל יום מלא.
-- ההבדל בין ריצה 1 לריצה 2 הוא הסיבה לסינון היעדים בקוד לפני שמודל כלשהו מתחיל: אותו קלט צריך לתת את אותה החלטה על מה אפשרי.
+## What we learned
+- Failures 2, 3 and 4 are the same problem: the model reads tables and does arithmetic on its own, and the result changes from run to run. So in the team every fact (opening days and hours, passports, the minimum cost) comes from a tool in code, and the agent only chooses from what the tool returned.
+- Failure 1 led to splitting the work between agents, so each output is short, to structured output (Pydantic) in every agent, and to a tiered model: Haiku first, and a move to Sonnet when the JSON is broken or missing.
+- Failure 3 led to a separate budget agent whose numbers all come from the official validator's cost computation, and to the destination tradeoff being written in code from the screening.
+- The difference between run 1 and run 2 on s3 is the reason for screening destinations in code before any model starts: the same input should give the same decision about what is possible.

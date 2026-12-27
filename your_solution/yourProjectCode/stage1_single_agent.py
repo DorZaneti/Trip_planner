@@ -1,8 +1,9 @@
 """Stage 1: one agent, one prompt, no tools. We want to see where it breaks.
 
-Run: python stage1_single_agent.py s2 s3
+Run: python stage1_single_agent.py <run number> s2 s3
 Writes the raw reply, the parsed plan and the official checker's verdict to
-your_solution/stage1-single-agent/runs/.
+your_solution/stage1-single-agent/runs/english/run<N>_<scenario>_*.
+The original Hebrew runs (prompt-hebrew-original.md) are in runs/ and are never overwritten.
 """
 import json
 import os
@@ -20,7 +21,7 @@ load_dotenv(Path(__file__).with_name(".env"))
 sys.stdout.reconfigure(encoding="utf-8")
 
 STAGE1 = REPO_ROOT / "your_solution" / "stage1-single-agent"
-RUNS = STAGE1 / "runs"
+RUNS = STAGE1 / "runs" / "english"
 FORMAT_DIR = REPO_ROOT / "instructions_and_data" / "output-format"
 
 
@@ -35,8 +36,8 @@ def build_user_message(scn: dict) -> str:
              for name in ("rules.json", "transport.json", "hotels.json", "activities.json")}
     example = (FORMAT_DIR / "example_trip_plan.json").read_text(encoding="utf-8")
     parts = [f"### {n}\n{c}" for n, c in files.items()]
-    parts.append(f"### example_trip_plan.json (פורמט בלבד, תרחיש אחר)\n{example}")
-    parts.append(f"### התרחיש\n{json.dumps(scn, ensure_ascii=False, indent=2)}")
+    parts.append(f"### example_trip_plan.json (format only, a different scenario)\n{example}")
+    parts.append(f"### The scenario\n{json.dumps(scn, ensure_ascii=False, indent=2)}")
     return "\n\n".join(parts)
 
 
@@ -46,7 +47,7 @@ def extract_json(text: str) -> dict:
     return json.loads(raw)
 
 
-def run(sid: str, model: str) -> None:
+def run(sid: str, model: str, n: int = 1) -> None:
     scn = load_scenario(sid)
     llm = ChatAnthropic(model=model, max_tokens=16000)
     msg = llm.invoke([("system", prompt_text()), ("human", build_user_message(scn))])
@@ -54,14 +55,14 @@ def run(sid: str, model: str) -> None:
     meta = msg.response_metadata
     print(sid, "stop_reason:", meta.get("stop_reason"), "usage:", msg.usage_metadata)
     RUNS.mkdir(parents=True, exist_ok=True)
-    (RUNS / f"{sid}_raw.md").write_text(reply, encoding="utf-8")
+    (RUNS / f"run{n}_{sid}_raw.md").write_text(reply, encoding="utf-8")
     try:
         plan = extract_json(reply)
     except Exception as ex:  # a broken JSON is itself a failure worth logging
-        (RUNS / f"{sid}_check.txt").write_text(f"JSON parse error: {ex}\n", encoding="utf-8")
+        (RUNS / f"run{n}_{sid}_check.txt").write_text(f"JSON parse error: {ex}\n", encoding="utf-8")
         print(sid, "JSON parse error:", ex)
         return
-    (RUNS / f"{sid}_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
+    (RUNS / f"run{n}_{sid}_plan.json").write_text(json.dumps(plan, ensure_ascii=False, indent=2), encoding="utf-8")
     lines = [f"model: {model}", f"status: {plan.get('status')}", f"destination: {plan.get('destination')}",
              f"claimed total: {(plan.get('budget') or {}).get('total')}"]
     if plan.get("status") == "feasible":
@@ -71,12 +72,13 @@ def run(sid: str, model: str) -> None:
     else:  # infeasible (or a bad status): the official structural checks
         fails, _ = validator().check_trip_plan(world(), scn, plan)
         lines += ["FAIL " + f for f in fails]
-    (RUNS / f"{sid}_check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    (RUNS / f"run{n}_{sid}_check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 
 
 if __name__ == "__main__":
     model = os.getenv("MODEL_FAST", "claude-haiku-5-5")
-    for sid in sys.argv[1:] or ["s2", "s3"]:
-        print(f"=== {sid} ===")
-        run(sid, model)
+    n = int(sys.argv[1])
+    for sid in sys.argv[2:] or ["s2", "s3"]:
+        print(f"=== run {n}: {sid} ===")
+        run(sid, model, n)

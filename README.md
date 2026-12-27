@@ -14,10 +14,10 @@ python ../../instructions_and_data/selfValidationTool/validate.py ../outputs
 More detail, including running a single agent: [`your_solution/yourProjectCode/README.md`](your_solution/yourProjectCode/README.md).
 
 ## Language
-The documentation and the team's prompts are in English. Everything the agents write for Noa (the tradeoffs, the question and the log summaries) is in Hebrew, as the course's output format asks, and so are the outputs. Stage 1 stays in Hebrew, because the failure log quotes real runs made with that prompt.
+The documentation and the team's prompts are in English. Everything the agents write for Noa (the tradeoffs, the question and the log summaries) is in Hebrew, as the course's output format asks, and so are the outputs. The stage 1 prompt is in English too: it was first run in Hebrew, then translated and run again, and the failure log quotes the English runs. The original Hebrew prompt, runs and failure log are kept next to them.
 
 ## Eval results
-The team passed the official validator in 12 of 12 runs, a single agent with a tiered model in 7 of 12, and the stage 1 single agent in 3 of 12. The cost per run of the team and of the tiered single agent is almost the same ($0.096 vs $0.093), so per valid plan the team is cheaper ($0.096 vs $0.159). The eval was measured on Dec 22, while the team's prompts were still in Hebrew. After the move to English, s1 to s4 ran again and pass the validator, but the 12 runs were not repeated. Full table and conclusion: [`your_solution/eval/README.md`](your_solution/eval/README.md).
+The team passed the official validator in 12 of 12 runs, a single agent with a tiered model in 7 of 12, and the stage 1 single agent (with its original Hebrew prompt) in 3 of 12. The cost per run of the team and of the tiered single agent is almost the same ($0.096 vs $0.093), so per valid plan the team is cheaper ($0.096 vs $0.159). The eval was measured on Dec 22, while the team's prompts were still in Hebrew. After the move to English, s1 to s4 ran again and pass the validator, but the 12 runs were not repeated. Full table and conclusion: [`your_solution/eval/README.md`](your_solution/eval/README.md).
 
 ## Where things are
 | Stage | Folder |
