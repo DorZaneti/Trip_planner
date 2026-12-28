@@ -35,7 +35,7 @@ The prompt was first written and run in Hebrew (Dec 21). Those runs found two mo
 - **What happened:** London was rejected because it supposedly brings the trip close to the group budget and unbalances Ran's personal budget.
 - **Quote from the output:**
   > "הדבר מקרב את הטיול לתקציב הקבוצתי ויוצר חוסר איזון בתקציב האישי של רן"
-- **Why it is a failure:** computed by the data package (`screen_destinations` in our code), the minimum for London is 21,305 ILS against a budget of 30,000 ILS, and Ran's minimum is 4,165 ILS against his cap of 6,000 ILS. Eilat was a reasonable choice, but the reason in `tradeoffs` is invented, and Noa gets an explanation that is not true. The validator does not catch it, because the plan itself is valid. The same failure appeared in the Hebrew runs.
+- **Why it is a failure:** computed by the data package (`screen_destinations` in my code), the minimum for London is 21,305 ILS against a budget of 30,000 ILS, and Ran's minimum is 4,165 ILS against his cap of 6,000 ILS. Eilat was a reasonable choice, but the reason in `tradeoffs` is invented, and Noa gets an explanation that is not true. The validator does not catch it, because the plan itself is valid. The same failure appeared in the Hebrew runs.
 
 ## Failure 4: date arithmetic done in its head
 - **Scenario:** s3, runs 1 and 2 (`runs/english/run1_s3_plan.json`, `runs/english/run2_s3_plan.json`)
@@ -44,7 +44,7 @@ The prompt was first written and run in Hebrew (Dec 21). Those runs found two mo
   > "אתונה דורשת תוקף של לפחות 3 חודשים אחרי היציאה, כלומר עד 21 ביוני 2027"
 - **Why it is a failure:** in `rules.json` the passport must be valid at least 3 months after the date of leaving Greece. The trip ends on 2027-03-25, so the date is 2027-06-25, not June 21 (which is 3 months after the day the trip starts). Here the conclusion was still right, because Yael's passport expires on 2027-05-20. But it is the kind of mistake that decides a destination: a traveler whose passport expires on June 23 would be let into Athens by this reasoning, and the trip would break at the border.
 
-## What we learned
+## What I learned
 - Failures 2, 3 and 4 are the same problem: the model reads tables and does arithmetic on its own, and the result changes from run to run. So in the team every fact (opening days and hours, passports, the minimum cost) comes from a tool in code, and the agent only chooses from what the tool returned.
 - Failure 1 led to splitting the work between agents, so each output is short, to structured output (Pydantic) in every agent, and to a tiered model: Haiku first, and a move to Sonnet when the JSON is broken or missing.
 - Failure 3 led to a separate budget agent whose numbers all come from the official validator's cost computation, and to the destination tradeoff being written in code from the screening.

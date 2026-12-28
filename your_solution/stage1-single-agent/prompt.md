@@ -4,7 +4,7 @@
 Python with LangChain (`langchain-anthropic`), the Claude Haiku model (`MODEL_FAST` in `.env`), one call with no tools.
 The script: `yourProjectCode/stage1_single_agent.py`. It sends the prompt below as the system instructions, and in the user message the four data files, the example file and the scenario. It passes the output to the official validator (`validate.py`) and saves it in `runs/english/`.
 
-The prompt was first written and run in Hebrew (Dec 21). That original prompt and its runs are kept as they were: `prompt-hebrew-original.md` and `runs/run*_s*`. On Dec 27 we translated the prompt to English, as faithfully as we could and without improving it, and ran it again with the same model and settings. The only line we added is that the text fields are written in Hebrew, because the course's output format asks for that. The two headings in the user message (the example file and the scenario) were translated too; the data files are sent as they are. `failure-log.md` is written from the English runs.
+The prompt was first written and run in Hebrew (Dec 21). That original prompt and its runs are kept as they were: `prompt-hebrew-original.md` and `runs/run*_s*`. On Dec 27 I translated the prompt to English, as faithfully as I could and without improving it, and ran it again with the same model and settings. The only line I added is that the text fields are written in Hebrew, because the course's output format asks for that. The two headings in the user message (the example file and the scenario) were translated too; the data files are sent as they are. `failure-log.md` is written from the English runs.
 
 ## The agent's full prompt
 

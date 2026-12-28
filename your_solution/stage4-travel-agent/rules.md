@@ -1,7 +1,7 @@
 # Rules for stopping, vetoing and asking a human
 
 ## Round limit
-At most 3 rounds per plan (also per alternative, separately). A new round starts when the travel agent sends a proposal back for a fix (`revise`). If the same agent is vetoed twice, its next attempt runs on the strong model. After a veto in round 3, we stop.
+At most 3 rounds per plan (also per alternative, separately). A new round starts when the travel agent sends a proposal back for a fix (`revise`). If the same agent is vetoed twice, its next attempt runs on the strong model. After a veto in round 3, the team stops.
 
 ## Who may veto, and on what
 - **Budget**: only on an actual breach of the group budget or a personal cap. With every veto it suggests a fix.
@@ -15,7 +15,7 @@ When both checkers approved in the same round, meaning the official validator fo
 - `budget.total`: computed in code, not by a model.
 - `documents`: computed in code from `rules.json`.
 
-## When we stop and ask Noa (`infeasible`)
+## When the team stops and asks Noa (`infeasible`)
 1. **The screening in code shows no possible destination**: every destination breaks on a hard constraint (abroad, passport, no transport on the dates, no hotel a traveler can reach, or a minimum cost above the budget). The travel agent does not decide this by judgment. It follows from the facts.
 2. **The team is stuck**: there is still a veto after 3 rounds.
 
@@ -40,7 +40,7 @@ The veto and the fix can be seen here:
 
 ## Edge cases with no solution (Dec 25)
 
-We ran the team on three changed scenarios. Each is saved in `edge-cases/` with the official validator's `_check.txt`:
+I ran the team on three changed scenarios. Each is saved in `edge-cases/` with the official validator's `_check.txt`:
 
 | Case | What happens | Validator |
 |---|---|---|

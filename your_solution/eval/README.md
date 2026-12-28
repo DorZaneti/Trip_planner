@@ -64,13 +64,13 @@ The same setup, with the prompts in Hebrew.
 | Tiered single agent | 7/12 | 9/12 | 0.093 | 0.087 | 0.159 | 0.115 |
 | Team | 12/12 | 12/12 | 0.096 | 0.075 | 0.096 | 0.075 |
 
-3 runs per scenario is a small sample: a difference of one or two runs out of 12 can be chance, so we do not read the pass counts of the two single agents as a real change. What does hold in both evals:
+3 runs per scenario is a small sample: a difference of one or two runs out of 12 can be chance, so I do not read the pass counts of the two single agents as a real change. What does hold in both evals:
 - **The team passed 12 of 12 both times**, and it is the only system that ever passed s4.
 - **The team got cheaper in English:** $0.075 per run against $0.096, and about 10% fewer tokens on average (149,884 vs 185,953 in s1, 186,186 vs 213,191 in s4). In s1 its cost per run fell from $0.081 to $0.029: in Hebrew one s1 run moved an agent to Sonnet, and in English none did.
 - **The tiered single agent still fails s4 in all 3 runs**, now for different reasons: alternatives with no ETA for London and with travelers who have no ticket. In English it passed every s1, s2 and s3 run.
 - **The plain single agent still breaks the same way:** 5 of its 8 failures are broken or empty JSON (the output ran out while the model was still thinking), and in s4 its alternatives have no `relaxes`.
 
-## What we see (English run)
+## What I see (English run)
 - **The team passed 12 of 12, the tiered single agent 9 of 12, and the single agent 4 of 12.**
 - **Per run, the team is now a little cheaper than the tiered agent:** $0.075 vs $0.087. Every Sonnet retry of the tiered agent sends all the data again, and that costs about as much as the whole team on Haiku.
 - **Per valid plan, the team is cheaper:** $0.075 vs $0.115 for the tiered agent. The plain single agent costs $0.024 per valid plan, but it passes in only a third of the runs, so it cannot be relied on.

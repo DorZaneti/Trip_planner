@@ -12,6 +12,6 @@
 
 איך משתמשים בה: מעתיקים את התיקייה, משנים את שמה לשם הסוכן שלכם, מחליפים את התוכן, ומוחקים את `_example-agent/` לפני ההגשה. אם משאירים אותה, זה בסדר: תיקיות שמתחילות ב-`_` לא נספרות כסוכנים.
 
-## How we built test_input.json
+## How I built test_input.json
 
 Each input stands on its own. Under `scenario` there are only the scenario fields this agent needs, copied from `s2.json`. The budget agent, for example, gets the group budget, the dates and the personal caps, and no passports, stairs or wishes. The ids of tickets, hotels and activities come from the data files. A field that is not given gets a value in code that limits nothing (`scenario_from_test_input` in `trip_team/world.py`), so the agent cannot rely on it. `test_output.json` is exactly what the agent returned, from `python run_agent_test.py <agent>`.

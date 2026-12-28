@@ -4,7 +4,7 @@
 Runs the four agents: gives them tasks, receives the proposals and the vetoes, sends work back for a fix for up to 3 rounds, and decides whether the plan is ready or Noa has to be asked.
 
 ## How it is built
-The travel agent is a LangGraph graph (`StateGraph`, in `yourProjectCode/trip_team/graph.py`). Each agent is a node in the graph, and the graph state (`TripState`) is the travel agent's "desk": what each agent proposed, who vetoed and why, which round we are in, and the next instruction for each agent.
+The travel agent is a LangGraph graph (`StateGraph`, in `yourProjectCode/trip_team/graph.py`). Each agent is a node in the graph, and the graph state (`TripState`) is the travel agent's "desk": what each agent proposed, who vetoed and why, which round it is, and the next instruction for each agent.
 
 **Split of work between code and model:**
 - **Code decides** everything that can be decided from facts: which destinations are possible at all (screening), who has to fix what, when to stop, and when to move to the strong model.
